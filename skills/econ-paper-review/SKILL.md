@@ -1,0 +1,82 @@
+---
+name: econ-paper-review
+description: Review economics papers and theses before submission or defense. Use to identify the core proposition, check causal claims against the evidence and identification strategy, compare novelty with the closest literature, or audit a section sentence by sentence. Produces evidence-linked findings and revision priorities, with a structured report and rubric scores for a full review.
+license: MIT for scripts and templates; CC BY 4.0 for the rule text
+metadata:
+  version: "1.0"
+  based-on: "MK V2.4 / L-V1.0 / Q-V1.0"
+---
+
+# Economics paper review
+
+This skill applies the Economics Research Evaluation Framework, method edition 1.0. The rules live in `references/`; the scores mean nothing without them, so read the parts you use in full before judging:
+
+- `references/framework.md`: principles, evidence types, hard gates G1-G5, verification depth R0-R3, core proposition (CP), journal-paper scores (A, N, V), grades, thesis scores (D: E01-E16, C1-C3), manuscript states, review procedure and report.
+- `references/language-audit-L.md`: the sentence-by-sentence language and argument audit (L01-L07), logic edges R01-R12, the reader test and the L gate.
+- `references/statement-validity-Q.md`: the statement-validity audit (Q01-Q08, Q-T1-Q-T6) and its zero-defect gate.
+- `references/zh-Hant/evaluation-framework.zh-Hant.md`: the Chinese original of all three. If the English and the Chinese differ, the Chinese text governs.
+
+## Rules that are never relaxed
+
+1. Read the whole manuscript, its appendices and its figures. Render the pages that hold figures and equations and look at them; never judge a figure from its caption or score from an abstract.
+2. Do not change the manuscript, data, code or author list unless the user asks. Write only to the review folder.
+3. What you have not seen or verified is NE or UNKNOWN: never zero, never PASS. Do not guess scores and do not claim a replication you did not run.
+4. Label every claim with its evidence type: T theory, D descriptive, A statistical association, I identified causal effect, U unverified. Never present an association as a cause.
+5. Judge novelty against the closest existing literature you actually found and read, not by how surprising an idea sounds. If a key comparison paper cannot be obtained, the affected N items are NE.
+6. A high score never offsets a failed hard gate (G1-G5), an open P0 or P1 defect, or a confirmed Q defect.
+7. The reader test needs an independent human reader. An AI pre-screen may be run and must be labelled AI; it can never pass the gate. Tell the user that a person must do the reader test.
+8. Review results, scores and the framework's terms never go into the manuscript's own text.
+
+## Choose the mode
+
+| The user asks for | Mode |
+| --- | --- |
+| the core proposition of a paper | 1 |
+| a full review, a grade or a pre-submission check | 2 |
+| a sentence-level audit of a section or a short text | 3 |
+| a check of a revised version | 2, with the re-review rules (framework section 12; L section 14.9; Q section 15.3) |
+
+### Mode 1: core proposition
+
+Read the whole manuscript. Write the heading "<manuscript ID> | Core proposition" and under it one connected paragraph that moves from proposition to method, evidence, mechanism, boundary and value, with the opening idea and the closing significance in bold. Use the manuscript's own verifiable numbers (framework section 01A). Then mark CP01-CP06 as sufficient, partial, missing or NE, with locations. Give no scores unless asked.
+
+### Mode 2: full review
+
+1. **Lock the version.** Record the path and SHA-256 of every file you read (for example `python -c "import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest())" FILE`) and list the materials you could not obtain.
+2. **Open a review folder.** Create `reviews/<work-id>/<date>_<version>_<review-id>/` in the user's project (ask where if unclear) and copy every file from this skill's `templates/` into it. Fill `review.json`: identity, versions, scope, `review_type` A for a journal paper or D for a thesis.
+3. **Extract the text** (DOCX: python-docx or pandoc; PDF: pdftotext or PyMuPDF) and render the figure and equation pages to images.
+4. **Core proposition and local propositions.** Write the CP (mode 1). Fill `cp_map.csv` (B01, B02 and so on, each with T/D/A/I/U), `evidence.csv` and `cp_checks.csv`. Fix the section list in `chapters.csv` (main = YES or NO) before any scoring; a main section cannot be dropped later to pass a gate.
+5. **Delegate the independent judgements** to the plugin's agents. In Claude Code they are `econ-research-evaluation:<agent>`; with other tools, run the same agent instructions (in this plugin's `agents/` folder) as separate passes. Give each agent the manuscript paths, the review folder and the path of `references/`. Each agent writes only to `<review folder>/parts/<agent name>/`.
+   - `core-proposition-reviewer`: A01, A03, A04 and A05 (or E01-E16 and C1-C3 for a thesis), gates G1-G5, depth R0-R3.
+   - `novelty-comparator`: the closest literature and N01-N05. Give it the CP and the manuscript, not your scores.
+   - `figure-reviewer`: V01-V05 after rendering and viewing every figure.
+   - `statement-auditor`: one per main section, run in parallel: the sentence inventory, L scores, logic edges, claims and the six Q tests for every sentence, with issues graded P0-P3.
+   - `reader-prescreen`: answers the six reader questions without seeing the CP, the expected answers or any review file. First write `reader_test.csv` yourself: Q1-Q6 with expected answers and locations, at least three marked critical (core proposition, key indicator, evidence boundary).
+6. **Merge the parts** into the folder's own worksheets: one inventory, unique IDs, consecutive `order` within each source, exactly one adjacency edge for each pair of adjacent sentences (add the section edges between sections yourself; a cross-section edge belongs to the later section). Count sentences, paragraphs, edges, claims and sections yourself and enter the counts in `review.json` under `inventory_counts`. Set `inventory_verified` and `full_scope_verified` to PASS only after checking the inventory against the manuscript.
+7. **Run the scorer**: `python "${CLAUDE_SKILL_DIR}/scripts/score_review.py" <review folder> --output <review folder>/score_result.json` (outside Claude Code: `python scripts/score_review.py ...` from this skill's folder). Fix every `structural_errors` entry first, then read `pending`, `academic_pending` and `known_failures`. The scorer checks arithmetic and structure only.
+8. **Write `report.md`** from the template, in this order: core proposition; CP checks; A, N and V (or D) scores with evidence; G1-G5 and R; L scores and coverage; section diagnostics; logic breaks and off-topic sentences; Q zero-defect counts and the failed sentences; P0-P3 issues with exact rewrites; reader test; separate conclusions for the academic grade, text acceptance (L and Q) and the submission state.
+9. **Tell the user plainly what is unfinished**: missing materials, NE items, UNKNOWN gates, and the human reader test.
+
+### Mode 3: sentence-level audit
+
+For a section or a short text, build the inventory, score L01-L07 where they apply, run Q-T1-Q-T6 on every sentence, record the logic edges, and list every Q failure with its type, the failed test, the reason and a corrected sentence or a deletion. A partial audit never yields a full-text L score or a PASS.
+
+## When is a manuscript READY?
+
+Only when all of the following hold:
+- the academic review is complete and every applicable hard gate has passed;
+- the L gate passes: L >= 90, L03 and L04 >= 90, every other L dimension >= 80, each main section >= 85, no open P0 or P1, the full inventory reviewed, and a human reader scoring at least 11/12 with the three critical questions fully right;
+- the Q gate passes: every sentence passes all six tests or has a justified N/A, and there are zero confirmed invalid statements of any type.
+
+These thresholds are internal and not yet calibrated across many manuscripts; say so when you report against them.
+
+## Field values
+
+- `cp_checks.csv` status: sufficient, partial, missing, NE.
+- `links.csv`: kind sentence, paragraph, section or dependency; relation R01-R12; validity valid, partly valid, invalid or NE.
+- `sentences.csv`: L01, L02, L04 and L07 are 0-4 or NE (L02 may be N/A with `L02_na_reason`); function DIRECT, INDIRECT, BOUNDARY, STRUCTURAL, SUMMARY or UNLINKED; Q_T1-Q_T6 are PASS, FAIL, N/A or NE (Q-T2, Q-T3 and Q-T6 are never N/A; any N/A needs `Q_na_reason`); `Q_codes` lists Q01-Q08, plus EVI when empirical evidence is distorted, for example `Q07;EVI`.
+- `paragraphs.csv`: L05 is 0-4, NE or N/A (with `na_reason`). `claims.csv`: L06 is 0-4 or NE.
+- `issues.csv`: dimension (L01-L07, Q, G1-G5 and so on); code SEM, REF, LOG, REL, EXP, EVI, STY or Q01-Q08; severity P0-P3; status OPEN, IN_PROGRESS, RECHECK or CLOSED (closing needs verification, reviewer and date).
+- `academic_scores.csv`: A01 and A03-A05, N01-N05 and V01-V05 are 0-100; E and C items are whole numbers 0-5; NE where not assessed; A02 and A06 are computed from the N and V totals.
+
+The Chinese values of the original framework (for example 充分, 成立) are accepted as well.

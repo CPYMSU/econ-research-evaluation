@@ -1,0 +1,13 @@
+{
+  "name": "econ-research-evaluation",
+  "version": "1.0.0",
+  "description": "Pre-submission review for economics papers and theses. Check causal claims, compare novelty with the closest literature, and get an evidence-linked revision report.",
+  "author": {
+    "name": "CPYMSU",
+    "url": "https://github.com/CPYMSU"
+  },
+  "homepage": "https://github.com/CPYMSU/econ-research-evaluation",
+  "repository": "https://github.com/CPYMSU/econ-research-evaluation",
+  "license": "MIT AND CC-BY-4.0",
+  "keywords": ["economics", "econometrics", "peer-review", "academic-writing", "research-integrity", "thesis", "agent-skills"]
+}

@@ -1,0 +1,151 @@
+{
+  "framework": "Economics Research Evaluation Framework (method edition)",
+  "version": "1.0",
+  "based_on": "MK V2.4 / L-V1.0 / Q-V1.0 (2026-12-02)",
+  "language_version": "L-V1.0",
+  "statement_validity_version": "Q-V1.0",
+  "date": "2026-12-02",
+  "authority": "references/framework.md, references/language-audit-L.md and references/statement-validity-Q.md; the Chinese edition in references/zh-Hant is the original text",
+  "groups": {
+    "A": {
+      "scale": 100,
+      "items": [
+        {"id": "A01", "name": "Core economic idea", "name_zh": "核心經濟學思想", "weight": 25},
+        {"id": "A02", "name": "Novelty of the core proposition (computed from N)", "name_zh": "核心論點創新程度", "weight": 20},
+        {"id": "A03", "name": "Real-economy significance", "name_zh": "現實經濟意義", "weight": 20},
+        {"id": "A04", "name": "Empirical evidence", "name_zh": "實證證據", "weight": 15},
+        {"id": "A05", "name": "Mathematical and statistical methods", "name_zh": "數學與統計方法", "weight": 10},
+        {"id": "A06", "name": "Academic visualisation (computed from V)", "name_zh": "學術可視化", "weight": 10}
+      ]
+    },
+    "N": {
+      "scale": 100,
+      "items": [
+        {"id": "N01", "name": "Novelty of the core proposition", "name_zh": "核心命題新穎性", "weight": 30},
+        {"id": "N02", "name": "New economic regularity", "name_zh": "新經濟規律", "weight": 25},
+        {"id": "N03", "name": "Knowledge increment", "name_zh": "認知增量", "weight": 20},
+        {"id": "N04", "name": "New mechanism and conditions of validity", "name_zh": "新機制與成立條件", "weight": 15},
+        {"id": "N05", "name": "Testable extensions", "name_zh": "可檢驗的延伸", "weight": 10}
+      ]
+    },
+    "V": {
+      "scale": 100,
+      "items": [
+        {"id": "V01", "name": "Presentation of the economic phenomenon", "name_zh": "經濟現象呈現", "weight": 25},
+        {"id": "V02", "name": "Presentation of the economic mechanism", "name_zh": "經濟機制呈現", "weight": 20},
+        {"id": "V03", "name": "Presentation of statistical results", "name_zh": "統計結果呈現", "weight": 25},
+        {"id": "V04", "name": "Completeness of evidence", "name_zh": "證據完整性", "weight": 20},
+        {"id": "V05", "name": "Visual quality", "name_zh": "視覺表達品質", "weight": 10}
+      ]
+    },
+    "E": {
+      "scale": 5,
+      "items": [
+        {"id": "E01", "name": "Research question and purpose", "name_zh": "研究問題與立意", "weight": 8},
+        {"id": "E02", "name": "Fit with the discipline", "name_zh": "學科方向契合度", "weight": 5},
+        {"id": "E03", "name": "Real-economy significance", "name_zh": "現實經濟意義", "weight": 7},
+        {"id": "E04", "name": "Literature and theoretical foundation", "name_zh": "文獻與理論基礎", "weight": 6},
+        {"id": "E05", "name": "Core economic idea", "name_zh": "核心經濟學思想", "weight": 9},
+        {"id": "E06", "name": "Academic novelty", "name_zh": "學術創新性", "weight": 8},
+        {"id": "E07", "name": "Analysis of economic mechanisms", "name_zh": "經濟機制分析", "weight": 8},
+        {"id": "E08", "name": "Mathematical model", "name_zh": "數學模型構建", "weight": 7},
+        {"id": "E09", "name": "Data reliability", "name_zh": "數據可靠性", "weight": 6},
+        {"id": "E10", "name": "Empirical results and verification", "name_zh": "實證與結果驗證", "weight": 8},
+        {"id": "E11", "name": "Depth and boundaries", "name_zh": "研究深度與邊界", "weight": 5},
+        {"id": "E12", "name": "Unity of theory and evidence", "name_zh": "理論與實證統一性", "weight": 6},
+        {"id": "E13", "name": "Scenario analysis and forecasting", "name_zh": "情景分析與預測", "weight": 4},
+        {"id": "E14", "name": "Policy and practical value", "name_zh": "政策及實踐價值", "weight": 5},
+        {"id": "E15", "name": "Overall structure and narrative", "name_zh": "整體結構與敘事", "weight": 5},
+        {"id": "E16", "name": "Language and defence presentation", "name_zh": "語言及答辯表達", "weight": 3}
+      ]
+    },
+    "C1": {
+      "scale": 5,
+      "items": [
+        {"id": "C1.1", "name": "Core concepts and the economic problem", "name_zh": "核心概念與經濟問題", "weight": 20},
+        {"id": "C1.2", "name": "Assessment of existing theory and literature", "name_zh": "既有理論及文獻評價", "weight": 20},
+        {"id": "C1.3", "name": "The author's theoretical development", "name_zh": "作者的理論發展", "weight": 30},
+        {"id": "C1.4", "name": "Economic mechanism and mathematical derivation", "name_zh": "經濟機制及數學推導", "weight": 20},
+        {"id": "C1.5", "name": "Testable hypotheses", "name_zh": "可檢驗的研究假設", "weight": 10}
+      ]
+    },
+    "C2": {
+      "scale": 5,
+      "items": [
+        {"id": "C2.1", "name": "Data and statistical definitions", "name_zh": "數據及統計口徑", "weight": 15},
+        {"id": "C2.2", "name": "Discovery of economic regularities", "name_zh": "經濟規律的發現", "weight": 25},
+        {"id": "C2.3", "name": "Reliability of the empirical research", "name_zh": "實證研究的可靠性", "weight": 25},
+        {"id": "C2.4", "name": "Explanation of the economic mechanism", "name_zh": "經濟機制的解釋", "weight": 25},
+        {"id": "C2.5", "name": "Testing of the hypotheses", "name_zh": "研究假設的驗證", "weight": 10}
+      ]
+    },
+    "C3": {
+      "scale": 5,
+      "items": [
+        {"id": "C3.1", "name": "Integration of the first two chapters", "name_zh": "前兩章研究成果的整合", "weight": 15},
+        {"id": "C3.2", "name": "Identification of economic bottlenecks and constraints", "name_zh": "經濟瓶頸及約束的識別", "weight": 25},
+        {"id": "C3.3", "name": "Model application and scenario simulation", "name_zh": "模型應用與情景模擬", "weight": 25},
+        {"id": "C3.4", "name": "Solutions and assessment of their effectiveness", "name_zh": "解決方案及其有效性評估", "weight": 25},
+        {"id": "C3.5", "name": "Long-term development and policy significance", "name_zh": "長期發展與政策意義", "weight": 10}
+      ]
+    },
+    "L": {
+      "scale": 4,
+      "items": [
+        {"id": "L01", "name": "Sentence clarity", "name_zh": "單句語義清晰度", "weight": 15},
+        {"id": "L02", "name": "Terms and reference", "name_zh": "術語與指代準確性", "weight": 10},
+        {"id": "L03", "name": "Logical continuity between sentences", "name_zh": "句間邏輯連續性", "weight": 25},
+        {"id": "L04", "name": "Link to the core proposition", "name_zh": "核心論點指向性", "weight": 20},
+        {"id": "L05", "name": "Adequacy of explanation", "name_zh": "解釋充分性", "weight": 10},
+        {"id": "L06", "name": "Consistency of statements with evidence", "name_zh": "表述與證據一致性", "weight": 10},
+        {"id": "L07", "name": "Natural and efficient language", "name_zh": "語言自然性與表達效率", "weight": 10}
+      ]
+    }
+  },
+  "rank_thresholds": [95, 90, 85, 80, 75, 70, 60, 50, 0],
+  "language_gate": {
+    "total": 90,
+    "L03": 90,
+    "L04": 90,
+    "others": 80,
+    "main_chapter": 85,
+    "reader_total": 11,
+    "reader_max": 12,
+    "reader_critical_score": 2,
+    "reader_question_count": 6,
+    "open_P0_P1": 0,
+    "coverage": 1
+  },
+  "academic_dependencies": {"A02": "N", "A06": "V"},
+  "statement_validity": {
+    "weight": null,
+    "types": [
+      {"id": "Q01", "name": "Empty verbiage", "name_zh": "無意義的廢話"},
+      {"id": "Q02", "name": "Nonsense against common sense", "name_zh": "不符合常識的胡話"},
+      {"id": "Q03", "name": "False logical connection", "name_zh": "虛假的邏輯關係"},
+      {"id": "Q04", "name": "Over-abstract statement", "name_zh": "過度抽象的表述"},
+      {"id": "Q05", "name": "Circular argument", "name_zh": "循環論證"},
+      {"id": "Q06", "name": "Pseudo-profundity", "name_zh": "偽深刻表述"},
+      {"id": "Q07", "name": "Wrong or fabricated statement", "name_zh": "錯誤及虛構陳述"},
+      {"id": "Q08", "name": "Content with no function", "name_zh": "無實際作用的內容"}
+    ],
+    "evidence_flag": "EVI",
+    "tests": [
+      {"id": "Q-T1", "name": "Truth", "name_zh": "真實性", "field": "Q_T1", "na_allowed": true},
+      {"id": "Q-T2", "name": "Meaning", "name_zh": "語義", "field": "Q_T2", "na_allowed": false},
+      {"id": "Q-T3", "name": "Information increment", "name_zh": "信息增量", "field": "Q_T3", "na_allowed": false},
+      {"id": "Q-T4", "name": "Logic", "name_zh": "邏輯", "field": "Q_T4", "na_allowed": true},
+      {"id": "Q-T5", "name": "Economic meaning", "name_zh": "經濟含義", "field": "Q_T5", "na_allowed": true},
+      {"id": "Q-T6", "name": "Necessity", "name_zh": "存在必要性", "field": "Q_T6", "na_allowed": false}
+    ],
+    "categories": [
+      {"name": "confirmed incorrect academic statements", "name_zh": "已確認的錯誤學術陳述", "codes": ["Q02"], "codes_without_evidence_flag": ["Q07"]},
+      {"name": "confirmed meaningless sentences", "name_zh": "已確認的無意義句子", "codes": ["Q01", "Q06"]},
+      {"name": "invalid logical inferences", "name_zh": "不成立的邏輯推理", "codes": ["Q03"]},
+      {"name": "unexplained abstract statements", "name_zh": "無法解釋的抽象表述", "codes": ["Q04"]},
+      {"name": "redundant content with no necessary function", "name_zh": "無必要作用的冗餘內容", "codes": ["Q05", "Q08"]},
+      {"name": "distorted or fabricated empirical evidence", "name_zh": "歪曲或虛構的實證證據", "codes_with_evidence_flag": ["Q07"]}
+    ],
+    "gate": {"confirmed_defects_per_category": 0, "open_Q_issues": 0, "coverage": 1}
+  }
+}

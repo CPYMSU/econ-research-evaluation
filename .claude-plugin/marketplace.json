@@ -1,0 +1,16 @@
+{
+  "name": "econ-research-evaluation",
+  "owner": {
+    "name": "CPYMSU",
+    "url": "https://github.com/CPYMSU"
+  },
+  "description": "Tools for evaluating economics research: a written standard for papers and theses, with a review skill, review agents, templates and a scorer.",
+  "plugins": [
+    {
+      "name": "econ-research-evaluation",
+      "source": "./",
+      "description": "Pre-submission review for economics papers and theses. Check causal claims, compare novelty with the closest literature, and get an evidence-linked revision report.",
+      "version": "1.0.0"
+    }
+  ]
+}

@@ -27,16 +27,22 @@ def read_rows(p):
         return list(csv.DictReader(f))
 
 
+def update_metadata(p, **updates):
+    path = p / "review.json"
+    m = json.loads(path.read_text(encoding="utf-8"))
+    m.update(updates)
+    path.write_text(json.dumps(m), encoding="utf-8")
+
+
 def setup(p, chinese_values=False):
     shutil.copytree(ROOT / "templates", p, dirs_exist_ok=True)
-    m = json.loads((p / "review.json").read_text(encoding="utf-8"))
-    m.update(review_id="SYNTHETIC", work_id="TEST", version="synthetic", sha256="0" * 64, reviewer="synthetic fixture",
-             date="2026-12-02", review_scope="synthetic test only", core_proposition="Synthetic test, not a real review.",
-             inventory_verified="PASS", full_scope_verified="PASS", cp_trace_verified="PASS", fidelity_verified="PASS",
-             cross_document_verified="PASS", reader_kind="HUMAN", reader_independent="PASS", reader_date="synthetic",
-             reader_evidence="synthetic fixture; no actual reader",
-             inventory_counts={"chapters": 2, "paragraphs": 2, "sentences": 3, "links": 2, "claims": 2})
-    (p / "review.json").write_text(json.dumps(m), encoding="utf-8")
+    update_metadata(p, review_id="SYNTHETIC", work_id="TEST", version="synthetic", sha256="ab" * 32, reviewer="synthetic fixture",
+                    date="2026-12-02", review_scope="synthetic test only", core_proposition="Synthetic test, not a real review.",
+                    inventory_verified="PASS", full_scope_verified="PASS", cp_trace_verified="PASS", fidelity_verified="PASS",
+                    cross_document_verified="PASS", reader_kind="AGENT", reader_independent="PASS", reader_isolated="PASS",
+                    reader_agent="synthetic Agent", reader_run_id="synthetic run", reader_manuscript_sha256="AB" * 32,
+                    reader_date="2026-12-02", reader_evidence="synthetic fixture; no actual reader",
+                    inventory_counts={"chapters": 2, "paragraphs": 2, "sentences": 3, "links": 2, "claims": 2})
     ok, valid = ("充分", "成立") if chinese_values else ("sufficient", "valid")
     write_rows(p / "cp_checks.csv", [dict(id=f"CP{i:02}", status=ok, evidence="synthetic") for i in range(1, 7)])
     write_rows(p / "cp_map.csv", [dict(branch_id="B01", proposition="synthetic proposition", evidence_type="D", status="synthetic",
@@ -80,6 +86,12 @@ def main():
         r = score_review(p)
         assert r["language"]["gate"] == "PASS", r
         assert r["language"]["total"] == D(100)
+        assert r["language_version"] == "L-V1.1" and r["language"]["reader_total"] == D(12)
+        reader = r["language"]["reader_test"]
+        assert reader["gate"] == "PASS" and reader["kind"] == reader["required_kind"] == "AGENT", reader
+        assert reader["agent"] == "synthetic Agent" and reader["run_id"] == "synthetic run" and reader["date"] == "2026-12-02", reader
+        assert reader["independent"] == reader["isolated"] == "PASS" and reader["manuscript_sha256"] == "AB" * 32, reader
+        assert reader["evidence"] and reader["critical_questions"] == ["Q1", "Q3", "Q5"], reader
         assert r["academic"]["N"]["total"] == D("84.55") and r["academic"]["V"]["total"] == D("90.1")
         assert r["academic"]["A"]["total"] == D("88.62") and r["academic"]["A"]["rank"] == 3
         assert r["statement_validity"]["gate"] == "PASS" and r["text_acceptance"] == "PASS", r["statement_validity"]
@@ -93,17 +105,81 @@ def main():
         r = score_review(p)
         assert r["language"]["gate"] == "FAIL" and r["language"]["total"] == D(100)
         print("PASS: an open P0 overrides a perfect score.")
+        for field, value in (("reader_kind", "AI"), ("reader_kind", "HUMAN"), ("reader_independent", "FAIL"),
+                             ("reader_isolated", "UNKNOWN"), ("reader_isolated", "FAIL"), ("reader_agent", "  "),
+                             ("reader_run_id", "UNKNOWN"), ("reader_date", ""), ("reader_evidence", "NE"),
+                             ("reader_evidence", False), ("reader_manuscript_sha256", ""),
+                             ("reader_manuscript_sha256", "cd" * 32), ("reader_manuscript_sha256", "invalid")):
+            setup(p)
+            update_metadata(p, **{field: value})
+            r = score_review(p)
+            reader = r["language"]["reader_test"]
+            assert r["language"]["gate"] == r["text_acceptance"] == reader["gate"] == "UNKNOWN", (field, value, reader)
+            assert any(field in reason for reason in reader["pending"]), (field, value, reader)
+        print("PASS: informal and unverified runs, including runs bound to an older manuscript hash, remain UNKNOWN.")
         setup(p)
-        m = json.loads((p / "review.json").read_text(encoding="utf-8"))
-        m["reader_kind"] = "AI"
-        (p / "review.json").write_text(json.dumps(m), encoding="utf-8")
+        update_metadata(p, sha256="invalid", reader_manuscript_sha256="invalid")
         r = score_review(p)
-        assert r["language"]["gate"] == "UNKNOWN" and r["text_acceptance"] == "UNKNOWN"
-        print("PASS: an AI-only reader check cannot pass the gate.")
+        assert r["structural_errors"] and r["language"]["reader_test"]["gate"] == "UNKNOWN"
+        print("PASS: a matching malformed hash cannot qualify a reader record.")
         setup(p)
-        m = json.loads((p / "review.json").read_text(encoding="utf-8"))
-        m["inventory_verified"] = "UNKNOWN"
-        (p / "review.json").write_text(json.dumps(m), encoding="utf-8")
+        rows = read_rows(p / "reader_test.csv")
+        for field, value in (("question", "NE"), ("expected_answer", "UNKNOWN"), ("source_location", "N/A"),
+                             ("actual_answer", "ne"), ("reason", "unknown")):
+            row = rows[0].copy()
+            row[field] = value
+            write_rows(p / "reader_test.csv", [row, *rows[1:]])
+            r = score_review(p)
+            reader = r["language"]["reader_test"]
+            assert r["language"]["gate"] == reader["gate"] == "UNKNOWN" and f"Q1: missing {field}" in reader["pending"], reader
+        print("PASS: worksheet placeholders leave the Agent test UNKNOWN even with full scores.")
+        setup(p)
+        rows = read_rows(p / "reader_test.csv")
+        rows[1]["score"] = "1"
+        write_rows(p / "reader_test.csv", rows)
+        r = score_review(p)
+        assert r["language"]["gate"] == r["language"]["reader_test"]["gate"] == "PASS" and r["language"]["reader_total"] == D(11)
+        rows[1]["score"] = "0"
+        write_rows(p / "reader_test.csv", rows)
+        r = score_review(p)
+        assert r["language"]["gate"] == r["language"]["reader_test"]["gate"] == r["text_acceptance"] == "FAIL"
+        assert r["language"]["reader_test"]["known_failures"] == ["reader test below 11/12"]
+        print("PASS: a complete Agent test at 11/12 passes; 10/12 fails.")
+        setup(p)
+        rows = read_rows(p / "reader_test.csv")
+        rows[0]["score"] = "1"
+        rows[0]["actual_answer"] = "Not clear from the text."
+        write_rows(p / "reader_test.csv", rows)
+        r = score_review(p)
+        assert r["language"]["gate"] == r["language"]["reader_test"]["gate"] == "FAIL" and r["language"]["reader_total"] == D(11)
+        assert r["language"]["reader_test"]["known_failures"] == ["Q1 critical question not fully understood"]
+        rows[0]["actual_answer"] = ""
+        write_rows(p / "reader_test.csv", rows)
+        r = score_review(p)
+        assert r["language"]["gate"] == r["language"]["reader_test"]["gate"] == "UNKNOWN" and not r["known_failures"]
+        rows[0]["actual_answer"] = "synthetic answer"
+        write_rows(p / "reader_test.csv", rows)
+        update_metadata(p, reader_isolated="FAIL")
+        r = score_review(p)
+        assert r["language"]["gate"] == r["language"]["reader_test"]["gate"] == "UNKNOWN" and not r["known_failures"]
+        print("PASS: a supported critical miss fails at 11/12; missing answers or isolation leave it UNKNOWN.")
+        setup(p)
+        update_metadata(p, language_rubric_version="L-V1.0", reader_kind="HUMAN", reader_isolated="UNKNOWN", reader_agent="",
+                        reader_run_id="", reader_manuscript_sha256="")
+        r = score_review(p)
+        assert r["language_version"] == "L-V1.0" and r["language"]["gate"] == r["language"]["reader_test"]["gate"] == "PASS"
+        assert not r["structural_errors"] and r["language"]["reader_test"]["required_kind"] == "HUMAN"
+        update_metadata(p, reader_kind="AGENT")
+        r = score_review(p)
+        assert r["language_version"] == "L-V1.0" and r["language"]["gate"] == r["language"]["reader_test"]["gate"] == "UNKNOWN"
+        print("PASS: a historical L-V1.0 review uses the human-reader rule and retains its version.")
+        setup(p)
+        update_metadata(p, language_rubric_version="L-UNKNOWN")
+        r = score_review(p)
+        assert r["language_version"] == "L-UNKNOWN" and r["language"]["reader_test"]["gate"] == "UNKNOWN" and r["structural_errors"]
+        print("PASS: an unsupported language rule version cannot establish a reader outcome.")
+        setup(p)
+        update_metadata(p, inventory_verified="UNKNOWN")
         r = score_review(p)
         assert r["language"]["total"] is None and r["language"]["gate"] == "UNKNOWN" and r["statement_validity"]["gate"] == "UNKNOWN"
         print("PASS: an unverified inventory gives no full-text score.")

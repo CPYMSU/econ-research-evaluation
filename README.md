@@ -4,6 +4,8 @@
 
 An agent skill for reviewing economics papers and theses before submission or defense. It checks whether the evidence supports the paper’s claims, compares its contribution with the closest literature, and produces a report with source locations and revision priorities.
 
+Developed by Peiyuan Cai, an economics researcher at RUDN University. [Author and research](#author-and-research)
+
 | When to use it | What the reviewer returns |
 | --- | --- |
 | Check a causal claim in an empirical economics paper | The claim, its evidence type, the inference the design supports, and a suggested revision |
@@ -30,7 +32,7 @@ It asks five questions of every manuscript:
 - **Is it sound?**
   - Five hard gates that no score can offset: integrity, theory, evidence match, compliance and verifiability.
   - A declared verification depth.
-- **Can a reader follow it?** A sentence-by-sentence language and argument audit, with an independent human reader test.
+- **Can a reader follow it?** A sentence-by-sentence language and argument audit, with an independent Agent reader test.
 - **Does every sentence deserve its place?** A statement-validity audit: no wrong, meaningless, circular, over-abstract or functionless sentence survives to the final version.
 
 ## What it checks
@@ -60,7 +62,7 @@ Every claim is labelled with its evidence type:
 - What a reviewer has not seen or verified is NE or UNKNOWN: never zero, never a pass.
 - Novelty is measured against the closest literature, not by how surprising an idea sounds.
 - No high score offsets a failed gate, an open serious defect or an invalid sentence.
-- An AI may pre-screen the reader test; only an independent human reader can pass it.
+- A fresh reader Agent sees only the manuscript and six fixed questions. A separate reviewer scores its answers. The test requires at least 11/12 and full credit on each critical question.
 - Review results never enter the manuscript's own text.
 
 ## Install in Claude Code
@@ -91,7 +93,7 @@ You can also call the skill directly: `/econ-research-evaluation:econ-paper-revi
 
 For a full review, the skill:
 1. creates a review folder from the templates;
-2. hands independent judgements to five agents: `core-proposition-reviewer`, `novelty-comparator`, `figure-reviewer`, `statement-auditor` (one per section) and `reader-prescreen`;
+2. hands independent judgements to five agents: `core-proposition-reviewer`, `novelty-comparator`, `figure-reviewer`, `statement-auditor` (one per section) and `independent-reader`;
 3. merges their worksheets;
 4. runs the scorer;
 5. writes `report.md`.
@@ -138,9 +140,16 @@ AGENTS.md                  pointer for other AI agents
 - AI reviewers make mistakes. Treat every score as a reviewer's judgement with a stated reason, and check the reasons.
 - The thesis class was first written for a doctoral thesis in world economy. Recalibrate it to your discipline and institution.
 
-## Origin
+## Author and research
 
-This is the public method edition of the author's internal MK Research Evaluation system, V2.4 / L-V1.0 / Q-V1.0 (2 December 2026). The private research-management rules and records are not included.
+**Peiyuan Cai** is the author and maintainer. His academic affiliation is the Department of Economic and Mathematical Modeling, Faculty of Economics, RUDN University. [RUDN department information](https://eng.rudn.ru/science/conferences/international-competition-of-student-project-management-quotskyrocket-projectquot) · [RUDN affiliation in the journal record](https://1economic.ru/lib/127434)
+
+His research goal is to build a **mathematical bridge from micro to macro**. How do firms’ decisions about prices, production, and trading partners add up to changes in inflation, industry output, and trade? Which of those mechanisms can we infer from aggregate data, and which require observations at the level of firms or products?
+
+- **Production and trade diversion.** A two-market model explains how a supplier can fill an additional export order by expanding output or redirecting existing sales. Spare capacity, supply elasticity, and the demand of other buyers determine the balance. [Market size and industrial significance](https://1economic.ru/lib/127433)
+- **Shock size and duration.** In a co-authored preprint, an event-window approach and a volatility model distinguish the size of market shocks from how long they last. [Differentiated crisis transmission in sanctioned markets](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5943490)
+
+This public method edition is based on the author's MK Research Evaluation system, V2.4 (2 December 2026). Method edition 1.1 adopts L-V1.1 for the independent Agent reader test.
 
 The Chinese original is `skills/econ-paper-review/references/zh-Hant/evaluation-framework.zh-Hant.md`. Where the English and the Chinese differ, the Chinese text governs.
 
@@ -151,7 +160,7 @@ The Chinese original is `skills/econ-paper-review/references/zh-Hant/evaluation-
 
 ## Citation
 
-CPYMSU (2026). *Economics Research Evaluation Framework*, method edition 1.0.
+Cai, Peiyuan (CPYMSU). (2026). *Economics Research Evaluation Framework*, method edition 1.1.
 
 https://github.com/CPYMSU/econ-research-evaluation
 

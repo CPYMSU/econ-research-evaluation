@@ -1,6 +1,6 @@
 # <work ID> | Review report: academic value, language and statement validity
 
-Rules: method edition 1.0 (based on MK V2.4 / L-V1.0 / Q-V1.0) | Review ID: | Manuscript version: | SHA-256: | Authors: | Date: | Reviewer:
+Rules: method edition 1.1 (MK V2.4 basis, L-V1.1 / Q-V1.0) | Review ID: | Manuscript version: | SHA-256: | Authors: | Date: | Reviewer:
 
 ## 1. Scope and limits
 Main text, figures, appendices, sources and code actually read; verification depth R0–R3; materials not obtained. Never write an unverified item as PASS.
@@ -31,7 +31,9 @@ Gates G1–G5 (PASS / FAIL / UNKNOWN) with evidence: ; verification depth R: .
 | L06 Consistency of statements with evidence | 10 | | | |
 | L07 Natural and efficient language | 10 | | | |
 
-Full-text L: ; coverage and exclusions: ; main-section scores and tasks: ; traceability to the core proposition: ; open P0/P1: ; reader test, reader role and date: ; fidelity and cross-document consistency: ; L gate: PASS / FAIL / UNKNOWN. An AI pre-screen never counts as the human reader test. Worksheets, score calculation and missing evidence: .
+Record the full-text L score, coverage and exclusions, main-section scores and tasks, traceability to the core proposition, open P0/P1 issues, and fidelity and cross-document consistency. State the L gate (PASS / FAIL / UNKNOWN) with the worksheets, score calculation and any missing evidence.
+
+Record the reader test gate (PASS / FAIL / UNKNOWN), score out of 12, and the critical questions and their scores. Give the Agent identity, run ID, date, tested manuscript SHA-256, verification of independence and manuscript-and-questions-only isolation, and where to find the run evidence. Include the six answers, manuscript locations and scoring reasons in `reader_test.csv`.
 
 ## 4A. Statement validity (Q; no weight; zero-defect gate)
 | Item | Types | Confirmed | Sentence IDs and locations |

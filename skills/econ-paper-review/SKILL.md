@@ -3,18 +3,21 @@ name: econ-paper-review
 description: Review economics papers and theses before submission or defense. Use to identify the core proposition, check causal claims against the evidence and identification strategy, compare novelty with the closest literature, or audit a section sentence by sentence. Produces evidence-linked findings and revision priorities, with a structured report and rubric scores for a full review.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "1.0"
+  version: "1.1"
+  author: "Peiyuan Cai (CPYMSU)"
   based-on: "MK V2.4 / L-V1.0 / Q-V1.0"
 ---
 
 # Economics paper review
 
-This skill applies the Economics Research Evaluation Framework, method edition 1.0. The rules live in `references/`; the scores mean nothing without them, so read the parts you use in full before judging:
+This skill applies the Economics Research Evaluation Framework, method edition 1.1. Read the applicable rules in `references/` in full before scoring.
 
 - `references/framework.md`: principles, evidence types, hard gates G1-G5, verification depth R0-R3, core proposition (CP), journal-paper scores (A, N, V), grades, thesis scores (D: E01-E16, C1-C3), manuscript states, review procedure and report.
 - `references/language-audit-L.md`: the sentence-by-sentence language and argument audit (L01-L07), logic edges R01-R12, the reader test and the L gate.
 - `references/statement-validity-Q.md`: the statement-validity audit (Q01-Q08, Q-T1-Q-T6) and its zero-defect gate.
 - `references/zh-Hant/evaluation-framework.zh-Hant.md`: the Chinese original of all three. If the English and the Chinese differ, the Chinese text governs.
+
+Peiyuan Cai developed the framework. [Author and research](https://github.com/CPYMSU/econ-research-evaluation#author-and-research)
 
 ## Rules that are never relaxed
 
@@ -24,7 +27,7 @@ This skill applies the Economics Research Evaluation Framework, method edition 1
 4. Label every claim with its evidence type: T theory, D descriptive, A statistical association, I identified causal effect, U unverified. Never present an association as a cause.
 5. Judge novelty against the closest existing literature you actually found and read, not by how surprising an idea sounds. If a key comparison paper cannot be obtained, the affected N items are NE.
 6. A high score never offsets a failed hard gate (G1-G5), an open P0 or P1 defect, or a confirmed Q defect.
-7. The reader test needs an independent human reader. An AI pre-screen may be run and must be labelled AI; it can never pass the gate. Tell the user that a person must do the reader test.
+7. The L-V1.1 reader test uses an independent Agent in a fresh session with only the version-locked manuscript and six fixed questions. Report the provenance of that run. Record `UNKNOWN` when the host cannot provide a separate reader context or the run cannot be verified.
 8. Review results, scores and the framework's terms never go into the manuscript's own text.
 
 ## Choose the mode
@@ -46,16 +49,16 @@ Read the whole manuscript. Write the heading "<manuscript ID> | Core proposition
 2. **Open a review folder.** Create `reviews/<work-id>/<date>_<version>_<review-id>/` in the user's project (ask where if unclear) and copy every file from this skill's `templates/` into it. Fill `review.json`: identity, versions, scope, `review_type` A for a journal paper or D for a thesis.
 3. **Extract the text** (DOCX: python-docx or pandoc; PDF: pdftotext or PyMuPDF) and render the figure and equation pages to images.
 4. **Core proposition and local propositions.** Write the CP (mode 1). Fill `cp_map.csv` (B01, B02 and so on, each with T/D/A/I/U), `evidence.csv` and `cp_checks.csv`. Fix the section list in `chapters.csv` (main = YES or NO) before any scoring; a main section cannot be dropped later to pass a gate.
-5. **Delegate the independent judgements** to the plugin's agents. In Claude Code they are `econ-research-evaluation:<agent>`; with other tools, run the same agent instructions (in this plugin's `agents/` folder) as separate passes. Give each agent the manuscript paths, the review folder and the path of `references/`. Each agent writes only to `<review folder>/parts/<agent name>/`.
+5. **Delegate the independent judgements** to the plugin's agents. In Claude Code use `econ-research-evaluation:<agent>`. With other tools, use the same role instructions in separate agent runs. Give the specialist reviewers the manuscript paths, the review folder and the rules, with outputs under `<review folder>/parts/<agent name>/`. Give the independent reader only the handoff below.
    - `core-proposition-reviewer`: A01, A03, A04 and A05 (or E01-E16 and C1-C3 for a thesis), gates G1-G5, depth R0-R3.
    - `novelty-comparator`: the closest literature and N01-N05. Give it the CP and the manuscript, not your scores.
    - `figure-reviewer`: V01-V05 after rendering and viewing every figure.
    - `statement-auditor`: one per main section, run in parallel: the sentence inventory, L scores, logic edges, claims and the six Q tests for every sentence, with issues graded P0-P3.
-   - `reader-prescreen`: answers the six reader questions without seeing the CP, the expected answers or any review file. First write `reader_test.csv` yourself: Q1-Q6 with expected answers and locations, at least three marked critical (core proposition, key indicator, evidence boundary).
+   - `independent-reader`: freeze Q1–Q6 and their expected answers and source locations before delegation. Mark the core proposition, key indicator and evidence boundary questions critical. Start a fresh Agent session that did not take part in drafting, revising or reviewing this work. Provide only the locked manuscript and the six questions. Keep the key, CP summary and all review files outside the handoff. Have a separate reviewer score the returned answers against the frozen key. In `reader_test.csv`, record the actual answers, source locations and scoring reasons. In `review.json`, record `reader_kind: AGENT`, `reader_agent`, `reader_run_id`, `reader_date`, `reader_evidence` and `reader_manuscript_sha256`. Record `reader_independent: PASS` and `reader_isolated: PASS` only after verifying the run and its actual inputs.
 6. **Merge the parts** into the folder's own worksheets: one inventory, unique IDs, consecutive `order` within each source, exactly one adjacency edge for each pair of adjacent sentences (add the section edges between sections yourself; a cross-section edge belongs to the later section). Count sentences, paragraphs, edges, claims and sections yourself and enter the counts in `review.json` under `inventory_counts`. Set `inventory_verified` and `full_scope_verified` to PASS only after checking the inventory against the manuscript.
 7. **Run the scorer**: `python "${CLAUDE_SKILL_DIR}/scripts/score_review.py" <review folder> --output <review folder>/score_result.json` (outside Claude Code: `python scripts/score_review.py ...` from this skill's folder). Fix every `structural_errors` entry first, then read `pending`, `academic_pending` and `known_failures`. The scorer checks arithmetic and structure only.
 8. **Write `report.md`** from the template, in this order: core proposition; CP checks; A, N and V (or D) scores with evidence; G1-G5 and R; L scores and coverage; section diagnostics; logic breaks and off-topic sentences; Q zero-defect counts and the failed sentences; P0-P3 issues with exact rewrites; reader test; separate conclusions for the academic grade, text acceptance (L and Q) and the submission state.
-9. **Tell the user plainly what is unfinished**: missing materials, NE items, UNKNOWN gates, and the human reader test.
+9. **Report unfinished checks** including missing materials, NE items, UNKNOWN gates and any outstanding independent Agent reader test.
 
 ### Mode 3: sentence-level audit
 
@@ -65,7 +68,7 @@ For a section or a short text, build the inventory, score L01-L07 where they app
 
 Only when all of the following hold:
 - the academic review is complete and every applicable hard gate has passed;
-- the L gate passes: L >= 90, L03 and L04 >= 90, every other L dimension >= 80, each main section >= 85, no open P0 or P1, the full inventory reviewed, and a human reader scoring at least 11/12 with the three critical questions fully right;
+- the L gate passes: L >= 90, L03 and L04 >= 90, every other L dimension >= 80, each main section >= 85, no open P0 or P1, the full inventory reviewed, and an independent Agent reader scoring at least 11/12, with 2/2 for each critical question;
 - the Q gate passes: every sentence passes all six tests or has a justified N/A, and there are zero confirmed invalid statements of any type.
 
 These thresholds are internal and not yet calibrated across many manuscripts; say so when you report against them.

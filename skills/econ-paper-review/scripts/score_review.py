@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Economics Research Evaluation Framework, method edition 1.0 (based on MK V2.4 / L-V1.0 / Q-V1.0).
+"""Economics Research Evaluation Framework, method edition 1.1 (MK V2.4 basis, L-V1.1 / Q-V1.0).
 
 Deterministic arithmetic and structural checks of a filled review folder. The script does not judge meaning,
 verify sources or decide that a manuscript is ready: reviewers make every judgement and record its reason.
@@ -62,8 +62,12 @@ def score_review(folder):
     except FileNotFoundError:
         meta = {}
         pending.append("missing review.json")
-    if (meta.get("rubric_version") != RULES["version"] or meta.get("language_rubric_version") != RULES["language_version"]
-            or meta.get("statement_validity_rubric_version") != RULES["statement_validity_version"]):
+    language_version = meta.get("language_rubric_version")
+    required_reader_kind = (RULES["language_reader_kinds"].get(language_version)
+                            if isinstance(language_version, str) else None)
+    versions_match = (meta.get("rubric_version") == RULES["version"] and required_reader_kind is not None
+                      and meta.get("statement_validity_rubric_version") == RULES["statement_validity_version"])
+    if not versions_match:
         errors.append("rule version mismatch: check the rules and templates first; never mix versions")
 
     def keyed(name, idkey):
@@ -144,7 +148,6 @@ def score_review(folder):
     evidence = keyed("evidence", "evidence_id")
     issues = keyed("issues", "issue_id")
     cp = keyed("cp_checks", "id")
-    readers = keyed("reader_test", "question_id")
     for i in range(1, 7):
         r = cp.get(f"CP{i:02}", {})
         st = norm(r.get("status", "NE"), CP_STATUS) or "NE"
@@ -163,7 +166,9 @@ def score_review(folder):
     for key in ("review_id", "work_id", "version", "sha256", "reviewer", "date", "review_scope"):
         if not meta.get(key):
             pending.append("review.json lacks " + key)
-    if meta.get("sha256") and not re.fullmatch("[0-9a-fA-F]{64}", meta["sha256"]):
+    manuscript_hash = meta.get("sha256")
+    valid_manuscript_hash = isinstance(manuscript_hash, str) and re.fullmatch("[0-9a-fA-F]{64}", manuscript_hash) is not None
+    if manuscript_hash and not valid_manuscript_hash:
         errors.append("sha256 has the wrong format")
     for key in ("inventory_verified", "full_scope_verified", "cp_trace_verified", "fidelity_verified", "cross_document_verified"):
         need_status(key)
@@ -364,30 +369,70 @@ def score_review(folder):
             openhi.append(uid)
     if openhi:
         failures.append("open P0/P1: " + ",".join(openhi))
+
+    reader_error_start = len(errors)
+    readers = keyed("reader_test", "question_id")
+    reader_pending, reader_failures = [], []
+    unrecorded = {"", "UNKNOWN", "NE", "N/A"}
     read_scores, crit = {}, []
-    if set(readers) != {f"Q{i}" for i in range(1, 7)}:
-        pending.append("the reader test must have exactly the questions Q1-Q6")
+    question_count = th["reader_question_count"]
+    if set(readers) != {f"Q{i}" for i in range(1, question_count + 1)}:
+        reader_pending.append(f"the reader test must have exactly the questions Q1-Q{question_count}")
     for uid, r in readers.items():
         v = num(r.get("score", "NE"), 2, uid, True)
         read_scores[uid] = v
         for k in ("question", "expected_answer", "source_location", "actual_answer", "reason"):
-            has(r, k, uid)
+            value = r.get(k, "")
+            if not value or (required_reader_kind == "AGENT" and value.upper() in unrecorded):
+                reader_pending.append(f"{uid}: missing {k}")
         if r.get("critical") == "YES":
             crit.append(uid)
             if v is not None and v < D(th["reader_critical_score"]):
-                failures.append(uid + " critical question not fully understood")
+                reader_failures.append(uid + " critical question not fully understood")
         elif r.get("critical") != "NO":
-            pending.append(uid + " critical flag must be YES or NO")
-    rt = sum(read_scores.values()) if len(read_scores) == 6 and all(v is not None for v in read_scores.values()) else None
+            reader_pending.append(uid + " critical flag must be YES or NO")
+    rt = (sum(read_scores.values())
+          if len(read_scores) == question_count and all(v is not None for v in read_scores.values()) else None)
     if rt is None:
-        pending.append("reader test incomplete")
+        reader_pending.append("reader test incomplete")
     elif rt < D(th["reader_total"]):
-        failures.append(f"reader test below {th['reader_total']}/{th['reader_max']}")
+        reader_failures.append(f"reader test below {th['reader_total']}/{th['reader_max']}")
     if len(crit) < 3:
-        pending.append("at least three reader questions (core proposition, key indicator, evidence boundary) must be marked critical")
-    if (meta.get("reader_kind") != "HUMAN" or meta.get("reader_independent") != "PASS" or not meta.get("reader_date")
-            or not meta.get("reader_evidence")):
-        pending.append("no independent human reader test with evidence")
+        reader_pending.append("at least three reader questions (core proposition, key indicator, evidence boundary) must be marked critical")
+    if len(errors) != reader_error_start:
+        reader_pending.append("reader worksheet has structural errors")
+
+    reader_hash = meta.get("reader_manuscript_sha256")
+    if not versions_match:
+        reader_pending.append("reader test rule version mismatch")
+    elif required_reader_kind == "HUMAN":
+        if (meta.get("reader_kind") != "HUMAN" or meta.get("reader_independent") != "PASS"
+                or not meta.get("reader_date") or not meta.get("reader_evidence")):
+            reader_pending.append("no independent human reader test with evidence")
+    elif required_reader_kind == "AGENT":
+        if meta.get("reader_kind") != "AGENT":
+            reader_pending.append("no formal Agent reader test (reader_kind must be AGENT)")
+        if meta.get("reader_independent") != "PASS":
+            reader_pending.append("Agent reader independence unverified (reader_independent must be PASS)")
+        if meta.get("reader_isolated") != "PASS":
+            reader_pending.append("Agent reader isolation to the manuscript and questions unverified (reader_isolated must be PASS)")
+        for key in ("reader_agent", "reader_run_id", "reader_date", "reader_evidence"):
+            value = meta.get(key)
+            if not isinstance(value, str) or value.strip().upper() in unrecorded:
+                reader_pending.append("Agent reader record lacks " + key)
+        if not (valid_manuscript_hash and isinstance(reader_hash, str) and reader_hash.lower() == manuscript_hash.lower()):
+            reader_pending.append("reader_manuscript_sha256 must match the valid SHA-256 in review.json")
+
+    # Under L-V1.1 only a complete, qualifying run can establish a comprehension failure.
+    confirmed_reader_failures = reader_failures if versions_match and (required_reader_kind == "HUMAN" or not reader_pending) else []
+    reader_gate = "FAIL" if confirmed_reader_failures else ("UNKNOWN" if reader_pending else "PASS")
+    pending.extend(reader_pending)
+    failures.extend(confirmed_reader_failures)
+    reader_result = {"gate": reader_gate, "required_kind": required_reader_kind, "kind": meta.get("reader_kind"),
+                     "agent": meta.get("reader_agent"), "run_id": meta.get("reader_run_id"), "date": meta.get("reader_date"),
+                     "evidence": meta.get("reader_evidence"), "independent": meta.get("reader_independent"),
+                     "isolated": meta.get("reader_isolated"), "manuscript_sha256": reader_hash,
+                     "critical_questions": crit, "pending": reader_pending, "known_failures": confirmed_reader_failures}
 
     # Q-V1.0 statement validity: shares the sentence inventory; no weight; zero confirmed defects.
     QV = RULES["statement_validity"]
@@ -466,16 +511,17 @@ def score_review(folder):
                 "coverage": (D(q_done) / q_cells if q_cells else None), "failed_sentences": q_fail, "counts": q_counts,
                 "open_Q_issues": q_open, "pending": q_pending, "known_failures": q_failures}
     text_acceptance = "FAIL" if "FAIL" in (status, q_gate) else ("PASS" if status == "PASS" and q_gate == "PASS" else "UNKNOWN")
-    return {"framework": RULES["framework"], "rule_version": RULES["version"], "language_version": RULES["language_version"],
+    return {"framework": RULES["framework"], "rule_version": RULES["version"], "language_version": language_version,
             "statement_validity_version": RULES["statement_validity_version"], "review_id": meta.get("review_id"),
             "academic": academic, "G_status": meta.get("gates", {}), "review_depth": meta.get("review_depth"),
             "language": {"dimension_results": lang, "total": full_total, "recorded_total": total,
                          "inventory_and_scope_confirmed": full_inventory, "chapter_results": cstats, "reader_total": rt,
-                         "reader_scores": read_scores, "open_P0_P1": openhi, "gate": status},
+                         "reader_scores": read_scores, "reader_test": reader_result, "open_P0_P1": openhi, "gate": status},
             "statement_validity": q_result, "text_acceptance": text_acceptance, "structural_errors": errors,
             "academic_pending": academic_pending, "pending": pending, "known_failures": failures,
-            "notice": ("Arithmetic and structural checks only. Reviewers verify sources, meaning, inventories, evidence and the "
-                       "human reader test; nothing here decides that a manuscript is ready. If structural_errors is not empty, "
+            "notice": ("Arithmetic and structural checks only. Reviewers verify sources, meaning, inventories, evidence and reader "
+                       "run provenance. Reader scores are worksheet entries, with the official status in language.reader_test.gate. "
+                       "If structural_errors is not empty, "
                        "every score is for debugging only.")}
 
 

@@ -1,6 +1,6 @@
 # Economics Research Evaluation Framework (Method Edition)
 
-Economics Research Evaluation Framework · Method edition 1.0 · based on MK V2.4 / L-V1.0 / Q-V1.0
+Economics Research Evaluation Framework · Method edition 1.1 · based on MK V2.4 · L-V1.1 / Q-V1.0
 
 Version date: 2026-12-02 | Purpose: academic review of economics journal papers and theses, acceptance of language and argument, and review of statement validity | Status: weights and thresholds await calibration across manuscripts | Licence: CC BY 4.0
 
@@ -277,7 +277,7 @@ Recommended workflow (may be run on a single paper or on an entire authorised di
 
 3. First complete the core proposition (CP) and the six-layer completeness check in accordance with Section 01A, and build an item-by-item mapping of propositions to evidence; in accordance with Section 02A, check the closest literature and record the novelty difference and the scope of consultation: proposition ID, location in the original text, evidence type, supported / contradicted / unverified, actual economic significance, boundaries of validity and necessary additions. Check consistency among the abstract, introduction, main text, conclusion, figures and tables, and appendices; statistical associations, accounting decompositions, model assumptions and numerical simulations must not be treated as proven causal effects.
 
-4. Score item by item with the fixed weights for D/A/N/V, outputting the reason and evidence location for each item; carry out the G1–G5 and R-depth checks. Complete the L sentence-by-sentence worksheet, scoring and independent comprehension test in accordance with Section 14, and complete the six Q tests and the zero-defect acceptance check on the same worksheet in accordance with Section 15; L is kept separate from the academic score, and impressionistic scores are not passed off as formal sentence-by-sentence scores. Assign P0–P3 and precise revision requirements to each problem one by one, giving priority to problems that could overturn the core conclusion. Scores must not be adjusted because of deadlines, the journal or earlier high scores.
+4. Score item by item with the fixed weights for D/A/N/V, outputting the reason and evidence location for each item; carry out the G1–G5 and R-depth checks. Complete the L sentence-by-sentence worksheet, scoring and independent Agent reader test in accordance with Section 14, and complete the six Q tests and the zero-defect acceptance check on the same worksheet in accordance with Section 15; L is kept separate from the academic score, and impressionistic scores are not passed off as formal sentence-by-sentence scores. Assign P0–P3 and precise revision requirements to each problem one by one, giving priority to problems that could overturn the core conclusion. Scores must not be adjusted because of deadlines, the journal or earlier high scores.
 
 5. Check authorship and submission evidence; report the overall grade, the N novelty grade and the V grade separately. Scores must not be worked backwards to reach a particular grade.
 
@@ -285,7 +285,7 @@ Recommended workflow (may be run on a single paper or on an entire authorised di
 
 ### Standard report template (copy it each time; do not overwrite history)
 
-Review ID: ________　Date: ________　Review rules: method edition 1.0 (V2.4 / L-V1.0 / Q-V1.0)　Work ID: ________　Type: D/A/N/V/L　Title / authors: ________　Manuscript version, path and SHA-256: ________　Actual scope of reading: ________　Materials not obtained: ________　Verification depth R0–R3: ________
+Review ID: ________　Date: ________　Review rules: method edition 1.1 (V2.4 / L-V1.1 / Q-V1.0)　Work ID: ________　Type: D/A/N/V/L　Title / authors: ________　Manuscript version, path and SHA-256: ________　Actual scope of reading: ________　Materials not obtained: ________　Verification depth R0–R3: ________
 
 Core Proposition: write one complete paragraph of academic argument in accordance with Section 01A (Proposition → Method → Evidence → Mechanism → Boundary → Value).
 
@@ -306,7 +306,7 @@ Assessed weight: ____/100; assessed score: ____; complete total (when there is n
 
 Priority: P0 hard defect; P1 affects the core conclusion or obstructs understanding of an important argument; P2 affects interpretation or structure; P3 minor expression / formatting. For the L specialist assessment, see 14.8. Status: open, being revised, awaiting re-review, closed. Closing must be supported by verifiable evidence of correction; an issue cannot be closed on a verbal promise.
 
-Language specialist assessment: L01–L07; number of applicable / assessed units and coverage for each dimension; section scores and tasks; L total / NE; core-proposition tracing; number of open P0/P1 issues; independent reader results; L PASS/FAIL/UNKNOWN; path of the sentence-by-sentence worksheet and mapping of revision IDs; see Section 14 for details.
+Language specialist assessment: L01–L07; number of applicable / assessed units and coverage for each dimension; section scores and tasks; L total / NE; core-proposition tracing; number of open P0/P1 issues; independent Agent reader results and provenance; L PASS/FAIL/UNKNOWN; path of the sentence-by-sentence worksheet and mapping of revision IDs; see Section 14 for details.
 
 Statement validity specialist assessment: sentence-by-sentence coverage of Q-T1–Q-T6; the six zero-defect counts of Section 15.4; list of FAIL sentences (original text, type, tests failed, revision action); Q PASS/FAIL/UNKNOWN and text acceptance (L and Q combined); see Section 15 for details.
 

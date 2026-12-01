@@ -66,7 +66,7 @@ Apply Q-T6 last. Determine whether deleting the sentence would impair the presen
 | `FAIL` | At least one test still has a `FAIL` or a Q defect remains open in the manuscript under review. This takes precedence over `UNKNOWN`. |
 | `UNKNOWN` | There is no confirmed defect, but a test remains `NE`, the inventory has yet to be verified or the worksheets contain a structural error. |
 
-Before finalising the text or marking the manuscript `READY`, require both L and Q to pass. Verify G, R2, N/V, L and formal submission status under their own rules. Resolve all identified defects and keep unverified material pending.
+Before finalising the text or marking the manuscript `READY`, require both L and Q to pass. L includes the independent Agent reader test under §14.8. Verify G, R2, N/V, L and formal submission status under their own rules. Resolve all identified defects and keep unverified material pending.
 
 ## 15.5 | Illustrative examples
 

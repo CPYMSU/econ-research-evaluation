@@ -1,6 +1,6 @@
 # <work ID> | Review report: academic value, language and statement validity
 
-Rules: method edition 1.3 (MK V2.5, universal protocol 1.0, L-V1.1 / Q-V1.0 / W-V1.0 / FR-V1.0) | Review ID: | Manuscript version: | SHA-256: | Authors: | Date: | Reviewer:
+Rules: method edition 1.3 (MK V2.5, universal protocol 1.0, L-V1.1 / Q-V1.0 / W-V1.0 / FR-V1.0 / J-V1.0) | Review ID: | Manuscript version: | SHA-256: | Authors: | Date: | Reviewer:
 
 ## 1. Scope and limits
 Main text, figures, appendices, sources and code actually read; verification depth R0–R3; materials not obtained. Never write an unverified item as PASS.
@@ -107,8 +107,22 @@ By P0–P3: exact location, action, expected improvement, acceptance evidence, a
 - Anchored overclaiming or underclaiming, including any P0 anchor failures
 - Final gate and manuscript readiness recommendation
 
-## 8. Other conclusions
+## 8. Economic Judgment & Scholarly Taste Committee (J-V1.0)
+
+- Assessed draft, SHA-256, review scope, CP and evidence references, and verification depth
+- First reading record, source access and any prior exposure to grades or reviews
+- J1–J7 qualitative judgement, with the clearest contribution, the scholarly comparison, and the practical takeaway
+- Evidence-to-mechanism-to-use chain, evidence limits, and what to retain, restore or repair
+- Recommendation of READY / TARGETED REVISION / HOLD / REFRAME, with rationale and the separate formal gate state
+
+| Issue ID and location | Material effect and evidence | OVER / UNDER / OTHER | Existing rule and priority | Responsible role | Smallest action and closure criterion |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
+Record the minimum verification needed, any prior request withdrawn and why, and when to stop. If there are no material changes to make, say so. Cite prior technical records; do not invent scores.
+
+## 9. Other conclusions
 Report the universal academic assessment, discipline fit, institutional readiness, L/Q/W text acceptance and actual submission state. Record evidence and outstanding checks for each applicable conclusion.
 
-## 9. Change and re-review record
+## 10. Change and re-review record
 Previous review ID and rules: ; revised manuscript hash: ; old-to-new ID map: ; closed and re-check issues: ; new issues and reasons: .

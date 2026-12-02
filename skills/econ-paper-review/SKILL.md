@@ -16,7 +16,8 @@ This skill applies the Economics Research Evaluation Framework, method edition 1
 - `references/language-audit-L.md`: the sentence-by-sentence language and argument audit (L01-L07), logic edges R01-R12, the reader test and the L gate.
 - `references/statement-validity-Q.md`: the statement-validity audit (Q01-Q08, Q-T1-Q-T6) and its zero-defect gate.
 - `references/narrative-preservation-W.md`: W01–W06, the Claims & Boundaries Ledger and mandatory V2.5 text acceptance.
-- [Final manuscript review (FR-V1.0)](references/final-review.md) and its [Traditional Chinese counterpart](references/zh-Hant/final-review.zh-Hant.md): the mandatory last assessment of the central claim, practical meaning, comprehension and expression.
+- [Final manuscript review (FR-V1.0)](references/final-review.md) and its [Traditional Chinese counterpart](references/zh-Hant/final-review.zh-Hant.md): the technical synthesis of the central claim, practical meaning, comprehension and expression.
+- [Economic Judgment & Scholarly Taste Committee (J-V1.0)](references/economic-judgment.md) and its [Traditional Chinese counterpart](references/zh-Hant/economic-judgment.zh-Hant.md): the concluding qualitative recommendation for a full paper, thesis or research proposal review.
 - `references/discipline-calibration.md` and its [Traditional Chinese counterpart](references/zh-Hant/discipline-calibration.zh-Hant.md) guide discipline calibration and separate institution or venue readiness.
 - `references/zh-Hant/evaluation-framework.zh-Hant.md`: the governing Chinese version of the evaluation framework, including L and Q.
 
@@ -42,6 +43,7 @@ Peiyuan Cai developed the framework. [Author and research](https://github.com/CP
 | a sentence-level audit of a section or a short text | 3 |
 | a check of a revised version | 2, with the re-review rules (framework section 12; L section 14.9; Q section 15.3) |
 | establish, revise or apply a subfield-specific scoring profile | 4 |
+| assess the economic value and feasibility of a research proposal | 5 |
 
 ### Mode 1: core proposition
 
@@ -62,8 +64,9 @@ Read the whole manuscript. Write the heading "<manuscript ID> | Core proposition
    - `independent-reader`: freeze Q1–Q6 and their expected answers and source locations before delegation. Mark the core proposition, key indicator and evidence boundary questions critical. Start a fresh Agent session that did not take part in drafting, revising or reviewing this work. Provide only the locked manuscript and the six questions. Keep the key, CP summary and all review files outside the handoff. Have a separate reviewer score the returned answers against the frozen key. In `reader_test.csv`, record the actual answers, source locations and scoring reasons. In `review.json`, record `reader_kind: AGENT`, `reader_agent`, `reader_run_id`, `reader_date`, `reader_evidence` and `reader_manuscript_sha256`. Record `reader_independent: PASS` and `reader_isolated: PASS` only after verifying the run and its actual inputs.
 6. **Merge the parts** into the folder's own worksheets: one inventory, unique IDs, consecutive `order` within each source, exactly one adjacency edge for each pair of adjacent sentences (add the section edges between sections yourself; a cross-section edge belongs to the later section). Count sentences, paragraphs, edges, claims and sections yourself and enter the counts in `review.json` under `inventory_counts`. Set `inventory_verified` and `full_scope_verified` to PASS only after checking the inventory against the manuscript.
 7. **Run the scorer**: `python "${CLAUDE_SKILL_DIR}/scripts/score_review.py" <review folder> --output <review folder>/score_result.json` (outside Claude Code: `python scripts/score_review.py ...` from this skill's folder). Fix every `structural_errors` entry first, then read `pending`, `academic_pending` and `known_failures`. The scorer checks arithmetic and structure only.
-8. **Complete W and the final council review.** Have the methods Auditor verify and freeze `claims_boundaries_ledger.csv` before any narrative revision. Use the `narrative-writer` in a separate authorized revision stage with the prior and new passage mapping. On review-only work, preserve the manuscript and return findings. Dispatch `final-manuscript-reviewer` as the independent Gatekeeper to inspect the locked manuscript, ledger, revision records when applicable, CP, L/Q and actual reader results. Record W01–W06 in `narrative_gates.csv`, including both claim bounds at every required placement. Fill the `narrative` metadata and FR checks in `review.json`. Rerun the scorer. Apply the stage to each full work in a portfolio.
-9. **Write `report.md`** from the template. Lead with the core proposition, evidence and practical significance. Give the four final judgements, six W decisions, checked ledger coverage and exact revision priorities, alongside the independent reader result, L/Q/W, academic scores and applicable gates. Record any outstanding evidence and distinguish internal readiness from actual submission.
+8. **Complete W and FR.** Have the methods Auditor verify and freeze `claims_boundaries_ledger.csv` before any narrative revision. Use `narrative-writer` in a separate authorized revision stage with the passage mapping. Use authorial **we** throughout English manuscript text, including single-author drafts, abstracts and appendices. Use we/our/us/ours and correct agreement, preserving quoted text and authorship records. On review-only work, preserve the source and return findings. The independent `final-manuscript-reviewer` checks the locked draft, ledger, revision records where applicable, CP, L/Q and reader record. Fill `narrative_gates.csv` and the W/FR records in `review.json`, then rerun the scorer.
+9. **Dispatch the final qualitative Committee.** Start `economic-judgment-committee` in a new context with the locked draft, necessary appendices and J instructions only. Wait for its first reading record before providing reviewed evidence, technical gate results, prior grades or editorial notes. In a separate follow-up, reconcile both claim bounds, earlier requests and the independent reader result. Record J1–J7 and one recommendation without a new score or gate. Apply this step to each complete work in a portfolio. For research proposals, distinguish planned work from evidence obtained.
+10. **Write `report.md`** from the template. Lead with the core proposition, evidence and practical significance. Give the FR synthesis, six W decisions, evidence coverage, the Committee recommendation and the minimum necessary actions. Record any outstanding evidence and keep the qualitative recommendation, formal readiness, academic scores and actual submission separate.
 
 ### Mode 3: sentence-level audit
 
@@ -72,6 +75,10 @@ For a section or a short text, build the inventory, score L01-L07 where they app
 ### Mode 4: discipline calibration
 
 Run [the calibration workflow](references/discipline-calibration.md) with the `research-discipline` Agent and a separate council Agent. Pin the approved discipline profile before scoring any target. Record discipline fit on its own 0–5 anchors and record venue readiness against verified requirements. If an approved profile is unavailable, report field fit as pending and continue any requested universal review.
+
+### Mode 5: research proposal
+
+Lock the proposal and available supporting materials. Follow the two-stage Committee handoff in step 9. Evaluate the economic question, likely knowledge gain, plausible mechanism, identification or evidence plan, and scope of the expected interpretation. Mark planned tests and expected findings as pending. Apply only verified requirements in scope and report a qualitative recommendation with the minimum validation or revision needed.
 
 ## When is a manuscript READY?
 

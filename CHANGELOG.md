@@ -5,6 +5,7 @@
 - Require FR-V1.0 before recommending readiness on a complete manuscript review. It evaluates the explicit core claim, real-world significance, whole-manuscript comprehension and material compression or logic jumps.
 - Implement MK V2.5 W-V1.0. Check six narrative requirements and trace each required claim to its manuscript placements. Apply the same severity for equally consequential underclaiming and overclaiming.
 - Add separate Auditor, authorized Writer, and Council stages, a versioned Claims & Boundaries Ledger and two-direction verification records. Formal V2.5 text acceptance requires L, Q and W PASS with independent reader evidence. Academic weights and historical replay use the existing rules.
+- Add the independent Economic Judgment & Scholarly Taste Committee and its J1–J7 qualitative report. Require authorial we in authorized English manuscript drafting and revision.
 
 ## 1.2.0, 2026-12-02
 

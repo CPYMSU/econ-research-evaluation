@@ -31,6 +31,7 @@ A complete score is issued only when sufficient materials have been obtained. Ev
 | L01–L07 | Language and argument quality | Independent 100-point score, five-layer sentence-by-sentence review and submission-readiness acceptance check; does not directly change the academic grade. |
 | Q01–Q08, Q-T1–Q-T6 | Statement validity | No weight and no added points; shares the sentence-by-sentence worksheet with L; finalisation is possible only after confirmed invalid statements have been cleared to zero (zero-defect), and this cannot be offset by any high score. |
 | W01–W06 | Narrative and claim preservation | Trace each necessary claim, limitation and implication into the final manuscript. W is an independent text gate with zero weight. |
+| J1–J7 | Economic judgment and scholarly taste | Evidence-linked qualitative recommendation after the formal checks. J has no score, weight or gate. |
 
 This document is the master text of the rules for the method edition; rubric.json, the review templates and the scoring tool are synchronised with this document. If a contradiction arises, first stop scoring the item concerned and record the discrepancy; do not choose the more lenient standard on your own initiative. Before each finalisation, carry out a separate L acceptance check under Section 14 and complete the Q zero-defect acceptance check under Section 15. Thresholds are not changed in the middle of scoring.
 
@@ -290,7 +291,7 @@ Recommended workflow (may be run on a single paper or on an entire authorised di
 
 5. Check authorship and submission evidence; report the overall grade, the N novelty grade and the V grade separately. Scores must not be worked backwards to reach a particular grade.
 
-6. For a full review, freeze the Auditor's Claims & Boundaries Ledger before narrative revision. Use separate authorized Writer and independent Gatekeeper stages and inspect W01–W06 on the final draft. Verify all required placements alongside the independent reader and close the council synthesis. READY requires passing the relevant academic and text checks. [W-V1.0](narrative-preservation-W.md) · [Final manuscript review](final-review.md)
+6. For a full review, freeze the Auditor's Claims & Boundaries Ledger before narrative revision. Use a separate authorized Writer and independent Gatekeeper. Complete W01–W06 and FR on the final assessed draft. Then send the locked manuscript alone to the Economic Judgment Committee, share formal results after its first reading, and record its qualitative recommendation alongside the formal checks. Formal READY requires all applicable academic and text checks. [W-V1.0](narrative-preservation-W.md) · [FR-V1.0](final-review.md) · [J-V1.0](economic-judgment.md)
 
 7. Output the review report and keep the historical records. If an entire project is scanned, also output a deduplicated list of works and a list of insufficient evidence. Do not renumber without authorisation, or set unknown authors / statuses as certain.
 
@@ -322,6 +323,8 @@ Language specialist assessment: L01–L07; number of applicable / assessed units
 Report Q-T1–Q-T6 coverage, the six zero-defect counts in Section 15.4, and the original wording, issue types, failed tests, and revision actions for FAIL. For W report six decisions, necessary claim-and-location coverage, the locked ledger and role evidence, both directions of material defects, and the combined L/Q/W result.
 
 Final manuscript review: record the four FR judgements with source locations, a plain-language takeaway, the most consequential repairs and the effect on readiness. See [FR-V1.0](final-review.md).
+
+Economic Judgment Committee: record the independent first reading, J1–J7 judgement, reasoned recommendation, material repairs and stopping point. Maintain separate qualitative and formal conclusions. [J-V1.0](economic-judgment.md)
 
 Submission record: journal / formal reviewing body: ____; status code: ____; date, ID, path to the evidence / user confirmation: ____; author independence: ____.
 

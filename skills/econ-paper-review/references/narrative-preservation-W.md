@@ -8,6 +8,8 @@ W independently verifies that a paper expresses the strongest evidence-supported
 2. **Writer.** Use the approved ledger, core proposition, chapter tasks, and venue constraints to explain the argument. With authorization, deliver a revision, actual claim locations, original-to-revised sentence or paragraph mappings, and reasons for changes. Preserve necessary claims, conditions, counterevidence and explanation. Refer substantive changes to the Auditor. For review-only work, deliver findings and proposed changes in the review record.
 3. **Gatekeeper.** Independently compare the assessed draft, the ledger and revision records. Check what the manuscript says beyond the evidence and which supported discoveries, limits or uses the text omits. Read the actual isolated reader answers after the test. Return evidence issues to the Auditor and narrative issues to the Writer. Retain separate outputs and record the scope of the independent review as observed.
 
+Use authorial **we** for authors' own actions when drafting or editing an English manuscript, including single-author text, abstracts and appendices. Use plural agreement and matching pronouns. Preserve verbatim quotations and the authorship record.
+
 ## 16.2 | Gate requirements
 
 | ID | Acceptance |

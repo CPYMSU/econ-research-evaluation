@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.4, 2026-12-03
+
+- Pin the public Core Proposition Writing Library V1.1 in the English and Traditional Chinese committee guides. The 20 existing studies now have rewritten bilingual examples with matching reasoning and evidence. Each case retains its source record and original verification scope.
+
 ## 1.6.3, 2026-12-03
 
 - Give each specialist an independent first reading and qualitative editorial judgment. The abstract, core proposition and introduction roles each write in their own voice before the chair integrates their findings.

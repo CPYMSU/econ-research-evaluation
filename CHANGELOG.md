@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.2, 2026-12-03
+
+- Apply the permanent prohibition of defensive prose to evaluation reports and manuscript writing. Address detached caveats in high-level syntheses and link essential qualifications to the claims they affect.
+- Pin the English and Traditional Chinese committee guides to Research Kingdom v1.0.1.
+
 ## 1.7.1, 2026-12-03
 
 - Point the English and Traditional Chinese committee guides to Research Kingdom v1.0.0.

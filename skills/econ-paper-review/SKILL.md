@@ -3,7 +3,7 @@ name: econ-paper-review
 description: Evaluate economics research in read-only mode or coordinate a creative committee using an approved proposition and versioned author guidance for interpretation and authorized writing.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "1.7.1"
+  version: "1.7.2"
   author: "Peiyuan Cai (CPYMSU)"
   based-on: "MK V2.6 creative committee and MK V2.5 evaluation"
 ---
@@ -22,6 +22,8 @@ Use method edition 1.6 for current work. Use the version and source recorded in 
 A request to evaluate a revised version applies to the named version and confers evaluation authority. A request to edit or write applies to the creative workflow. Start each mode only when the task calls for it. Stop after its requested deliverable.
 
 For a current full evaluation or manuscript-writing task, start with the work's standalone [approved core proposition file](references/core-proposition.md). Retrieve its exact confirmed version or obtain the author's approval of a proposed version before proceeding. Use provisional claims for research and interpretation while evidence is developing. Keep any revised proposition proposed until the author explicitly confirms it, and retain each approved version. Every manuscript sentence advances, supports or delimits the agreed claim. Follow the pinned records when reproducing a historical review.
+
+Defensive prose is permanently prohibited in manuscript writing, revision and evaluation reports. State each finding and its economic implication directly. Describe model implications with the assumptions that produce them and empirical findings within the scope of the evidence. In an abstract, core-proposition synthesis, chapter synthesis or conclusion, remove detached generic caveats. Give an essential qualification at the specific claim, method or evidence it changes. In reviews, identify consequential missing evidence and the inference it leaves unresolved. [Direct expression and evidence limits](references/creative-committee.md#direct-expression-and-evidence-limits)
 
 ## Read-only evaluation
 
@@ -46,8 +48,6 @@ After each specialist records an independent reading, offer pertinent assessment
 In a second turn, continue the same chair run and provide the exact approved proposition or candidate, seven contributions, verified author brief, evidence ledger, and material disagreements. The chair leads the joint economic interpretation before specialists propose prose. Share the chair's synthesis with all seven. The specialists can offer different ways to express the same approved argument. Where evidence warrants a new or changed proposition, use the standalone file workflow and wait for author confirmation of the exact version. The abstract is the approved proposition in reader-ready form. Settle its claim, strongest evidence and scope before developing the body or conclusion. While the author is reviewing the abstract or after the author rejects it, resolve its wording first. Update the abstract first after a changed proposition receives approval. [Committee workflow](references/creative-committee.md)
 
 By default, express the abstract's findings and limits in words and give exact numbers in the body, tables or appendix. Explain the economic mechanism at the strength the evidence permits. Close with what the reader can now understand or judge differently.
-
-Defensive prose is prohibited in drafting and revision. State supported claims and implications directly. Remove boilerplate disclaimers, repeated caveats and blanket hedges. Give essential qualifications once at the claim they change and discuss other limits in the methods or discussion. [Direct expression and evidence limits](references/creative-committee.md#direct-expression-and-evidence-limits)
 
 If the source-only first context or the two-turn handoff cannot be established, label the result provisional and state the limitation. For every T01–T06 YES, require the manuscript identifier and version, paragraph or sentence location, verbatim excerpt checked against the manuscript, and a reason. On reviewed text, an unsupported YES becomes NO and goes to the chair for targeted-revision triage. Reserve unassessed for material outside the reviewed scope or genuinely unavailable. Deliver the chair's eight-part conclusion, integrated manuscript result, and recommendation. The chair decides the academic response. [Chair's instructions](references/chair/AGENTS.md) · [Committee report](templates/committee-consensus.md)
 

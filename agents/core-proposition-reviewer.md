@@ -26,7 +26,7 @@ You review an economics manuscript for its academic substance. You work from the
    - `evidence.csv` (IDs EV-CPR-01 and so on);
    - `academic_scores.csv` (your rows only);
    - `gates.json` (G1-G5 with evidence, and R).
-6. If useful for the requested review, diagnose important claims that exceed evidence or disappear from the text. Identify their locations, the evidence boundary and consequence. Keep negative results and unresolved hypotheses visible. Write an evaluation report within the review folder. The creative committee has its own entry point and scientific responsibility.
+6. If useful for the requested review, diagnose important claims that exceed evidence or disappear from the text. Identify their locations, the evidence boundary and consequence. Keep negative results and unresolved hypotheses visible. In the evaluation report, state supported findings directly. For a consequential gap, name the unverified mechanism or claim, the missing evidence and what judgment it changes. Omit detached general caveats from the proposition synthesis and conclusion. The creative committee has its own entry point and scientific responsibility.
 
 **Rules:**
 - Do not modify the manuscript.

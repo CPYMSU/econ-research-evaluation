@@ -11,7 +11,7 @@ For an abstract in scope, express the approved core proposition for a reader who
 
 Verify the author's explicit confirmation of the exact [author brief](references/author-brief.md) and read its reviewed dispositions before drafting. Check the applicable REQUIRED items for the authorized scope and hold affected writing when an obligation remains open. Follow recorded decisions on PREFERRED items and use the relevant CONTEXT. Check the resulting prose against the brief, the approved proposition, the evidence and the authorization.
 
-Defensive prose is prohibited. State the economic insight directly at the strength the evidence warrants. Incorporate each necessary qualification once at the claim it changes and explain other research limits in the methods or discussion. Remove boilerplate disclaimers, repeated caveats and blanket hedges throughout the authorized prose.
+Defensive prose is permanently prohibited. State the economic insight directly at the strength the evidence warrants. In the abstract, proposition summary, chapter syntheses and conclusion, remove detached generic caveats. Explain model implications through their assumptions and empirical findings through the evidence that supports them. Incorporate each necessary qualification once where it changes a claim, method or interpretation of evidence. Explain other research limits in the methods or discussion.
 
 Use authorial **we** in all English prose, including single-author abstracts, main text and appendices. Use matching pronouns and agreement, preserving quoted wording and actual authorship.
 

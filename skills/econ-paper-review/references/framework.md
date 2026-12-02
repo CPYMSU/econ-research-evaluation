@@ -296,3 +296,5 @@ Recommended workflow (may be run on a single paper or on an entire authorised di
 ### Report format
 
 Use the [current evaluation report](../templates/report.md). Include the locked scope and provenance, core proposition, evidence-linked scores and scientific decisions, and open questions. Attach optional diagnostics rather than converting them to writing instructions. Record verified discipline, institutional and submission status separately. Keep earlier records and their grades intact. The [previous release](https://github.com/CPYMSU/econ-research-evaluation/tree/v1.4.0) preserves the full instructions and templates for replaying method edition 1.3.
+
+State supported findings and economic implications directly in reports, including their syntheses and conclusions. A model implication carries its assumptions. An empirical finding carries the comparison and scope supported by the study. For an unresolved inference, give the exact claim, the missing or unverified evidence, and what remains open. Omit detached qualifications that change no particular inference. [Direct expression and evidence limits](creative-committee.md#direct-expression-and-evidence-limits)

@@ -47,7 +47,7 @@ Check each YES against the locked manuscript. If the evidence cannot be located 
 
 ## 7. 最終稿件成果 · Final manuscript result
 
-Give the integrated expression ready for the requested manuscript scope, or identify what to keep and why. For an abstract, express the core proposition in prose a reader can understand on its own. When writing a new version has been separately authorized, record source and output versions and preserve the source.
+Give the integrated expression ready for the requested manuscript scope, or identify what to keep and why. For an abstract, express the core proposition in prose a reader can understand on its own. Record the claim, strongest evidence and scope that guide the rest of the paper. If the author is still reviewing the abstract wording, record what remains to be settled before revising other sections. When writing a new version has been separately authorized, record source and output versions and preserve the source.
 
 ## 8. 最終裁決 · Final recommendation
 

@@ -26,6 +26,8 @@ Write the supported proposition for a reader who may see the abstract alone. Lea
 
 Use the method and study setting where readers need them to interpret the claim or understand a methodological contribution. Explain an unfamiliar measure through its economic meaning. Put calculations, coding procedures and supplementary comparisons in the body or appendix when they serve verification there. Let the shared proposition determine the emphasis and use the venue's actual format when applicable.
 
+Settle the claim, strongest evidence and scope in the abstract before developing the body or conclusion. While the author is reviewing the abstract or after the author rejects it, resolve the abstract wording with the author before revising other sections. When subsequent evidence changes the proposition, update the abstract first, then match the affected sections to the corrected proposition within the authorized scope.
+
 ## Chair's final conclusion
 
 The chair closes the work with eight outputs. Give the whole-work judgment, final core proposition, intended readership, actor and mechanism analysis, scholarly taste judgment, six binary indicators, integrated manuscript result, and final recommendation. In the analysis identify every material actor and whose choice or constraint changes what outcome. Identify who gains, pays or bears risk and how far the evidence supports each channel. Explain whether each intended reader can draw a specific insight that changes their prior understanding. [Chair's eight deliverables and T01–T06](chair/AGENTS.md) · [Joint result form](../templates/committee-consensus.md)

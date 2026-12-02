@@ -2,7 +2,7 @@
 
 ## 1.6.2, 2026-12-03
 
-- Make the abstract the reader-facing expression of the supported core proposition. Lead with the economic insight and the judgment it changes. Keep evidence designations and material qualifications in view.
+- Make the abstract the reader-facing expression of the supported core proposition. Settle the claim, strongest evidence and scope in the abstract before extending the argument through the body and conclusion.
 - Have the chair lead the joint economic interpretation before specialists draft prose. Use the same proposition throughout the paper. Method edition 1.4 and writing authorization continue to apply.
 
 ## 1.6.1, 2026-12-03

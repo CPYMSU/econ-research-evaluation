@@ -37,7 +37,9 @@ It asks five questions of every manuscript:
 - **Can a reader follow it?** Diagnose language and argument using the appropriate scope. Sentence-level inventories and independent reader evidence are optional.
 - **Does the wording carry the supported argument?** Diagnose misleading statements, evidence overreach and supported ideas lost from the text.
 
-A review is read-only. Request the Creative Committee separately for joint interpretation or drafting. Its seven specialists read the whole work and form a shared proposition. An eighth role reads the manuscript independently before hearing the specialists, then delivers the final expression, six qualitative judgments, and a reasoned conclusion about the audience, the actors whose choices matter, and what readers learn. A separately authorized new version can use that integrated result. [Committee workflow](skills/econ-paper-review/references/creative-committee.md)
+A review is read-only. Request the Creative Committee separately for joint interpretation or drafting. The chair first reads only the locked manuscript in a fresh run. The coordinator saves the first reading before continuing the same run with the seven specialists' findings. The chair delivers the final expression and a reasoned conclusion about the audience, the actors whose choices matter, and what readers learn. Each YES among the six qualitative indicators cites the exact version and a verified passage. A separately authorized new version can use that integrated result. [Committee workflow](skills/econ-paper-review/references/creative-committee.md)
+
+A reframed proposition preserves the frozen protocol, test specifications and each original Confirmatory or Post-hoc label. A proposed new confirmatory test needs separate registration and authorization before execution. [Chair's instructions](skills/econ-paper-review/references/chair/AGENTS.md)
 
 The committee may consult the 2007–2026 Economics Prize cases after the initial reading, selecting useful comparisons by problem, mechanism or evidence. The 2006 case supplements the collection. [Case index](skills/econ-paper-review/references/nobel-calibration.md)
 

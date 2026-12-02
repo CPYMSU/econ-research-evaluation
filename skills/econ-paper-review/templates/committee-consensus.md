@@ -1,6 +1,16 @@
 # Creative Committee chair report
 
-Record the locked version and SHA-256, evidence considered, requested scope, actual participation of the seven specialists and the chair, and material disagreements. Note the chair's independent first reading and any provisional scope.
+Record the requested scope, actual participation of the seven specialists and the chair, evidence considered, and material disagreements.
+
+## Chair run record
+
+| Record | Details |
+| --- | --- |
+| Locked manuscript identifier, version and SHA-256 |  |
+| Chair run identity and first-turn input |  |
+| Timestamp and exact first reading or saved record |  |
+| Timestamp of second-turn handoff, same run identity, and material provided |  |
+| Result provisional and reason, if the source-only reading or handoff is unverified |  |
 
 ## 1. 全文學術定論 · Whole-work scholarly judgment
 
@@ -24,16 +34,16 @@ Explain what to preserve, where the argument needs a clearer explanation, and wh
 
 ## 6. 六項二元指標 · Six binary indicators
 
-| ID | Indicator | YES or NO | Reason and evidence location |
-| --- | --- | --- | --- |
-| T01 | Core proposition |  |  |
-| T02 | Economic mechanism |  |  |
-| T03 | Natural language |  |  |
-| T04 | Reader insight |  |  |
-| T05 | Social actors |  |  |
-| T06 | Audience fit |  |  |
+| ID | Indicator | YES / NO / Unassessed | Manuscript ID and version | Paragraph or sentence | Verified verbatim excerpt | Reason, scope or gap |
+| --- | --- | --- | --- | --- | --- | --- |
+| T01 | Core proposition |  |  |  |  |  |
+| T02 | Economic mechanism |  |  |  |  |  |
+| T03 | Natural language |  |  |  |  |  |
+| T04 | Reader insight |  |  |  |  |  |
+| T05 | Social actors |  |  |  |  |  |
+| T06 | Audience fit |  |  |  |  |  |
 
-Mark unsupported judgments unassessed and state the evidence gap. Use before-and-after passages when both versions were inspected. With one version, state the scope and baseline of the judgment. Each decision is independent and qualitative.
+Check each YES against the locked manuscript. If the evidence cannot be located and verified in the text reviewed, record NO and capture the gap for the chair's targeted-revision triage. Record genuinely unavailable or unreviewed material as Unassessed and explain the limitation. Use before-and-after passages when both versions were inspected. With one version, state the scope and baseline. Each decision is independent and qualitative.
 
 ## 7. 最終稿件成果 · Final manuscript result
 
@@ -42,3 +52,5 @@ Give the integrated expression ready for the requested manuscript scope, or iden
 ## 8. 最終裁決 · Final recommendation
 
 Choose 建議定稿 (recommend finalizing), 定向修訂 (targeted revision), 待核驗 (pending verification), or 重新立論 (reframe the proposition). Explain what led to the decision and the smallest useful follow-up if warranted.
+
+If reframing, identify the frozen protocol and test specifications, retain the original Confirmatory and Post-hoc classifications, and flag unknown classifications and what source would resolve them. Record any prospective confirmatory proposal separately with its registration and authorization status.

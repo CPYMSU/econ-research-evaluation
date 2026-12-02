@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.1, 2026-12-03
+
+- Start the chair's first reading in a fresh context using the locked manuscript alone. Save the exact reading and timestamp before the same chair receives specialist contributions and other evidence. Mark the conclusion provisional if the two-turn handoff cannot be established.
+- Require a manuscript identifier, version, exact location and verified verbatim excerpt for each T01–T06 YES. Route unsupported YES judgments in reviewed text to the chair as NO for targeted-revision triage.
+- Preserve frozen protocols, specifications and original Confirmatory and Post-hoc classifications when reframing. Require separate prospective registration and authorization for new confirmatory work. Continue using method edition 1.4.
+
 ## 1.6.0, 2026-12-03
 
 - Adopt the MK V2.6 creative workflow with a separate eighth role, the Chairman of Economic Judgment & Scholarly Taste. The core specialist convenes the seven specialists. The chair reads the work independently, hears their findings and decides the final academic expression.

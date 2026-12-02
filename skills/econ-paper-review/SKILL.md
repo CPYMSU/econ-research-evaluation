@@ -3,7 +3,7 @@ name: econ-paper-review
 description: Evaluate economics research in read-only mode or coordinate seven specialists and a separate chair for joint manuscript interpretation and separately authorized writing.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "1.6.4"
+  version: "1.6.5"
   author: "Peiyuan Cai (CPYMSU)"
   based-on: "MK V2.6 creative committee and MK V2.5 evaluation"
 ---
@@ -38,6 +38,8 @@ Start the separate `creative-chair` in a fresh context with conversation inherit
 After each specialist records an independent reading, offer pertinent assessments and writing examples as optional references. Specialists decide which arguments are sound and how best to express them. Keep their qualitative judgments independent of scores. Verify substantive objections against data, math, sources, protocol and ethics. When reframing a contradicted proposition, preserve negative results and keep the frozen protocol, recorded test specifications, and Confirmatory or Post-hoc status intact. Record unknown classifications as unknown. Any proposed new confirmatory work requires separate authorization and registration before execution. [Independent editorial judgment and example libraries](references/creative-committee.md#independent-editorial-judgment)
 
 In a second turn, continue the same chair run and provide the candidate claim, seven contributions, evidence ledger, and material disagreements. The chair leads the joint economic interpretation before specialists propose prose. Share the chair's synthesis with all seven and use it to develop a single supported proposition. Each specialist may choose a distinct way to explain it before the chair integrates the result. The abstract is that proposition in reader-ready form. Settle its claim, strongest evidence and scope before developing the body or conclusion. While the author is reviewing the abstract or after the author rejects it, resolve its wording first. If evidence changes the proposition, update the abstract before carrying the change into other sections. [Committee workflow](references/creative-committee.md)
+
+By default, express the abstract's findings and limits in words and give exact numbers in the body, tables or appendix. Explain the economic mechanism at the strength the evidence permits. Close with what the reader can now understand or judge differently.
 
 If the source-only first context or the two-turn handoff cannot be established, label the result provisional and state the limitation. For every T01–T06 YES, require the manuscript identifier and version, paragraph or sentence location, verbatim excerpt checked against the manuscript, and a reason. On reviewed text, an unsupported YES becomes NO and goes to the chair for targeted-revision triage. Reserve unassessed for material outside the reviewed scope or genuinely unavailable. Deliver the chair's eight-part conclusion, integrated manuscript result, and recommendation. The chair decides the academic response. [Chair's instructions](references/chair/AGENTS.md) · [Committee report](templates/committee-consensus.md)
 

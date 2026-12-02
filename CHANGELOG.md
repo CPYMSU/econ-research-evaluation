@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.5, 2026-12-03
+
+- Draft abstracts as economic arguments. Describe findings and limits in words by default, with exact numerical evidence in the body, tables or appendix. Close with the economic judgment the study changes.
+
 ## 1.6.4, 2026-12-03
 
 - Pin the public Core Proposition Writing Library V1.1 in the English and Traditional Chinese committee guides. The 20 existing studies now have rewritten bilingual examples with matching reasoning and evidence. Each case retains its source record and original verification scope.

@@ -5,7 +5,7 @@ license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
   version: "1.3"
   author: "Peiyuan Cai (CPYMSU)"
-  based-on: "MK V2.4 / L-V1.1 / Q-V1.0"
+  based-on: "MK V2.5 / L-V1.1 / Q-V1.0 / W-V1.0"
 ---
 
 # Economics paper review
@@ -15,6 +15,7 @@ This skill applies the Economics Research Evaluation Framework, method edition 1
 - `references/framework.md`: principles, evidence types, hard gates G1-G5, verification depth R0-R3, core proposition (CP), journal-paper scores (A, N, V), grades, thesis scores (D: E01-E16, C1-C3), manuscript states, review procedure and report.
 - `references/language-audit-L.md`: the sentence-by-sentence language and argument audit (L01-L07), logic edges R01-R12, the reader test and the L gate.
 - `references/statement-validity-Q.md`: the statement-validity audit (Q01-Q08, Q-T1-Q-T6) and its zero-defect gate.
+- `references/narrative-preservation-W.md`: W01–W06, the Claims & Boundaries Ledger and mandatory V2.5 text acceptance.
 - [Final manuscript review (FR-V1.0)](references/final-review.md) and its [Traditional Chinese counterpart](references/zh-Hant/final-review.zh-Hant.md): the mandatory last assessment of the central claim, practical meaning, comprehension and expression.
 - `references/discipline-calibration.md` and its [Traditional Chinese counterpart](references/zh-Hant/discipline-calibration.zh-Hant.md) guide discipline calibration and separate institution or venue readiness.
 - `references/zh-Hant/evaluation-framework.zh-Hant.md`: the governing Chinese version of the evaluation framework, including L and Q.
@@ -28,7 +29,7 @@ Peiyuan Cai developed the framework. [Author and research](https://github.com/CP
 3. What you have not seen or verified is NE or UNKNOWN: never zero, never PASS. Do not guess scores and do not claim a replication you did not run.
 4. Label every claim with its evidence type: T theory, D descriptive, A statistical association, I identified causal effect, U unverified. Never present an association as a cause.
 5. Judge novelty against the closest existing literature you actually found and read, not by how surprising an idea sounds. If a key comparison paper cannot be obtained, the affected N items are NE.
-6. A high score never offsets a failed hard gate (G1-G5), an open P0 or P1 defect, or a confirmed Q defect.
+6. Resolve failed hard gates (G1-G5), open P0/P1 findings, confirmed Q defects, and any W material defect before recommending readiness. Apply the same severity to overclaiming and underclaiming of comparable impact.
 7. The L-V1.1 reader test uses an independent Agent in a fresh session with only the version-locked manuscript and six fixed questions. Report the provenance of that run. Record `UNKNOWN` when the host cannot provide a separate reader context or the run cannot be verified.
 8. Review results, scores and the framework's terms never go into the manuscript's own text.
 
@@ -61,8 +62,8 @@ Read the whole manuscript. Write the heading "<manuscript ID> | Core proposition
    - `independent-reader`: freeze Q1–Q6 and their expected answers and source locations before delegation. Mark the core proposition, key indicator and evidence boundary questions critical. Start a fresh Agent session that did not take part in drafting, revising or reviewing this work. Provide only the locked manuscript and the six questions. Keep the key, CP summary and all review files outside the handoff. Have a separate reviewer score the returned answers against the frozen key. In `reader_test.csv`, record the actual answers, source locations and scoring reasons. In `review.json`, record `reader_kind: AGENT`, `reader_agent`, `reader_run_id`, `reader_date`, `reader_evidence` and `reader_manuscript_sha256`. Record `reader_independent: PASS` and `reader_isolated: PASS` only after verifying the run and its actual inputs.
 6. **Merge the parts** into the folder's own worksheets: one inventory, unique IDs, consecutive `order` within each source, exactly one adjacency edge for each pair of adjacent sentences (add the section edges between sections yourself; a cross-section edge belongs to the later section). Count sentences, paragraphs, edges, claims and sections yourself and enter the counts in `review.json` under `inventory_counts`. Set `inventory_verified` and `full_scope_verified` to PASS only after checking the inventory against the manuscript.
 7. **Run the scorer**: `python "${CLAUDE_SKILL_DIR}/scripts/score_review.py" <review folder> --output <review folder>/score_result.json` (outside Claude Code: `python scripts/score_review.py ...` from this skill's folder). Fix every `structural_errors` entry first, then read `pending`, `academic_pending` and `known_failures`. The scorer checks arithmetic and structure only.
-8. **Complete the final manuscript review.** Read FR-V1.0 in full. When the specialists finish, verify and freeze the methods Auditor's `claims_boundaries.csv` ledger. Run `narrative-writer` independently with the ledger and locked manuscript to produce the narrative trace. Then dispatch `final-manuscript-reviewer` as the independent Council with the trace, ledger and merged CP, evidence, L/Q and reader results. Verify each cited passage, record the ledger hash and three role runs, and enter `claim`, `significance`, `comprehension` and `expression` under `final_review` in `review.json`. Rerun the scorer. Apply this stage separately to each work in a portfolio.
-9. **Write `report.md`** from the template. Include the CP and evidence, academic scores, hard gates, verification depth, L/Q, and the reader test. Present the four final judgements, practical takeaway and exact revision priorities before the readiness recommendation. Record the academic grade, discipline fit, venue readiness, text acceptance and actual submission state independently. State any missing materials, NE items and pending gates.
+8. **Complete W and the final council review.** Have the methods Auditor verify and freeze `claims_boundaries_ledger.csv` before any narrative revision. Use the `narrative-writer` in a separate authorized revision stage with the prior and new passage mapping. On review-only work, preserve the manuscript and return findings. Dispatch `final-manuscript-reviewer` as the independent Gatekeeper to inspect the locked manuscript, ledger, revision records when applicable, CP, L/Q and actual reader results. Record W01–W06 in `narrative_gates.csv`, including both claim bounds at every required placement. Fill the `narrative` metadata and FR checks in `review.json`. Rerun the scorer. Apply the stage to each full work in a portfolio.
+9. **Write `report.md`** from the template. Lead with the core proposition, evidence and practical significance. Give the four final judgements, six W decisions, checked ledger coverage and exact revision priorities, alongside the independent reader result, L/Q/W, academic scores and applicable gates. Record any outstanding evidence and distinguish internal readiness from actual submission.
 
 ### Mode 3: sentence-level audit
 
@@ -78,6 +79,7 @@ Only when all of the following hold:
 - the academic review is complete and every applicable hard gate has passed;
 - the L gate passes: L >= 90, L03 and L04 >= 90, every other L dimension >= 80, each main section >= 85, no open P0 or P1, the full inventory reviewed, and an independent Agent reader scoring at least 11/12, with 2/2 for each critical question;
 - the Q gate passes: every sentence passes all six tests or has a justified N/A, and there are zero confirmed invalid statements of any type.
+- the W gate passes all six checks with a locked, verified ledger, all required placements and an independent Gatekeeper. Use L/Q/W for V2.5 text acceptance.
 - the FR-V1.0 gate passes all four final checks for the same full manuscript. A failed check requires revision; incomplete evidence keeps readiness pending.
 
 These thresholds are internal and not yet calibrated across many manuscripts; say so when you report against them.

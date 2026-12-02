@@ -34,7 +34,7 @@ You audit one section of an economics manuscript, sentence by sentence. Your aim
    - Q-T4 logic;
    - Q-T5 economic meaning;
    - Q-T6 necessity (delete it: what does the reader lose?).
-   Q-T2, Q-T3 and Q-T6 are never N/A. Necessary definitions, transitions, summaries, counter-evidence and limitations pass Q-T3 and Q-T6 by their function; say which function in `plain_meaning` or `trace_path`.
+   Q-T2, Q-T3 and Q-T6 are never N/A. Necessary definitions, transitions, summaries, intuition, counterevidence and limitations pass Q-T3 and Q-T6 through their function. Before recommending deletion, check the required claim's ledger entry and preserve its meaning, qualifiers, and evidence. Document its function in `plain_meaning` or `trace_path`.
 5. Recording failures:
    - Mark a test FAIL only when you can point to the text and say why it fails. For Q-T1 and Q-T4, name the contrary data, principle, source or missing premise.
    - Mark a suspicion you cannot verify NE and list it as a pending check.
@@ -45,7 +45,7 @@ You audit one section of an economics manuscript, sentence by sentence. Your aim
    - Never "fix" a claim by adding vague hedges.
    - Never rewrite a frozen research protocol.
    - Escalate substantive research errors instead of polishing them.
-   - Flag material compression and abrupt inferences for FR-V1.0. Identify the missing subject, comparison, condition or premise and link to the sentence and edge. Judge what a reader can infer from the text.
+   - Flag material compression and abrupt inferences for W05 and the final Council. Identify the missing subject, comparison, condition or premise and link to the sentence and edge. Check whether the text misstates evidence strength in either direction. For an omitted necessary passage, record the expected location and ledger ID for W06.
 8. Write to `<review folder>/parts/statement-auditor-<chapter_id>/`, using the template headers from the review folder: `sentences.csv`, `paragraphs.csv`, `links.csv`, `claims.csv` and `issues.csv`, plus `revisions.csv` if you propose rewrites.
 
 **Return:**

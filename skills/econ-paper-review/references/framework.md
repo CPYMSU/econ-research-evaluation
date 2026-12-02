@@ -1,12 +1,12 @@
 # Economics Research Evaluation Framework (Method Edition)
 
-Economics Research Evaluation Framework · Method edition 1.3 · based on MK V2.4 · L-V1.1 / Q-V1.0 / FR-V1.0
+Economics Research Evaluation Framework · Method edition 1.3 · MK V2.5 · L-V1.1 / Q-V1.0 / W-V1.0 / FR-V1.0
 
 Version date: 2026-12-02 | Purpose: academic review of economics journal papers and theses, acceptance of language and argument, and review of statement validity | Status: weights and thresholds await calibration across manuscripts | Licence: CC BY 4.0
 
-The English reference continues in [section 14, Language and argument quality](language-audit-L.md) and [section 15, Statement validity](statement-validity-Q.md). The [Traditional Chinese original](zh-Hant/evaluation-framework.zh-Hant.md) governs any differences in translation.
+The English reference continues in sections 14–16. The Traditional Chinese rules govern translation differences. [Language and argument quality](language-audit-L.md) · [Statement validity](statement-validity-Q.md) · [Narrative and claim preservation](narrative-preservation-W.md) · [Traditional Chinese framework](zh-Hant/evaluation-framework.zh-Hant.md)
 
-This document is the public method edition of the MK Research Evaluation Framework V2.4. It retains the evaluation methods: core proposition, academic scoring, novelty, visualisation, hard gates, verification depth, thesis evaluation, manuscript status, language and argument quality, and statement validity; it removes the original system's private research-management rules, list of personal works and review records of specific manuscripts. It is not the official system of any university, degree committee or journal, and it must not be presented externally as official certification. Sections 07–08, 10–11 and 13 of the original system are not included; all other sections keep their original section numbers so that they can be compared with the original edition.
+This public method edition of MK V2.5 covers the core proposition, academic scoring, novelty, visualisation, hard gates, verification depth, thesis evaluation, manuscript status, language and argument quality, statement validity, and preservation of required claims. Use it for internal research evaluation. Refer to the original sections by their stated numbers.
 
 ## 00 | Operating instructions and rule precedence
 
@@ -30,6 +30,7 @@ A complete score is issued only when sufficient materials have been obtained. Ev
 | G1–G5, R0–R3 | Hard gates, verification depth | A high score does not offset a major defect; an unknown cannot be deemed a pass. |
 | L01–L07 | Language and argument quality | Independent 100-point score, five-layer sentence-by-sentence review and submission-readiness acceptance check; does not directly change the academic grade. |
 | Q01–Q08, Q-T1–Q-T6 | Statement validity | No weight and no added points; shares the sentence-by-sentence worksheet with L; finalisation is possible only after confirmed invalid statements have been cleared to zero (zero-defect), and this cannot be offset by any high score. |
+| W01–W06 | Narrative and claim preservation | Trace each necessary claim, limitation and implication into the final manuscript. W is an independent text gate with zero weight. |
 
 This document is the master text of the rules for the method edition; rubric.json, the review templates and the scoring tool are synchronised with this document. If a contradiction arises, first stop scoring the item concerned and record the discrepancy; do not choose the more lenient standard on your own initiative. Before each finalisation, carry out a separate L acceptance check under Section 14 and complete the Q zero-defect acceptance check under Section 15. Thresholds are not changed in the middle of scoring.
 
@@ -61,7 +62,7 @@ T/D/A/I/U may be listed side by side, proposition by proposition. The evidence t
 | --- | --- |
 | G1 Integrity and data | Data sources, statistical definitions, author contributions, citations, authenticity, experiment records and version traceability; no fabrication or selective concealment. |
 | G2 Theoretical correctness | Key formulas, assumptions, units, derivations, symbols, boundaries and calculations are correct; errors cannot be offset by figures or high scores. |
-| G3 Evidence match | Main conclusions must not go beyond the evidence; proxy variables, counterexamples, failed tests and identification limits must be presented truthfully. |
+| G3 Evidence match | Preserve the evidence strength, scope and meaning of the main conclusions. Disclose proxy variables, counterexamples, failed tests and identification limits. Assess material distortion or suppression here and assess narrative expression under L and W. |
 | G4 Compliance / independent contribution | For the D class, the discipline applicable at the time, personal contribution, defence materials and eligibility must be verified; for the A class, independent contribution, authorship, overlap with related research and submission ethics must be checked. |
 | G5 Verifiability and presentation | The main text, necessary appendices, figures and tables, data and methods can support the core claims; figures and tables must not mislead. Where key materials are missing, the check must await verification. |
 
@@ -265,7 +266,7 @@ A thesis must also complete: unification of theoretical concepts; definition of 
 | Status (fixed code) | Meaning | Condition |
 | --- | --- | --- |
 | IDEA / STUDY / DRAFT | Idea / study in progress / draft | Not yet submitted. |
-| READY | Ready for submission | Internal academic, L language, Q statement validity and FR final manuscript checks passed; not yet submitted. |
+| READY | Ready for submission | Internal academic, L/Q/W text, and FR final manuscript checks passed. Formal submission is pending. |
 | SUBMITTED | Submitted | Formal submission completed, with traceable confirmation. |
 | UNDER_REVIEW / REVISION | Under review / revision request | A normal revision request does not change the submission status; if a major defect is found, work must be paused and re-reviewed. |
 | ACCEPTED | Accepted | Requires confirmation of acceptance; acceptance is not the same as having appeared in print. |
@@ -289,13 +290,13 @@ Recommended workflow (may be run on a single paper or on an entire authorised di
 
 5. Check authorship and submission evidence; report the overall grade, the N novelty grade and the V grade separately. Scores must not be worked backwards to reach a particular grade.
 
-6. For a full manuscript or thesis review, run the [final manuscript review](final-review.md) on the same locked draft before issuing a readiness recommendation. Judge the explicit central claim, the grounded real-world implication, whole-manuscript reading with independent reader evidence and material compression or reasoning jumps. FR has zero weight and is required for READY under method edition 1.3.
+6. For a full review, freeze the Auditor's Claims & Boundaries Ledger before narrative revision. Use separate authorized Writer and independent Gatekeeper stages and inspect W01–W06 on the final draft. Verify all required placements alongside the independent reader and close the council synthesis. READY requires passing the relevant academic and text checks. [W-V1.0](narrative-preservation-W.md) · [Final manuscript review](final-review.md)
 
 7. Output the review report and keep the historical records. If an entire project is scanned, also output a deduplicated list of works and a list of insufficient evidence. Do not renumber without authorisation, or set unknown authors / statuses as certain.
 
 ### Standard report template (copy it each time; do not overwrite history)
 
-Review ID: ________　Date: ________　Review rules: method edition 1.3 (V2.4 / L-V1.1 / Q-V1.0 / FR-V1.0)　Work ID: ________　Type: D/A/N/V/L　Title / authors: ________　Manuscript version, path and SHA-256: ________　Actual scope of reading: ________　Materials not obtained: ________　Verification depth R0–R3: ________
+Review ID: ________　Date: ________　Review rules: method edition 1.3 (V2.5 / L-V1.1 / Q-V1.0 / W-V1.0 / FR-V1.0)　Work ID: ________　Type: D/A/N/V/L　Title / authors: ________　Manuscript version, path and SHA-256: ________　Actual scope of reading: ________　Materials not obtained: ________　Verification depth R0–R3: ________
 
 Core Proposition: write one complete paragraph of academic argument in accordance with Section 01A (Proposition → Method → Evidence → Mechanism → Boundary → Value).
 
@@ -318,7 +319,7 @@ Priority: P0 hard defect; P1 affects the core conclusion or obstructs understand
 
 Language specialist assessment: L01–L07; number of applicable / assessed units and coverage for each dimension; section scores and tasks; L total / NE; core-proposition tracing; number of open P0/P1 issues; independent Agent reader results and provenance; L PASS/FAIL/UNKNOWN; path of the sentence-by-sentence worksheet and mapping of revision IDs; see Section 14 for details.
 
-Statement validity specialist assessment: sentence-by-sentence coverage of Q-T1–Q-T6; the six zero-defect counts of Section 15.4; list of FAIL sentences (original text, type, tests failed, revision action); Q PASS/FAIL/UNKNOWN and text acceptance (L and Q combined); see Section 15 for details.
+Report Q-T1–Q-T6 coverage, the six zero-defect counts in Section 15.4, and the original wording, issue types, failed tests, and revision actions for FAIL. For W report six decisions, necessary claim-and-location coverage, the locked ledger and role evidence, both directions of material defects, and the combined L/Q/W result.
 
 Final manuscript review: record the four FR judgements with source locations, a plain-language takeaway, the most consequential repairs and the effect on readiness. See [FR-V1.0](final-review.md).
 

@@ -37,6 +37,11 @@ def update_metadata(p, **updates):
 
 def setup(p, chinese_values=False):
     shutil.copytree(ROOT / "templates", p, dirs_exist_ok=True)
+    metadata_path = p / "review.json"
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    for key in ("method_edition", "final_review", "narrative_rubric_version", "narrative"):
+        del metadata[key]
+    metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
     update_metadata(p, review_id="SYNTHETIC", work_id="TEST", version="synthetic", sha256="ab" * 32, reviewer="synthetic fixture",
                     date="2026-12-02", review_scope="synthetic test only", core_proposition="Synthetic test, not a real review.",
                     inventory_verified="PASS", full_scope_verified="PASS", cp_trace_verified="PASS", fidelity_verified="PASS",
@@ -266,56 +271,113 @@ def main():
 
         setup(p)
         r = score_review(p)
-        assert r["final_review"]["gate"] == "UNKNOWN" and r["text_acceptance"] == "PASS"
-        metadata_path = p / "review.json"
-        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-        del metadata["final_review"]
-        metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
-        assert score_review(p)["final_review"]["gate"] == "UNKNOWN"
-        del metadata["method_edition"]
-        metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
-        assert "final_review" not in score_review(p)
-        print("PASS: new reviews require FR, and historical records retain the original result shape.")
+        assert "final_review" not in r and "narrative" not in r and r["text_acceptance"] == "PASS"
+        update_metadata(p, method_edition="1.3")
+        r = score_review(p)
+        assert r["final_review"]["gate"] == "UNKNOWN" and r["narrative"]["gate"] == "UNKNOWN"
+        assert r["text_acceptance"] == "UNKNOWN"
+        print("PASS: new reviews require W and FR; historical reviews retain the original gate result and shape.")
 
-        setup(p)
-        ledger = p / "claims_boundaries.csv"
-        write_rows(ledger, [dict(claim_id="CL1", manuscript_location="§1", source_location="Table 1",
-                                 evidence_type="D", status="VERIFIED", defensible_wording="Synthetic claim",
-                                 boundary="Synthetic window", uncertainty="Synthetic limit")])
         final = {
-            "version": "FR-V1.0",
-            "manuscript_sha256": "ab" * 32,
-            "narrative": {
-                "ledger_sha256": hashlib.sha256(ledger.read_bytes()).hexdigest(),
-                "auditor_run": "AUD-1", "writer_run": "WR-1", "council_run": "CNC-1",
-            },
+            "version": "FR-V1.0", "manuscript_sha256": "ab" * 32,
             "checks": {key: {"status": "PASS", "evidence": "synthetic section locator", "finding": "synthetic review"}
                        for key in RULES["final_review"]["checks"]},
         }
         update_metadata(p, final_review=final)
         assert score_review(p)["final_review"]["gate"] == "PASS"
-        ledger.write_bytes(ledger.read_bytes() + b"\n")
-        assert score_review(p)["final_review"]["gate"] == "UNKNOWN"
-        final["narrative"]["ledger_sha256"] = hashlib.sha256(ledger.read_bytes()).hexdigest()
-        final["narrative"]["writer_run"] = final["narrative"]["auditor_run"]
-        update_metadata(p, final_review=final)
-        assert score_review(p)["final_review"]["gate"] == "UNKNOWN"
-        final["narrative"]["writer_run"] = "WR-1"
-        update_metadata(p, final_review=final, reader_isolated="UNKNOWN")
+        update_metadata(p, reader_isolated="UNKNOWN")
         assert score_review(p)["final_review"]["checks"]["comprehension"] == "UNKNOWN"
-        print("PASS: the final gate requires a frozen ledger, distinct role runs and an isolated reader.")
-
-        final["checks"]["expression"].update(status="FAIL", action="Restore the missing premise in §1.")
+        final["checks"]["expression"].update(status="FAIL", action="Restore the missing premise.")
         update_metadata(p, final_review=final, reader_isolated="PASS")
-        r = score_review(p)
-        assert r["final_review"]["gate"] == "FAIL" and r["text_acceptance"] == "PASS"
-        del final["checks"]["expression"]["action"]
-        update_metadata(p, final_review=final)
-        assert score_review(p)["final_review"]["gate"] == "UNKNOWN"
+        assert score_review(p)["final_review"]["gate"] == "FAIL"
         final["manuscript_sha256"] = "cd" * 32
         update_metadata(p, final_review=final)
         assert set(score_review(p)["final_review"]["checks"].values()) == {"UNKNOWN"}
-        print("PASS: a located FR blocker overrides passing text checks. Unsupported or stale FR judgements stay UNKNOWN.")
+        print("PASS: FR uses the isolated reader and rejects stale or unsupported judgements.")
+
+        setup(p)
+        ledger = p / "claims_boundaries_ledger.csv"
+        write_rows(ledger, [dict(ledger_id="WCL1", branch_ids="B01", cp_ids="CP01", role="FACT", importance="REQUIRED",
+                                 necessity="Carries the main contrast", source_ids="EV1", source_location="Table 1",
+                                 evidence_version="synthetic-v1", evidence_type="D", verification="VERIFIED", review_depth="R1",
+                                 exact_result="Primary hypothesis failed; exploratory association 5 to 2 units",
+                                 conditions="Synthetic sample", upper_bound="Descriptive only",
+                                 minimum_informative_claim="5 to 2 in the exploratory series; null main result",
+                                 economic_mechanism="Common exposure could move both outcomes", mechanism_status="Conditional",
+                                 decision_implication="Monitor both series", local_qualifier="The measure is exploratory",
+                                 limitation_home="Results and Discussion limitations", required_locations="abstract;discussion")])
+        gates_file = p / "narrative_gates.csv"
+        gate_rows = [dict(gate_id=f"W{i:02}", unit_id=f"UNIT{i}", ledger_ids="WCL1", required_location="discussion",
+                          actual_sentence_ids="S1", status="PASS", basis="Synthetic verified text at S1",
+                          reviewer="Synthetic Council", date="2026-12-02") for i in range(1, 6)]
+        gate_rows[2].update(evidence_sentence_ids="S1", mechanism_sentence_ids="S2", implication_sentence_ids="S3")
+        gate_rows.extend(dict(gate_id="W06", unit_id=f"WCL1-{location}", ledger_ids="WCL1", required_location=location,
+                              actual_sentence_ids="S3", status="PASS", upper_bound_status="PASS", minimum_claim_status="PASS",
+                              basis="Numbers, negative result and exploratory status preserved at S3 after moving paragraph",
+                              reviewer="Synthetic Council", date="2026-12-02") for location in ("abstract", "discussion"))
+        write_rows(gates_file, gate_rows)
+        narrative = dict(mode="REVIEW_ONLY", manuscript_sha256="ab" * 32, ledger_manuscript_sha256="ab" * 32,
+                         ledger_version="1", ledger_count=1,
+                         ledger_sha256=hashlib.sha256(ledger.read_bytes()).hexdigest(), auditor_run="AUD-1",
+                         auditor_evidence="parts/auditor.md", council_run="CNC-1", council_evidence="parts/council.md",
+                         council_independent="PASS")
+        update_metadata(p, method_edition="1.3", narrative_rubric_version="W-V1.0", narrative=narrative)
+        r = score_review(p)
+        assert r["narrative"]["gate"] == r["text_acceptance"] == "PASS"
+        assert r["narrative"]["assessed_locations"] == r["narrative"]["required_locations"] == 2
+        print("PASS: supported moves, deliberate short sentences and retained negative results qualify with adequate evidence.")
+
+        write_rows(p / "issues.csv", [dict(issue_id="I-L", dimension="L03", severity="P1", status="OPEN")])
+        r = score_review(p)
+        assert r["narrative"]["gate"] == "PASS" and r["language"]["gate"] == r["text_acceptance"] == "FAIL"
+        write_rows(p / "issues.csv", [dict(issue_id="I-Q", dimension="Q", code="Q08", severity="P2", status="OPEN")])
+        r = score_review(p)
+        assert r["narrative"]["gate"] == "PASS" and r["statement_validity"]["gate"] == r["text_acceptance"] == "FAIL"
+        write_rows(p / "issues.csv", [])
+        print("PASS: L and Q each block joint text acceptance independently of passing W.")
+
+        for invalid_rows in (gate_rows[1:], gate_rows[:-1], [dict(gate_rows[0], basis="")]+gate_rows[1:],
+                             gate_rows[:2]+[dict(gate_rows[2], mechanism_sentence_ids="")]+gate_rows[3:],
+                             gate_rows[:-1]+[dict(gate_rows[-1], actual_sentence_ids="")]):
+            write_rows(gates_file, invalid_rows)
+            assert score_review(p)["narrative"]["gate"] == "UNKNOWN"
+        write_rows(gates_file, gate_rows)
+        contents = ledger.read_bytes()
+        ledger.unlink()
+        assert score_review(p)["narrative"]["gate"] == "UNKNOWN"
+        ledger.write_bytes(contents+b"\n")
+        assert score_review(p)["narrative"]["gate"] == "UNKNOWN"
+        ledger.write_bytes(contents)
+        update_metadata(p, narrative=dict(narrative, council_independent="UNKNOWN"))
+        assert score_review(p)["narrative"]["gate"] == "UNKNOWN"
+        update_metadata(p, narrative=dict(narrative, ledger_manuscript_sha256="cd" * 32))
+        assert score_review(p)["narrative"]["gate"] == "UNKNOWN"
+        print("PASS: missing structure, required locations, verified ledger, provenance or evidence remain UNKNOWN.")
+
+        update_metadata(p, narrative=dict(narrative, mode="REVISION", writer_run="WR-1", writer_evidence="parts/writer.md"))
+        assert score_review(p)["narrative"]["gate"] == "UNKNOWN"
+        revision = dict(narrative, mode="REVISION", ledger_manuscript_sha256="cd" * 32,
+                        writer_run="WR-1", writer_evidence="parts/writer.md", ledger_approval="APP-1")
+        update_metadata(p, narrative=revision)
+        assert score_review(p)["narrative"]["gate"] == "PASS"
+        update_metadata(p, narrative=dict(revision, writer_run="AUD-1"))
+        assert score_review(p)["narrative"]["gate"] == "UNKNOWN"
+        update_metadata(p, narrative=narrative)
+        print("PASS: authorized revision needs approved ledger and independent Writer; review-only does not.")
+
+        for direction, field, problem in (("UNDER", "minimum_claim_status", "Core comparison 5 to 2 omitted"),
+                                          ("OVER", "upper_bound_status", "Exploratory qualifier missing, result becomes causal")):
+            write_rows(p / "issues.csv", [dict(issue_id="I-W", dimension="W06", severity="P0", status="OPEN", direction=direction,
+                                              ledger_id="WCL1", expected_location="discussion", problem=problem)])
+            defect = dict(gate_rows[-1], status="FAIL", basis=problem, issue_id="I-W")
+            defect[field] = "FAIL"
+            if direction == "UNDER":
+                defect["actual_sentence_ids"] = ""
+            write_rows(gates_file, gate_rows[:-1]+[defect])
+            r = score_review(p)
+            assert r["language"]["gate"] == r["statement_validity"]["gate"] == "PASS"
+            assert r["narrative"]["gate"] == r["text_acceptance"] == "FAIL"
+        print("PASS: deleted core evidence and a removed exploratory qualifier each fail W and joint text acceptance.")
 
     r = score_review(ROOT / "templates")
     assert r["language"]["gate"] == "UNKNOWN" and r["language"]["total"] is None and not r["structural_errors"]

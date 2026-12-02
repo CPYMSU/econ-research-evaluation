@@ -3,6 +3,7 @@
   "method_edition": "1.3",
   "language_rubric_version": "L-V1.1",
   "statement_validity_rubric_version": "Q-V1.0",
+  "narrative_rubric_version": "W-V1.0",
   "discipline_profile": null,
   "institution_venue_profile": null,
   "review_id": "",
@@ -49,18 +50,28 @@
   "final_review": {
     "version": "FR-V1.0",
     "manuscript_sha256": "",
-    "narrative": {
-      "ledger_sha256": "",
-      "auditor_run": "",
-      "writer_run": "",
-      "council_run": ""
-    },
     "checks": {
       "claim": {"status": "UNKNOWN", "evidence": "", "finding": "", "action": ""},
       "significance": {"status": "UNKNOWN", "evidence": "", "finding": "", "action": ""},
       "comprehension": {"status": "UNKNOWN", "evidence": "", "finding": "", "action": ""},
       "expression": {"status": "UNKNOWN", "evidence": "", "finding": "", "action": ""}
     }
+  },
+  "narrative": {
+    "mode": "REVIEW_ONLY",
+    "manuscript_sha256": "",
+    "ledger_version": "",
+    "ledger_manuscript_sha256": "",
+    "ledger_sha256": "",
+    "ledger_count": null,
+    "auditor_run": "",
+    "auditor_evidence": "",
+    "ledger_approval": "",
+    "writer_run": "",
+    "writer_evidence": "",
+    "council_run": "",
+    "council_evidence": "",
+    "council_independent": "UNKNOWN"
   },
   "submission_status": "UNKNOWN"
 }

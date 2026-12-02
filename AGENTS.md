@@ -1,19 +1,20 @@
 # Instructions for AI agents
 
-This repository holds a standard for evaluating economics manuscripts.
+This repository implements the public economics review method from MK V2.5. MK V2.5 adopts W-V1.0 as a mandatory text gate. Apply the evidence upper bound and the minimum informative claim in every full review.
 
 - To review, grade, pre-submission check or audit an economics paper, thesis, abstract or set of defence slides, read `skills/econ-paper-review/SKILL.md` and follow it.
 - The rules are in `skills/econ-paper-review/references/`:
   - `framework.md`;
   - `language-audit-L.md`;
   - `statement-validity-Q.md`;
+  - `narrative-preservation-W.md` for the Claims & Boundaries Ledger, six W gates, and L/Q/W text acceptance;
   - `final-review.md` for the mandatory last check on full manuscript reviews;
   - `discipline-calibration.md` for discipline and venue-specific work;
   - the Chinese original in `zh-Hant/`.
   Read the parts you apply in full. They are longer than many tools load by default.
-- The files in `agents/` describe independent review passes. Run them separately so that their judgements stay independent.
-- Do not modify the manuscript under review. Write only to the review folder.
-- The scorer is `python skills/econ-paper-review/scripts/score_review.py REVIEW_DIR`. It checks arithmetic and structure, not meaning.
+- Run the Auditor, authorized Writer, and independent Gatekeeper in separate stages with retained evidence. For review-only work write findings to the review folder. Obtain authorization for manuscript changes.
+- Treat overclaiming and underclaiming of the same consequence with the same priority and existing score anchor. Inspect each required ledger entry at its expected place in the argument. A qualifying independent reader and L, Q, and W PASS are required for V2.5 text acceptance.
+- The scorer is `python skills/econ-paper-review/scripts/score_review.py REVIEW_DIR`. It checks arithmetic, the integrity of records, and the documented gate decisions. Agents verify the meaning and reasoning from the manuscript.
 - For discipline profiles use `python skills/econ-paper-review/scripts/discipline_profile.py check PROFILE.json`. A frozen profile requires its separately recorded `--approval APPROVAL.json`.
 
 When you change the rules in this repository:

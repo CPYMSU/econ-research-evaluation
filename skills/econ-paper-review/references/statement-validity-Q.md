@@ -40,6 +40,8 @@ Record `PASS`, `FAIL`, `N/A` or `NE` for each test. Q-T2, Q-T3 and Q-T6 apply to
 
 Apply Q-T6 last. Determine whether deleting the sentence would impair the presentation of the research idea, reasoning or empirical evidence, the completeness of the method or the reader's understanding. If none would suffer, the sentence has no reason to remain. Necessary definitions, transitions, summaries, counter-evidence and research limitations pass Q-T3 and Q-T6 through the function they serve. Record that function in `plain_meaning` or `trace_path`. Abstracts, conclusions and recaps may restate earlier points when doing so helps the reader understand the paper. Any restatement must preserve the conclusions already established.
 
+Check the Claims & Boundaries Ledger during the Q-T3 and Q-T6 deletion tests. Retain every necessary claim, condition, counterevidence item, explanation, and item needed for reproducibility or figure interpretation. Move or combine material where the revision preserves its necessary function. [W-V1.0](narrative-preservation-W.md)
+
 ## 15.3 | Decisions and revisions
 
 1. A `FAIL` on any test confirms a defect. Record the primary type in `Q_codes`, adding secondary types and `EVI` where applicable. In `issues.csv`, record `dimension` as `Q` and include the Q code, original text, problem and revision action.
@@ -66,7 +68,7 @@ Apply Q-T6 last. Determine whether deleting the sentence would impair the presen
 | `FAIL` | At least one test still has a `FAIL` or a Q defect remains open in the manuscript under review. This takes precedence over `UNKNOWN`. |
 | `UNKNOWN` | There is no confirmed defect, but a test remains `NE`, the inventory has yet to be verified or the worksheets contain a structural error. |
 
-Before finalising the text or marking the manuscript `READY`, require both L and Q to pass. L includes the independent Agent reader test under §14.8. Verify G, R2, N/V, L and formal submission status under their own rules. Resolve all identified defects and keep unverified material pending.
+V2.5 text acceptance requires L, Q, and W PASS and the independent Agent reader evidence under §14.8. Check academic gates, verification depth, N/V, and submission status under their own rules. Resolve confirmed defects and keep unverified material pending.
 
 ## 15.5 | Illustrative examples
 

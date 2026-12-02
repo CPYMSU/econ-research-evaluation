@@ -36,7 +36,7 @@ It asks five questions of every manuscript:
 - **Can a reader follow it?** A sentence-by-sentence language and argument audit, with an independent Agent reader test.
 - **Does every sentence deserve its place?** A statement-validity audit: no wrong, meaningless, circular, over-abstract or functionless sentence survives to the final version.
 
-A full review ends with FR-V1.0. The Council checks the explicit claim, the real-world takeaway, what an independent reader understood, and where compressed wording or a missing premise obscures the argument. It checks for both overstated and understated findings against a frozen Claims & Boundaries Ledger. [Final manuscript review](skills/econ-paper-review/references/final-review.md)
+A full review ends with a Council assessment of the explicit claim, its practical meaning, what an independent reader understood, and where compressed wording obscures the argument. W-V1.0 traces every required finding and qualification to its place in the draft and reviews overstatement and understatement against the same frozen Claims & Boundaries Ledger. Text acceptance requires L, Q, and W to pass. [Narrative and claim preservation](skills/econ-paper-review/references/narrative-preservation-W.md) · [Final manuscript review](skills/econ-paper-review/references/final-review.md)
 
 For a review tailored to a discipline or venue, the report presents three independent conclusions.
 
@@ -62,6 +62,7 @@ Start with the calibration guide or inspect the World Economy pilot. The pilot i
 | L01–L07 | Language and argument quality, unit by unit | 0–4 per unit, 0–100 per dimension |
 | Q01–Q08, Q-T1–Q-T6 | Statement validity: six tests on every sentence | zero confirmed defects |
 | FR-V1.0 | Final manuscript review: claim, significance, comprehension and expression | PASS / FAIL / UNKNOWN |
+| W01–W06 | Narrative and claim preservation, including supported content missing from the draft | PASS / FAIL / UNKNOWN |
 
 Every claim is labelled with its evidence type:
 - T: theory;
@@ -111,7 +112,7 @@ For a full review, the skill:
 2. hands independent judgements to five agents: `core-proposition-reviewer`, `novelty-comparator`, `figure-reviewer`, `statement-auditor` (one per section) and `independent-reader`;
 3. merges their worksheets;
 4. runs the scorer;
-5. freezes the Auditor's ledger, runs the narrative Writer and Council separately, then verifies their final checks;
+5. freezes the Auditor's ledger, runs the Writer separately when revisions are authorized, then verifies W and the independent Council's final checks;
 6. writes `report.md`.
 
 A full sentence-by-sentence audit of a long paper takes many agent runs. For a quick result, ask for the core proposition or audit one section.
@@ -166,7 +167,7 @@ His research goal is to build a **mathematical bridge from micro to macro**. How
 - **Production and trade diversion.** A two-market model explains how a supplier can fill an additional export order by expanding output or redirecting existing sales. Spare capacity, supply elasticity, and the demand of other buyers determine the balance. [Market size and industrial significance](https://1economic.ru/lib/127433)
 - **Shock size and duration.** In a co-authored preprint, an event-window approach and a volatility model distinguish the size of market shocks from how long they last. [Differentiated crisis transmission in sanctioned markets](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5943490)
 
-This public method edition is based on the author's MK Research Evaluation system, V2.4 (2 December 2026). Method edition 1.3 adds the FR-V1.0 manuscript review to the existing L-V1.1 independent Agent reader test and discipline and institution calibration.
+Method edition 1.3 implements the author's MK Research Evaluation V2.5. It adds W-V1.0 narrative and claim preservation and the FR-V1.0 closing synthesis. The L-V1.1 independent Agent reader test and discipline and institution calibration also apply.
 
 The Chinese original is `skills/econ-paper-review/references/zh-Hant/evaluation-framework.zh-Hant.md`. Where the English and the Chinese differ, the Chinese text governs.
 

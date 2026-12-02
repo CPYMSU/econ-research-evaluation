@@ -26,7 +26,7 @@ You review an economics manuscript for its academic substance. You work from the
    - `evidence.csv` (IDs EV-CPR-01 and so on);
    - `academic_scores.csv` (your rows only);
    - `gates.json` (G1-G5 with evidence, and R).
-6. For a full review, serve as the FR-V1.0 methods and evidence Auditor. Read the final-review reference and prepare the Claims & Boundaries Ledger before narrative work begins. Freeze the ledger with the review coordinator and record its hash. Include supported results that the manuscript understates, their evidence strength and limits, and unsupported candidate claims.
+6. For an MK V2.5 full review, serve as the methods and evidence Auditor. Read W-V1.0 and prepare `claims_boundaries_ledger.csv` before narrative work begins. Freeze the ledger with the coordinator and preserve its version, hash, and source locations. For each required result record the evidence upper bound, minimum informative claim, scope, necessary local qualifiers, economic implication, and required manuscript locations. Retain negative results and unsupported or unresolved hypotheses with their evidence status. Focus this stage on fact and inference checking.
 
 **Rules:**
 - Do not modify the manuscript.

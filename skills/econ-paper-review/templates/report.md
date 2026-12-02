@@ -1,6 +1,6 @@
 # <work ID> | Review report: academic value, language and statement validity
 
-Rules: method edition 1.3 (universal protocol 1.0, L-V1.1 / Q-V1.0 / FR-V1.0) | Review ID: | Manuscript version: | SHA-256: | Authors: | Date: | Reviewer:
+Rules: method edition 1.3 (MK V2.5, universal protocol 1.0, L-V1.1 / Q-V1.0 / W-V1.0 / FR-V1.0) | Review ID: | Manuscript version: | SHA-256: | Authors: | Date: | Reviewer:
 
 ## 1. Scope and limits
 Main text, figures, appendices, sources and code actually read; verification depth R0–R3; materials not obtained. Never write an unverified item as PASS.
@@ -61,7 +61,22 @@ Record the reader test gate (PASS / FAIL / UNKNOWN), score out of 12, and the cr
 | redundant content with no necessary function | Q05; Q08 | | |
 | distorted or fabricated empirical evidence | Q07 + EVI | | |
 
-Q-T1–Q-T6 coverage: ; N/A reasons checked: ; open Q issues: ; Q gate: PASS / FAIL / UNKNOWN; text acceptance (L and Q together): PASS / FAIL / UNKNOWN. Failed sentences (original, type, failed test, action): sentences.csv and issues.csv.
+Record Q-T1–Q-T6 coverage, checked N/A reasons, open issues and Q gate status. See sentences.csv and issues.csv for the original wording, failed test, issue type, and action.
+
+## 4B. Narrative and claim preservation (W)
+
+Record the locked Claims & Boundaries Ledger version, SHA-256, total required claims and placements, inspected placements, and adequate placements. Record Auditor and independent Gatekeeper run IDs and evidence. For authorized revisions include the Writer record and old-to-new map.
+
+| Gate | PASS / FAIL / UNKNOWN | Ledger and passage IDs or expected location | Evidence and required action |
+| --- | --- | --- | --- |
+| W01 Core visibility | | | |
+| W02 Introduction synthesis | | | |
+| W03 Argument arc | | | |
+| W04 Boundaries in context | | | |
+| W05 Compression and motivation | | | |
+| W06 Required claims and locations | | | |
+
+List overclaiming and underclaiming findings, impact, priority, and their shared issue IDs. Identify the needed correction and whether it belongs to the Auditor or Writer. Record W and joint L/Q/W text acceptance.
 
 ## 5. Sentence and edge problems, by priority
 | Issue ID / sentence or edge ID | Original | Meaning, function and premises | Defect | Revised sentence / action | Evidence / boundary | Re-check |
@@ -93,7 +108,7 @@ By P0–P3: exact location, action, expected improvement, acceptance evidence, a
 - Final gate and manuscript readiness recommendation
 
 ## 8. Other conclusions
-Report the universal academic assessment, discipline fit, institutional readiness, L/Q text acceptance and actual submission state. Record evidence and outstanding checks for each applicable conclusion.
+Report the universal academic assessment, discipline fit, institutional readiness, L/Q/W text acceptance and actual submission state. Record evidence and outstanding checks for each applicable conclusion.
 
 ## 9. Change and re-review record
 Previous review ID and rules: ; revised manuscript hash: ; old-to-new ID map: ; closed and re-check issues: ; new issues and reasons: .

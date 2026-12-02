@@ -3,8 +3,8 @@
 ## 1.3.0, 2026-12-02
 
 - Require FR-V1.0 before recommending readiness on a complete manuscript review. It evaluates the explicit core claim, real-world significance, whole-manuscript comprehension and material compression or logic jumps.
-- Add separate Auditor, Writer and Council runs with a frozen Claims & Boundaries Ledger. Apply narrative anchors and symmetric checks for overclaiming and underclaiming.
-- Add final gate records and structural checks while preserving academic weights, L/Q text acceptance and replay of earlier reviews.
+- Implement MK V2.5 W-V1.0. Check six narrative requirements and trace each required claim to its manuscript placements. Apply the same severity for equally consequential underclaiming and overclaiming.
+- Add separate Auditor, authorized Writer, and Council stages, a versioned Claims & Boundaries Ledger and two-direction verification records. Formal V2.5 text acceptance requires L, Q and W PASS with independent reader evidence. Academic weights and historical replay use the existing rules.
 
 ## 1.2.0, 2026-12-02
 

@@ -10,13 +10,14 @@ Standard library only. Exit code 2 means the worksheets have structural errors.
 """
 import argparse
 import csv
-import hashlib
 import json
 import re
 import sys
 from collections import Counter, defaultdict
 from decimal import Decimal as D, InvalidOperation
 from pathlib import Path
+
+from narrative_audit import gate_status, recorded, score_narrative
 
 ROOT = Path(__file__).resolve().parent.parent
 RULES = json.loads((ROOT / "rubric.json").read_text(encoding="utf-8"))
@@ -46,17 +47,13 @@ def serial(x):
     raise TypeError(type(x))
 
 
-def recorded(value):
-    return isinstance(value, str) and value.strip().upper() not in ("", "NE", "UNKNOWN", "N/A")
-
-
-def score_final_review(folder, meta, full_inventory, reader_gate):
+def score_final_review(meta, full_inventory, reader_gate):
     rule = RULES["final_review"]
     record = meta.get("final_review")
     if "final_review" not in meta and meta.get("method_edition") != rule["introduced_in"]:
         return None
 
-    pending, failures, checked = [], [], {}
+    pending, failures = [], []
     record = record if isinstance(record, dict) else {}
     manuscript_hash, review_hash = meta.get("sha256"), record.get("manuscript_sha256")
     version_matches = record.get("version") == rule["version"]
@@ -69,51 +66,35 @@ def score_final_review(folder, meta, full_inventory, reader_gate):
     if not full_inventory:
         pending.append("whole-manuscript inventory is not verified or has structural errors")
 
-    narrative = record.get("narrative")
-    narrative = narrative if isinstance(narrative, dict) else {}
-    ledger_path = folder / "claims_boundaries.csv"
-    ledger_hash = narrative.get("ledger_sha256")
-    if not recorded(ledger_hash) or not ledger_path.is_file():
-        pending.append("Claims & Boundaries Ledger or its frozen SHA-256 is missing")
-    else:
-        try:
-            ledger = ledger_path.read_bytes()
-            if hashlib.sha256(ledger).hexdigest() != ledger_hash.lower():
-                pending.append("Claims & Boundaries Ledger hash differs from its frozen SHA-256")
-            if not any(recorded(row.get("claim_id"))
-                       for row in csv.DictReader(ledger.decode("utf-8-sig").splitlines(keepends=True))):
-                pending.append("Claims & Boundaries Ledger has no claims")
-        except (OSError, UnicodeError, csv.Error):
-            pending.append("Claims & Boundaries Ledger could not be read")
-    role_runs = [narrative.get(key) for key in ("auditor_run", "writer_run", "council_run")]
-    if not all(recorded(run) for run in role_runs) or len({run.strip() for run in role_runs}) != 3:
-        pending.append("the Auditor, Writer and Council need separate run references")
+    def judgements(field, required_checks):
+        rows = record.get(field)
+        rows = rows if isinstance(rows, dict) else {}
+        checked = {}
+        for name in required_checks:
+            row = rows.get(name)
+            row = row if isinstance(row, dict) else {}
+            verdict = row.get("status")
+            required = ("evidence", "finding", "action") if verdict == "FAIL" else ("evidence", "finding")
+            if not (version_matches and hash_matches and verdict in ("PASS", "FAIL")
+                    and all(recorded(row.get(key)) for key in required)):
+                verdict = "UNKNOWN"
+                pending.append(name + ": missing or unverified assessment evidence")
+            if verdict == "FAIL":
+                failures.append(name + ": evidenced defect requiring revision")
+            checked[name] = verdict
+        return checked
 
-    rows = record.get("checks")
-    rows = rows if isinstance(rows, dict) else {}
-    for name in rule["checks"]:
-        row = rows.get(name)
-        row = row if isinstance(row, dict) else {}
-        verdict = row.get("status")
-        required = ("evidence", "finding", "action") if verdict == "FAIL" else ("evidence", "finding")
-        fields_complete = all(recorded(row.get(key)) for key in required)
-        if not (version_matches and hash_matches and verdict in ("PASS", "FAIL") and fields_complete):
-            verdict = "UNKNOWN"
-            pending.append(name + ": missing or unverified assessment evidence")
-        if verdict == "FAIL":
-            failures.append(name + ": evidenced defect requiring revision")
-        if name == "comprehension" and version_matches and hash_matches:
-            if reader_gate == "UNKNOWN":
-                pending.append(name + ": independent Agent reader evidence is incomplete")
-                if verdict == "PASS":
-                    verdict = "UNKNOWN"
-            elif reader_gate == "FAIL":
-                failures.append(name + ": independent Agent reader gate failed")
-                verdict = "FAIL"
-        checked[name] = verdict
-
+    checks = judgements("checks", rule["checks"])
+    if version_matches and hash_matches:
+        if reader_gate == "UNKNOWN":
+            pending.append("comprehension: independent Agent reader evidence is incomplete")
+            if checks["comprehension"] == "PASS":
+                checks["comprehension"] = "UNKNOWN"
+        elif reader_gate == "FAIL":
+            failures.append("comprehension: independent Agent reader gate failed")
+            checks["comprehension"] = "FAIL"
     gate = "FAIL" if failures else ("UNKNOWN" if pending else "PASS")
-    return {"version": rule["version"], "gate": gate, "checks": checked,
+    return {"version": rule["version"], "gate": gate, "checks": checks,
             "pending": pending, "known_failures": failures}
 
 
@@ -438,7 +419,9 @@ def score_review(folder):
         closed = status == "CLOSED" and all(r.get(k) for k in ("verification", "reviewer", "date"))
         if status == "CLOSED" and not closed:
             pending.append(uid + " closed without verification, reviewer and date")
-        if severity in ("P0", "P1") and not closed:
+        is_w_only = (r.get("dimension") in {"W", *RULES["narrative_gate"]["required_gates"]}
+                     and not any(field.strip().startswith("L") for field in r.get("related_gates", "").split(";")))
+        if severity in ("P0", "P1") and not closed and not is_w_only:
             openhi.append(uid)
     if openhi:
         failures.append("open P0/P1: " + ",".join(openhi))
@@ -583,9 +566,13 @@ def score_review(folder):
     q_result = {"version": RULES["statement_validity_version"], "gate": q_gate, "tests_total": q_cells, "tests_answered": q_done,
                 "coverage": (D(q_done) / q_cells if q_cells else None), "failed_sentences": q_fail, "counts": q_counts,
                 "open_Q_issues": q_open, "pending": q_pending, "known_failures": q_failures}
-    text_acceptance = "FAIL" if "FAIL" in (status, q_gate) else ("PASS" if status == "PASS" and q_gate == "PASS" else "UNKNOWN")
+    narrative = score_narrative(folder, meta, RULES, sentences, issues, branches, cp, evidence)
+    acceptance_gates = {"L": status, "Q": q_gate}
+    if narrative is not None:
+        acceptance_gates["W"] = narrative["gate"]
+    text_acceptance = gate_status([acceptance_gates[key] for key in RULES["text_gate"] if key in acceptance_gates])
     final_reader_gate = reader_gate if required_reader_kind == "AGENT" else "UNKNOWN"
-    final_review = score_final_review(folder, meta, full_inventory and not errors, final_reader_gate)
+    final_review = score_final_review(meta, full_inventory and not errors, final_reader_gate)
     result = {"framework": RULES["framework"], "rule_version": RULES["version"], "language_version": language_version,
             "statement_validity_version": RULES["statement_validity_version"], "review_id": meta.get("review_id"),
             "academic": academic, "G_status": meta.get("gates", {}), "review_depth": meta.get("review_depth"),
@@ -600,6 +587,8 @@ def score_review(folder):
                        "every score is for debugging only.")}
     if final_review is not None:
         result["final_review"] = final_review
+    if narrative is not None:
+        result["narrative"] = narrative
     return result
 
 

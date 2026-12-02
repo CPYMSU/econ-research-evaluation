@@ -1,6 +1,6 @@
 # Author guidance for a committee run
 
-The author requirements liaison prepares a private brief for every creative committee run. It identifies the exact author instructions that apply to the work and scope. Keep the brief with the approved [core proposition](core-proposition.md), source evidence and authorization records. Each record serves its own purpose.
+The author requirements liaison explains the committee's reasoning to the author and carries the author's decisions back into every creative committee run. The private brief identifies the exact instructions that apply to the work and scope. Keep it with the approved [core proposition](core-proposition.md), source evidence and authorization records.
 
 ## Levels
 
@@ -12,10 +12,11 @@ The author requirements liaison prepares a private brief for every creative comm
 
 ## Prepare, discuss and confirm
 
-1. Invoke `author-requirements-liaison` at intake. Supply the latest author request, relevant standing and project instructions and any prior brief. The liaison records each item's stable ID, level, scope, source locator and a check the committee can perform. An explicit update supersedes an earlier instruction within the same scope. Keep unspecified or conflicting material decisions open for the author, and continue unaffected work.
+1. Invoke `author-requirements-liaison` at intake. Supply the latest author request, relevant standing and project instructions and any prior brief. Preserve the author's original wording and source locator. An explicit update supersedes an earlier instruction within the same scope. Keep unspecified or conflicting material decisions open for the author, and continue unaffected work.
 2. Use the [template](../templates/author-brief.md) in a private project or run directory. Save `AUTHOR_BRIEF.vNNN.md` and retain earlier editions when requirements change. Record the liaison's actual preparation or verification. If no applicable instructions were supplied, record that fact. Reuse an unchanged confirmed version after checking its sources and scope.
-3. Keep new or materially changed guidance as a candidate while it is being discussed. After independent readings, share it with the affected specialists and with the chair in Turn 2. If there is no draft, make the handoff after the experts' initial appraisal of the research inputs. Ask what is feasible, what choices the wording leaves open, and which parts of the proposed output each change affects. Bring material feedback and options to the author and revise the candidate in response. Record the author's explicit confirmation of the exact brief version before adopting it for authorized writing. An interpretation-only consultation can report a candidate and its open decisions.
-4. Record the brief's path, version, SHA-256 and author confirmation in the [committee report](../templates/committee-consensus.md). Share the confirmed version with the specialists and chair before producing the adopted result. If guidance changes after handoff, retain the new candidate, revisit affected contributions and record the new handoff when confirmed.
+3. Keep new or materially changed guidance as a candidate while it is being discussed. After independent readings, share it with the affected specialists and with the chair in Turn 2. If there is no draft, make the handoff after the experts' initial appraisal of the research inputs. Before asking the author for feedback, explain the committee's actual reasoning in plain language. Cover the core proposition, how the sections build it, the highest-priority changes and why they matter, and any trade-off or decision still open.
+4. Retain the author's feedback and translate shorthand into concrete clauses. Record each clause's ID, scope, level, verbatim source and locator, responsible role, expected action and check. Read back interpretations that materially affect the text, check each clause against the source, and resolve omissions or changes of meaning. Record the author's explicit confirmation of the exact brief version before adopting it for authorized writing. An interpretation-only consultation can report a candidate and its open decisions.
+5. Record the brief's path, version, SHA-256 and author confirmation in the [committee report](../templates/committee-consensus.md). Share the confirmed version with the specialists and chair before producing the adopted result. If guidance changes after handoff, retain the new candidate, revisit affected contributions and record the new handoff when confirmed.
 
 ## Check the result
 

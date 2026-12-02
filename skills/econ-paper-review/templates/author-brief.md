@@ -8,9 +8,13 @@
 | Status | Candidate or confirmed |
 | Author confirmation and locator for the exact confirmed version |  |
 
-| ID | Level | Author instruction | Scope | Source and locator | Check |
-| --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |
+| ID | Level | Scope | Author's exact wording and source locator | Responsible role | Expected action | Check |
+| --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |
+
+## Explanation and author feedback
+
+Record the explanation shared with the author. Summarize the core proposition, how the sections build its reasoning, the main changes and reasons, and any material trade-offs. Keep the feedback and source references. Record how consequential interpretations were read back to the author.
 
 ## Changes and unresolved decisions
 

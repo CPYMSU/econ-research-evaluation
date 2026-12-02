@@ -12,11 +12,13 @@ MK V2.6 creative workflow. Use this process for an explicit joint interpretation
 | Data | Checks provenance, measurement, results, uncertainty and the match between figures and claims. |
 | Conclusion | Makes the finding's intellectual or practical significance clear and aligns it with the same proposition and evidence. |
 | Chairman of Economic Judgment & Scholarly Taste | Reads the whole work independently, hears all seven specialists, and delivers the final expression, indicators and recommendation. |
-| Author requirements liaison | Prepares or verifies the versioned author brief, checks its sources, and checks how the proposed result addresses the guidance. |
+| Author requirements liaison | Explains the committee's reasoning to the author, develops or verifies the versioned brief, and checks how the proposed result applies it. |
 
 ## Author guidance
 
 The liaison prepares or verifies a private [author brief](author-brief.md) for every run. REQUIRED items bind the affected work within their scope. PREFERRED items guide editorial choices, with reasons for material departures. CONTEXT informs judgment. After independent readings, give new or materially changed candidate guidance to affected specialists and to the chair in Turn 2. The liaison brings committee feedback and choices to the author and revises the brief. Adopt it for authorized writing after the author explicitly confirms its exact version. Reuse unchanged confirmed guidance within scope. The chair records each applicable item's disposition and the liaison checks those dispositions against the exact brief. Record unresolved decisions in consultation and hold only the affected writing.
+
+The liaison explains the committee's actual line of thought in plain language before seeking feedback. Explain the core proposition, how the sections develop it, the reasons for proposed changes and important trade-offs. Preserve the author's reply and its source. Turn each instruction into a scoped action, with a responsible role and a practical check. Read back consequential interpretations and verify that each clause traces to the author's instructions.
 
 ## Joint interpretation
 

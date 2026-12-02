@@ -1,5 +1,7 @@
 # 15 | Statement validity audit (Q-V1.0)
 
+> Historical method edition 1.3 reference. Apply its gates for locked reviews under that edition. Use the [current diagnostic guide](language-diagnostics.md) and the [seven-expert committee workflow](creative-committee.md) in present work.
+
 Version 2.4 (2026-12-02) introduced Q for the same material covered by L. This includes A-type journal and conference papers, D-type dissertations and their formal abstracts, defence scripts and necessary appendices. The L audit already covers empty statements, invalid reasoning, compressed meaning, redundant text and departures from the core proposition. Its scoring can still leave a meaningless sentence in a high-scoring manuscript as a P2 defect. The Q gate requires every confirmed defect to be resolved. [Language and argument quality audit, §14](language-audit-L.md)
 
 Every sentence must convey a valid meaning, have a reason to be there and contribute to the reader's understanding of the paper.

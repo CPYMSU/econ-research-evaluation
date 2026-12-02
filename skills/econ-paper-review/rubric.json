@@ -1,8 +1,9 @@
 {
   "framework": "Economics Research Evaluation Framework (method edition)",
   "version": "1.0",
-  "method_edition": "1.3",
-  "based_on": "MK V2.5 / L-V1.1 / Q-V1.0 / W-V1.0 (2026-12-02)",
+  "method_edition": "1.4",
+  "based_on": "MK V2.5 independent evaluation and creative authority (2026-12-03)",
+  "language_diagnostic_methods": ["holistic", "sampled", "sentence-level"],
   "language_version": "L-V1.1",
   "language_reader_kinds": {"L-V1.0": "HUMAN", "L-V1.1": "AGENT"},
   "statement_validity_version": "Q-V1.0",
@@ -13,9 +14,9 @@
     "statuses": ["PASS", "FAIL", "UNKNOWN"],
     "required_coverage": 1
   },
-  "text_gate": ["L", "Q", "W"],
-  "date": "2026-12-02",
-  "authority": "AGENTS.md and references/framework.md, references/language-audit-L.md, references/statement-validity-Q.md, references/narrative-preservation-W.md and references/final-review.md; the Chinese edition in references/zh-Hant is the original text",
+  "historical_text_gate": ["L", "Q", "W"],
+  "date": "2026-12-03",
+  "authority": "AGENTS.md, references/framework.md and references/language-diagnostics.md; the Chinese text is in references/zh-Hant and the diagnostic guide",
   "final_review": {
     "introduced_in": "1.3",
     "version": "FR-V1.0",

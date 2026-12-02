@@ -40,7 +40,8 @@ def setup(p, chinese_values=False):
     metadata_path = p / "review.json"
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
     for key in ("method_edition", "final_review", "narrative_rubric_version", "narrative"):
-        del metadata[key]
+        metadata.pop(key, None)
+    metadata.update(language_rubric_version="L-V1.1", statement_validity_rubric_version="Q-V1.0")
     metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
     update_metadata(p, review_id="SYNTHETIC", work_id="TEST", version="synthetic", sha256="ab" * 32, reviewer="synthetic fixture",
                     date="2026-12-02", review_scope="synthetic test only", core_proposition="Synthetic test, not a real review.",
@@ -276,7 +277,7 @@ def main():
         r = score_review(p)
         assert r["final_review"]["gate"] == "UNKNOWN" and r["narrative"]["gate"] == "UNKNOWN"
         assert r["text_acceptance"] == "UNKNOWN"
-        print("PASS: new reviews require W and FR; historical reviews retain the original gate result and shape.")
+        print("PASS: edition 1.3 requires W and FR; earlier reviews retain the original gate result and shape.")
 
         final = {
             "version": "FR-V1.0", "manuscript_sha256": "ab" * 32,
@@ -379,10 +380,33 @@ def main():
             assert r["narrative"]["gate"] == r["text_acceptance"] == "FAIL"
         print("PASS: deleted core evidence and a removed exploratory qualifier each fail W and joint text acceptance.")
 
+        setup(p)
+        historical = score_review(p)
+        write_rows(p / "language_scores.csv", [dict(id=item["id"], score=70, evidence="Section 3", reason="Synthetic finding")
+                                                for item in RULES["groups"]["L"]["items"]])
+        update_metadata(p, method_edition="1.4", language_method="sampled", language_scope="Selected evidence passages",
+                        gates={f"G{i}": "PASS" for i in range(1, 6)},
+                        gate_evidence={f"G{i}": "Synthetic source record" for i in range(1, 6)})
+        for name in ("sentences.csv", "reader_test.csv", "narrative_gates.csv"):
+            (p / name).unlink()
+        current = score_review(p)
+        assert not current["structural_errors"] and not current["pending"], current
+        assert current["academic"] == historical["academic"]
+        assert current["language"]["total"] == D(70) and current["scientific_status"] == "PASS"
+        assert "text_acceptance" not in current and "gate" not in current["language"]
+        assert "optional_unit_diagnostics" not in current
+        diagnosed = score_review(p, unit_diagnostics=True)
+        assert diagnosed["scientific_status"] == "PASS" and diagnosed["optional_unit_diagnostics"]
+        update_metadata(p, gates={"G3": "FAIL"}, gate_evidence={"G3": "Table 4 contradicts the claim"})
+        assert score_review(p)["scientific_status"] == "FAIL"
+        update_metadata(p, gates={"G3": "PASS"}, gate_evidence={})
+        assert score_review(p)["G_status"]["G3"] == "UNKNOWN"
+        print("PASS: current scoring uses optional diagnostic L and retains substantive G decisions without text gates.")
+
     r = score_review(ROOT / "templates")
-    assert r["language"]["gate"] == "UNKNOWN" and r["language"]["total"] is None and not r["structural_errors"]
-    assert r["statement_validity"]["gate"] == "UNKNOWN" and r["text_acceptance"] == "UNKNOWN"
-    print("PASS: blank templates stay UNKNOWN; no false approval.")
+    assert r["language"]["total"] is None and not r["structural_errors"]
+    assert r["scientific_status"] == "UNKNOWN" and "text_acceptance" not in r
+    print("PASS: blank current templates give no scores or scientific approval.")
 
 
 if __name__ == "__main__":

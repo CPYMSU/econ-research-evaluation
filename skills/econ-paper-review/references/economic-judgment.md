@@ -1,5 +1,7 @@
 # Economic Judgment & Scholarly Taste Committee (J-V1.1)
 
+> Historical method edition 1.3 reference. Apply its gates for locked reviews under that edition. Use the [current diagnostic guide](language-diagnostics.md) and the [seven-expert committee workflow](creative-committee.md) in present work.
+
 Use this qualitative Committee function at the end of a complete economics paper, thesis or research proposal review. It asks what a reader with economics training learns, why the knowledge matters and how far the evidence can support it. Model complexity, number of checks, surprising results and venue prestige do not establish value.
 
 The Committee is the final synthesis of the Gatekeeper stage. It follows the applicable technical reviews and the FR manuscript synthesis, and reuses trustworthy records. J1–J7 have no scores, weights or formal gates. Link substantive findings to the applicable CP, G/R, A/D/N/V, L, Q, W or FR evidence and existing issue IDs. Preserve the version and existing thresholds. A manuscript recommendation has no effect on submission, authorship or research records.

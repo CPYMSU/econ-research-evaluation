@@ -1,7 +1,7 @@
 {
   "name": "econ-research-evaluation",
-  "version": "1.4.0",
-  "description": "Pre-submission review for economics papers and theses. Assess evidence, field fit and venue readiness, then verify the central claim, practical significance and readability.",
+  "version": "1.5.0",
+  "description": "Read-only economics evaluation and a separate seven-expert committee for manuscript interpretation and authorized drafting.",
   "author": {
     "name": "Peiyuan Cai",
     "url": "https://github.com/CPYMSU"

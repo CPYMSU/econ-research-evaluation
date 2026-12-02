@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Economics Research Evaluation Framework, method edition 1.3 (universal protocol 1.0).
+"""Economics Research Evaluation Framework, method edition 1.4 (universal protocol 1.0).
 
 Deterministic arithmetic and structural checks of a filled review folder. The script does not judge meaning,
 verify sources or decide that a manuscript is ready: reviewers make every judgement and record its reason.
@@ -98,8 +98,167 @@ def score_final_review(meta, full_inventory, reader_gate):
             "pending": pending, "known_failures": failures}
 
 
-def score_review(folder):
+def read_metadata(folder):
+    try:
+        return json.loads((folder / "review.json").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+
+
+def number(value, maxval, where, errors, integer=False, allow_na=False):
+    text = str(value) if isinstance(value, (int, float, D)) else str(value or "").strip()
+    if text in ("", "NE", "UNKNOWN"):
+        return None
+    if text == "N/A" and allow_na:
+        return "N/A"
+    try:
+        result = D(text)
+    except InvalidOperation:
+        errors.append(f"{where}: not a valid score: {text}")
+        return None
+    if not result.is_finite() or not 0 <= result <= maxval or (integer and result != result.to_integral_value()):
+        errors.append(f"{where}: score must be 0-{maxval}" + (" (integer)" if integer else ""))
+        return None
+    return result
+
+
+def score_academic(rows, errors, pending):
+    academic = {}
+    for group in ("N", "V", "E", "C1", "C2", "C3", "A"):
+        rubric = RULES["groups"][group]
+        scores, weight, partial = {}, D(0), D(0)
+        for item in rubric["items"]:
+            criterion = item["id"]
+            row = rows.get(criterion, {})
+            dependency = RULES["academic_dependencies"].get(criterion)
+            if dependency:
+                value = academic[dependency]["total"]
+                entered = number(row.get("score", "NE"), 100, criterion, errors)
+                if entered is not None and entered != value:
+                    errors.append(f"{criterion}: a hand-entered value must equal the {dependency} total")
+            else:
+                value = number(row.get("score", "NE"), rubric["scale"], criterion, errors, integer=rubric["scale"] == 5)
+            if value is not None:
+                weight += D(item["weight"])
+                partial += value * D(item["weight"]) / D(rubric["scale"])
+                if not dependency and (not row.get("evidence") or not row.get("reason")):
+                    pending.append(criterion + " score lacks evidence or a reason (provisional)")
+            scores[criterion] = value
+        total = partial if weight == 100 else None
+        academic[group] = {"scores": scores, "assessed_weight": weight, "partial_score": partial, "total": total,
+                           "rank": rank(total) if group in ("A", "N", "V") else None}
+    return academic
+
+
+def score_review(folder, unit_diagnostics=False):
     folder = Path(folder)
+    meta = read_metadata(folder)
+    edition = meta.get("method_edition")
+    # These version markers identify records created before method_edition was recorded.
+    unversioned_history = edition is None and (
+        "language_rubric_version" in meta or "statement_validity_rubric_version" in meta
+    )
+    if edition in ("1.0", "1.1", "1.2", "1.3") or unversioned_history:
+        return score_legacy_review(folder, meta)
+
+    result = score_current_review(folder, meta)
+    if unit_diagnostics:
+        legacy_metadata = dict(meta, method_edition="1.3", language_rubric_version=RULES["language_version"],
+                               statement_validity_rubric_version=RULES["statement_validity_version"])
+        legacy = score_legacy_review(folder, legacy_metadata)
+        result["optional_unit_diagnostics"] = {
+            "language": {key: value for key, value in legacy["language"].items() if key != "gate"},
+            "statement_validity": {key: value for key, value in legacy["statement_validity"].items() if key != "gate"},
+            "structural_errors": legacy["structural_errors"],
+        }
+    return result
+
+
+def score_current_review(folder, meta):
+    errors, pending, academic_pending = [], [], []
+    edition = meta.get("method_edition")
+    version = meta.get("rubric_version")
+    if edition not in (None, RULES["method_edition"]) or version not in (None, RULES["version"]):
+        errors.append("rule version mismatch: check the rules and templates first; never mix versions")
+
+    def read_scores(name):
+        path = folder / (name + ".csv")
+        if not path.exists():
+            return {}
+        rows = {}
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            for row in csv.DictReader(stream):
+                if not any(row.values()):
+                    continue
+                values = {key: (value or "").strip() for key, value in row.items() if key is not None}
+                key = values.get("id", "")
+                if not key or key in rows:
+                    errors.append(f"{name}: missing or duplicate ID {key}")
+                    continue
+                rows[key] = values
+        return rows
+
+    for key in ("review_id", "work_id", "version", "sha256", "reviewer", "date", "review_scope", "core_proposition"):
+        if not recorded(meta.get(key)):
+            pending.append("review.json lacks " + key)
+    digest = meta.get("sha256")
+    if digest and (not isinstance(digest, str) or not re.fullmatch("[0-9a-fA-F]{64}", digest)):
+        errors.append("sha256 has the wrong format")
+    academic = score_academic(read_scores("academic_scores"), errors, academic_pending)
+
+    language_rows = read_scores("language_scores")
+    method = meta.get("language_method")
+    scope = meta.get("language_scope")
+    language_scope_confirmed = method in RULES["language_diagnostic_methods"] and recorded(scope)
+    if language_rows and not language_scope_confirmed:
+        pending.append("record a language diagnostic method and describe the passages examined")
+    for criterion in sorted(language_rows.keys() - set(LIDS)):
+        errors.append("language_scores: unknown criterion " + criterion)
+    scores, assessed_weight, partial = {}, D(0), D(0)
+    for criterion in LIDS:
+        row = language_rows.get(criterion, {})
+        score = number(row.get("score", "NE"), 100, criterion, errors)
+        if score is not None and not (recorded(row.get("evidence")) and recorded(row.get("reason"))):
+            pending.append(criterion + " diagnostic score lacks a location or reason")
+            score = None
+        if score is not None:
+            assessed_weight += LW[criterion]
+            partial += score * LW[criterion] / 100
+        scores[criterion] = score
+
+    recorded_gates = meta.get("gates", {})
+    gate_evidence = meta.get("gate_evidence", {})
+    if not isinstance(recorded_gates, dict) or not isinstance(gate_evidence, dict):
+        errors.append("gates and gate_evidence must be objects")
+        recorded_gates, gate_evidence = {}, {}
+    gates = {}
+    for key in ("G1", "G2", "G3", "G4", "G5"):
+        state = recorded_gates.get(key, "UNKNOWN")
+        if state not in ("PASS", "FAIL", "UNKNOWN"):
+            errors.append(key + " must be PASS, FAIL or UNKNOWN")
+            state = "UNKNOWN"
+        if state != "UNKNOWN" and not recorded(gate_evidence.get(key)):
+            pending.append(key + " has a recorded decision without an evidence location")
+            if state == "PASS":
+                state = "UNKNOWN"
+        gates[key] = state
+
+    science = gate_status(gates.values())
+    if science == "PASS" and (errors or not digest):
+        science = "UNKNOWN"
+    return {
+        "framework": RULES["framework"], "rule_version": RULES["version"], "method_edition": RULES["method_edition"],
+        "review_id": meta.get("review_id"), "academic": academic, "G_status": gates,
+        "gate_evidence": gate_evidence, "scientific_status": science, "review_depth": meta.get("review_depth"),
+        "language": {"method": method, "scope": scope, "scores": scores, "assessed_weight": assessed_weight,
+                     "partial_score": partial, "total": partial if language_scope_confirmed and assessed_weight == 100 else None},
+        "structural_errors": errors, "academic_pending": academic_pending, "pending": pending,
+        "notice": ("Arithmetic and reported scientific decisions only. Language diagnostics do not decide readiness. "
+                   "If structural_errors is not empty, scores are for debugging only."),
+    }
+
+
+def score_legacy_review(folder, meta):
     errors, pending, failures, academic_pending = [], [], [], []
 
     def read(name):
@@ -111,10 +270,7 @@ def score_review(folder):
             rows = list(csv.DictReader(f))
         return [{k: (v or "").strip() for k, v in r.items() if k is not None} for r in rows if any(v for v in r.values())]
 
-    try:
-        meta = json.loads((folder / "review.json").read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        meta = {}
+    if not (folder / "review.json").exists():
         pending.append("missing review.json")
     language_version = meta.get("language_rubric_version")
     required_reader_kind = (RULES["language_reader_kinds"].get(language_version)
@@ -138,20 +294,7 @@ def score_review(folder):
         return out
 
     def num(value, maxval, where, integer=False, allow_na=False):
-        t = str(value) if isinstance(value, (int, float, D)) else str(value or "").strip()
-        if t in ("", "NE", "UNKNOWN"):
-            return None
-        if t == "N/A" and allow_na:
-            return "N/A"
-        try:
-            v = D(t)
-        except InvalidOperation:
-            errors.append(f"{where}: not a valid score: {t}")
-            return None
-        if not v.is_finite() or not 0 <= v <= maxval or (integer and v != v.to_integral_value()):
-            errors.append(f"{where}: score must be 0-{maxval}" + (" (integer)" if integer else ""))
-            return None
-        return v
+        return number(value, maxval, where, errors, integer, allow_na)
 
     def has(r, k, where):
         if not r.get(k):
@@ -167,30 +310,7 @@ def score_review(folder):
             pending.append(k + " not yet confirmed")
 
     # Academic groups: the N and V totals are the only inputs to A02 and A06.
-    arows = keyed("academic_scores", "id")
-    academic = {}
-    for group in ("N", "V", "E", "C1", "C2", "C3", "A"):
-        g = RULES["groups"][group]
-        subs, weight, partial = {}, D(0), D(0)
-        for x in g["items"]:
-            i = x["id"]
-            r = arows.get(i, {})
-            if i in RULES["academic_dependencies"]:
-                v = academic[RULES["academic_dependencies"][i]]["total"]
-                entered = num(r.get("score", "NE"), 100, i)
-                if entered is not None and entered != v:
-                    errors.append(f"{i}: a hand-entered value must equal the {RULES['academic_dependencies'][i]} total")
-            else:
-                v = num(r.get("score", "NE"), g["scale"], i, integer=g["scale"] == 5)
-            if v is not None:
-                weight += D(x["weight"])
-                partial += v * D(x["weight"]) / D(g["scale"])
-                if i not in RULES["academic_dependencies"] and (not r.get("evidence") or not r.get("reason")):
-                    academic_pending.append(i + " score lacks evidence or a reason (provisional)")
-            subs[i] = v
-        total = partial if weight == 100 else None
-        academic[group] = {"scores": subs, "assessed_weight": weight, "partial_score": partial, "total": total,
-                           "rank": rank(total) if group in ("A", "N", "V") else None}
+    academic = score_academic(keyed("academic_scores", "id"), errors, academic_pending)
 
     # Inventories. Language scores are 0-4; N/A only where the rules allow it and with a reason.
     chapters = keyed("chapters", "chapter_id")
@@ -570,7 +690,7 @@ def score_review(folder):
     acceptance_gates = {"L": status, "Q": q_gate}
     if narrative is not None:
         acceptance_gates["W"] = narrative["gate"]
-    text_acceptance = gate_status([acceptance_gates[key] for key in RULES["text_gate"] if key in acceptance_gates])
+    text_acceptance = gate_status([acceptance_gates[key] for key in RULES["historical_text_gate"] if key in acceptance_gates])
     final_reader_gate = reader_gate if required_reader_kind == "AGENT" else "UNKNOWN"
     final_review = score_final_review(meta, full_inventory and not errors, final_reader_gate)
     result = {"framework": RULES["framework"], "rule_version": RULES["version"], "language_version": language_version,
@@ -596,8 +716,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("review_dir")
     ap.add_argument("--output")
+    ap.add_argument("--unit-diagnostics", action="store_true", help="include optional sentence and claim checks")
     args = ap.parse_args()
-    result = score_review(args.review_dir)
+    result = score_review(args.review_dir, unit_diagnostics=args.unit_diagnostics)
     out = json.dumps(result, ensure_ascii=False, indent=2, default=serial)
     if args.output:
         Path(args.output).write_text(out + "\n", encoding="utf-8")

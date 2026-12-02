@@ -1,5 +1,7 @@
 # Final manuscript review (FR-V1.0)
 
+> Historical method edition 1.3 reference. Apply its gates for locked reviews under that edition. Use the [current diagnostic guide](language-diagnostics.md) and the [seven-expert committee workflow](creative-committee.md) in present work.
+
 For every full paper or thesis review in method edition 1.3 onward, carry out this final check after the specialist reviews and before issuing the readiness recommendation. Use the same manuscript SHA-256, CP and evidence map, academic findings, L/Q record, W-V1.0 results and isolated reader run. In a portfolio, apply this check to each full manuscript review. Section-only reviews cannot establish a whole-manuscript verdict. Replay a locked historical review with its original rules.
 
 | Check | What the manuscript must show | Evidence to report |

@@ -1,5 +1,7 @@
 # 14. Academic language and argument quality (L-V1.1)
 
+> Historical method edition 1.3 reference. Apply its gates for locked reviews under that edition. Use the [current diagnostic guide](language-diagnostics.md) and the [seven-expert committee workflow](creative-committee.md) in present work.
+
 This audit covers journal and conference papers (A), theses (D), and their formal abstracts, defence scripts and necessary appendices. It addresses ambiguous meaning, excessive compression, gaps in reasoning, misrepresented evidence and empty statements. Judge the quality of the text and its argument. Style alone cannot reliably establish whether an author used AI. Leave detection scores out of editing decisions. Check publication ethics and tool-use disclosure under G1, G4 and the venue's rules. Preserve factual accuracy, numbers, citations and precision when editing.
 
 L is an independent quality score and an internal check for submission or defence. Keep it separate from A, D, N, V and the nine academic grades. For a thesis, evidence from the L audit may inform E15 and E16 on their existing 0–5 scale. Escalate substantive errors discovered through L06 under the relevant G gates, especially G2 and G3. V2.5 text acceptance requires L, Q, and W PASS. Record past submissions as historical facts. The weights and thresholds are internal and await calibration across manuscripts. [Narrative and claim preservation](narrative-preservation-W.md)

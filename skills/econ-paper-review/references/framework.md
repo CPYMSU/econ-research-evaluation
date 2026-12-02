@@ -1,20 +1,18 @@
 # Economics Research Evaluation Framework (Method Edition)
 
-Economics Research Evaluation Framework · Method edition 1.3 · MK V2.5 · L-V1.1 / Q-V1.0 / W-V1.0 / FR-V1.0
+Economics Research Evaluation Framework · Method edition 1.4 · MK V2.5
 
-Version date: 2026-12-02 | Purpose: academic review of economics journal papers and theses, acceptance of language and argument, and review of statement validity | Status: weights and thresholds await calibration across manuscripts | Licence: CC BY 4.0
+Version date is 2026-12-03. License is CC BY 4.0.
 
-The English reference continues in sections 14–16. The Traditional Chinese rules govern translation differences. [Language and argument quality](language-audit-L.md) · [Statement validity](statement-validity-Q.md) · [Narrative and claim preservation](narrative-preservation-W.md) · [Traditional Chinese framework](zh-Hant/evaluation-framework.zh-Hant.md)
-
-This public method edition of MK V2.5 covers the core proposition, academic scoring, novelty, visualisation, hard gates, verification depth, thesis evaluation, manuscript status, language and argument quality, statement validity, and preservation of required claims. Use it for internal research evaluation. Refer to the original sections by their stated numbers.
+The final MK V2.5 edition assigns academic appraisal and creative work to separate tasks. This framework retains the original sections for the core proposition, academic scoring, novelty, visualisation, scientific gates, verification depth, thesis evaluation and manuscript status. See the current language guide for optional diagnostics and the committee guide for joint interpretation and authorized writing. [Language diagnostics](language-diagnostics.md) · [Creative Committee](creative-committee.md) · [Traditional Chinese framework](zh-Hant/evaluation-framework.zh-Hant.md)
 
 ## 00 | Operating instructions and rule precedence
 
-Before evaluating a paper, comparing versions, reviewing visualisation or assigning a grade, read this document and the companion sections 14 and 15. Read them in segments if a tool truncates them. By default, inspect the materials, write a review and propose revisions. Changes to the manuscript, data, code, author list, experimental protocol or submission records require an explicit request. Submitting, withdrawing, contacting a journal or publishing local review materials requires authorisation.
+Read the applicable current criteria in full. Work from the version the assignment identifies. Evaluation authority covers reading, verification, diagnosis, scoring and the review report. Joint interpretation and writing use the independently requested Creative Committee procedure.
 
 Order of precedence: the user's latest explicit instruction (for example, on authorship or confirmation of submission) → the fixed academic criteria of this edition → the latest documents and events supported by evidence → historical comments. Deadlines, author seniority, collaborative relationships and journal prestige must not override the academic hard gates. A historical grade is not the default answer for the present review.
 
-First determine the type of work: D (thesis; uses E01–E16 and C1–C3), A (stand-alone journal paper or formal conference paper; uses A01–A06), V (specialist assessment of visualisation; uses V01–V05), N (specialist assessment of the novelty of the core proposition; uses N01–N05). The abstract, defence presentation and supplementary materials of a thesis belong to the same work; they must be reviewed for consistency and are not scored separately. The six-dimension scoring of the A class applies equally to co-authored papers; no points are added or deducted because of co-authors. L (specialist assessment of language and argument quality; uses L01–L07 in Section 14) is an independent acceptance check for every complete manuscript, not a seventh academic dimension. Q (hard audit of statement validity; uses Q01–Q08 and Q-T1–Q-T6 in Section 15) shares the sentence-by-sentence worksheet with L; it carries no weight and adds no points, and decides only whether each sentence may be kept; any confirmed Q defect that has not been eliminated blocks finalisation.
+Identify the work type. D uses E01–E16 and C1–C3 for theses. A uses A01–A06 for journal articles and stand-alone research papers. V covers visualisation. N covers novelty of the core proposition. A thesis, abstract, defence presentation and supplementary materials constitute one work and are examined together. Co-authored papers use the same weights.
 
 A complete score is issued only when sufficient materials have been obtained. Evidence that has not been seen is marked NE / UNKNOWN; scores must not be filled in by guesswork, an abstract must not be used in place of the full text, and a replication that has not been carried out must not be claimed as completed. If local materials are missing, list the exact missing items and feasible verification steps.
 
@@ -28,16 +26,16 @@ A complete score is issued only when sufficient materials have been obtained. Ev
 | V01–V05 | Visualisation quality | The only specialist score for A06; diagnosed separately for the D class; a figure or table that actually misleads must be referred to G. |
 | E01–E16, C1–C3 | Thesis and three-chapter diagnosis | Not replaced by A; chapter scores are not added up. |
 | G1–G5, R0–R3 | Hard gates, verification depth | A high score does not offset a major defect; an unknown cannot be deemed a pass. |
-| L01–L07 | Language and argument quality | Independent 100-point score, five-layer sentence-by-sentence review and submission-readiness acceptance check; does not directly change the academic grade. |
-| Q01–Q08, Q-T1–Q-T6 | Statement validity | No weight and no added points; shares the sentence-by-sentence worksheet with L; finalisation is possible only after confirmed invalid statements have been cleared to zero (zero-defect), and this cannot be offset by any high score. |
-| W01–W06 | Narrative and claim preservation | Trace each necessary claim, limitation and implication into the final manuscript. W is an independent text gate with zero weight. |
-| J1–J7 | Economic judgment and scholarly taste | Evidence-linked qualitative recommendation after the formal checks. J has no score, weight or gate. |
+| L01–L07 | Language and argument quality | Independent weighted diagnostic score, with the method and passages assessed. |
+| Q01–Q08, Q-T1–Q-T6 | Statement diagnostics | Record meaningful falsehoods, omissions and obstacles. Refer substantive scientific problems to G. |
+| W | Claim boundaries and preservation | Diagnose evidence overreach and the loss of necessary results, context, and qualifications. |
+| Creative Committee | Seven specialists' integrated reading | A distinct, explicitly requested activity. No academic score. |
 
-This document is the master text of the rules for the method edition; rubric.json, the review templates and the scoring tool are synchronised with this document. If a contradiction arises, first stop scoring the item concerned and record the discrepancy; do not choose the more lenient standard on your own initiative. Before each finalisation, carry out a separate L acceptance check under Section 14 and complete the Q zero-defect acceptance check under Section 15. Thresholds are not changed in the middle of scoring.
+The root AGENTS.md defines authority to evaluate and to write. This framework records the academic criteria. Fix the assessed manuscript and rule editions before scoring. For an earlier locked record, use its original checks. Current language diagnosis can use holistic reading, sampled passages, or optional detailed worksheets and independent reader evidence.
 
 ### Three review layers
 
-- **Universal research quality.** Apply the framework's academic scores, evidence checks, gates and verification depth. Assess language and statement validity as specified in Sections 14 and 15.
+- **Universal research quality.** Apply the existing academic weights, evidence checks, scientific requirements and verification depths. Diagnose language and argument where the scope calls for it.
 - **Discipline fit.** An approved discipline profile judges how the work contributes to a defined field. Use evidence-linked 0–5 anchors calibrated on external research. Universal mappings identify shared evidence and carry zero additional weight in the universal score.
 - **Institution and venue readiness.** Assess applicable degree, committee or journal requirements against authoritative records. Report documented research preferences separately as context. Academic merit and field fit cannot waive a formal requirement.
 
@@ -267,7 +265,7 @@ A thesis must also complete: unification of theoretical concepts; definition of 
 | Status (fixed code) | Meaning | Condition |
 | --- | --- | --- |
 | IDEA / STUDY / DRAFT | Idea / study in progress / draft | Not yet submitted. |
-| READY | Ready for submission | Internal academic, L/Q/W text, and FR final manuscript checks passed. Formal submission is pending. |
+| READY | Ready for submission | A reasoned judgement on substantive scientific, ethical, and applicable external requirements. Actual submission requires separate evidence. |
 | SUBMITTED | Submitted | Formal submission completed, with traceable confirmation. |
 | UNDER_REVIEW / REVISION | Under review / revision request | A normal revision request does not change the submission status; if a major defect is found, work must be paused and re-reviewed. |
 | ACCEPTED | Accepted | Requires confirmation of acceptance; acceptance is not the same as having appeared in print. |
@@ -287,47 +285,14 @@ Recommended workflow (may be run on a single paper or on an entire authorised di
 
 3. First complete the core proposition (CP) and the six-layer completeness check in accordance with Section 01A, and build an item-by-item mapping of propositions to evidence; in accordance with Section 02A, check the closest literature and record the novelty difference and the scope of consultation: proposition ID, location in the original text, evidence type, supported / contradicted / unverified, actual economic significance, boundaries of validity and necessary additions. Check consistency among the abstract, introduction, main text, conclusion, figures and tables, and appendices; statistical associations, accounting decompositions, model assumptions and numerical simulations must not be treated as proven causal effects.
 
-4. Score item by item with the fixed weights for D/A/N/V, outputting the reason and evidence location for each item; carry out the G1–G5 and R-depth checks. Complete the L sentence-by-sentence worksheet, scoring and independent Agent reader test in accordance with Section 14, and complete the six Q tests and the zero-defect acceptance check on the same worksheet in accordance with Section 15; L is kept separate from the academic score, and impressionistic scores are not passed off as formal sentence-by-sentence scores. Assign P0–P3 and precise revision requirements to each problem one by one, giving priority to problems that could overturn the core conclusion. Scores must not be adjusted because of deadlines, the journal or earlier high scores.
+4. Use the existing D/A/N/V weights, with a reason and evidence location for each score. Record G1–G5 and actual verification depth. Diagnose L/Q/W where useful. Distinguish confirmed problems, unresolved evidence, and judgements of expression.
 
 5. Check authorship and submission evidence; report the overall grade, the N novelty grade and the V grade separately. Scores must not be worked backwards to reach a particular grade.
 
-6. For a full review, freeze the Auditor's Claims & Boundaries Ledger before narrative revision. Use a separate authorized Writer and independent Gatekeeper. Complete W01–W06 and FR on the final assessed draft. Then send the locked manuscript and necessary appendices to the Economic Judgment Committee. Share formal results and calibration cases after its first reading and core proposition are on record. Record the qualitative recommendation alongside the formal checks. Formal READY requires all applicable academic and text checks. [W-V1.0](narrative-preservation-W.md) · [FR-V1.0](final-review.md) · [J-V1.1](economic-judgment.md)
+6. Record material findings and their consequences. End the evaluation with a report. Activate joint interpretation or authorized writing only for a separate requested task. [Creative Committee](creative-committee.md)
 
 7. Output the review report and keep the historical records. If an entire project is scanned, also output a deduplicated list of works and a list of insufficient evidence. Do not renumber without authorisation, or set unknown authors / statuses as certain.
 
-### Standard report template (copy it each time; do not overwrite history)
+### Report format
 
-Review ID: ________　Date: ________　Review rules: method edition 1.3 (V2.5 / L-V1.1 / Q-V1.0 / W-V1.0 / FR-V1.0)　Work ID: ________　Type: D/A/N/V/L　Title / authors: ________　Manuscript version, path and SHA-256: ________　Actual scope of reading: ________　Materials not obtained: ________　Verification depth R0–R3: ________
-
-Core Proposition: write one complete paragraph of academic argument in accordance with Section 01A (Proposition → Method → Evidence → Mechanism → Boundary → Value).
-
-CP01–CP06 completeness: mark each item sufficient / partial / missing / NE, with the locations in the original text and of the evidence; no additional points.
-
-| Dimension / proposition ID | Weight | Rating or score | Evidence location | Conclusion / deductions and limitations |
-| --- | --- | --- | --- | --- |
-| Expand according to the A/E/C/N/V standard used | — | NE | File / section / page / figure / table | To be completed |
-
-Novelty comparison record: central proposition ID | closest literature (author, year, title, location in the original) | existing conclusion | new proposition / mechanism / method | evidence and limitations | N01–N05 scores / NE and reasons. If the search is restricted, record the missing items and the next verification step; do not claim that originality has been verified.
-
-Assessed weight: ____/100; assessed score: ____; complete total (when there is no NE): ____; academic grade: ____; potential: ____ (state the conditions for achieving it; not a current score); G1–G5: ____; visual specialist assessment: ____; N specialist score / grade: ____; closest literature and the difference in new knowledge: ____; novelty gate (PASS / FAIL / UNKNOWN): ____; brief statement of the core idea (optional; does not replace the complete CP below): ____; new understanding of the real economy: ____.
-
-| Issue ID | Section / location | Problem and specific revision requirement | Priority / status | Evidence of correction / re-review |
-| --- | --- | --- | --- | --- |
-| e.g. P-001 | To be completed | To be completed | P1 / open | To be completed |
-| — | — | — | — | — |
-
-Priority: P0 hard defect; P1 affects the core conclusion or obstructs understanding of an important argument; P2 affects interpretation or structure; P3 minor expression / formatting. For the L specialist assessment, see 14.8. Status: open, being revised, awaiting re-review, closed. Closing must be supported by verifiable evidence of correction; an issue cannot be closed on a verbal promise.
-
-Language specialist assessment: L01–L07; number of applicable / assessed units and coverage for each dimension; section scores and tasks; L total / NE; core-proposition tracing; number of open P0/P1 issues; independent Agent reader results and provenance; L PASS/FAIL/UNKNOWN; path of the sentence-by-sentence worksheet and mapping of revision IDs; see Section 14 for details.
-
-Report Q-T1–Q-T6 coverage, the six zero-defect counts in Section 15.4, and the original wording, issue types, failed tests, and revision actions for FAIL. For W report six decisions, necessary claim-and-location coverage, the locked ledger and role evidence, both directions of material defects, and the combined L/Q/W result.
-
-Final manuscript review: record the four FR judgements with source locations, a plain-language takeaway, the most consequential repairs and the effect on readiness. See [FR-V1.0](final-review.md).
-
-Record the Economic Judgment Committee's independent first reading, J1–J7 judgement, relevant calibration cases, reasoned recommendation, material repairs and stopping point. Maintain separate qualitative and formal conclusions. [J-V1.1](economic-judgment.md)
-
-Submission record: journal / formal reviewing body: ____; status code: ____; date, ID, path to the evidence / user confirmation: ____; author independence: ____.
-
-Recommended output location (not to be created or overwritten as a hard requirement): `reviews/<research ID>/<date_manuscript version>_review.md`. When machine-readable data are needed, also output JSON (null denotes unknown and must not be replaced by 0), with fields including work_id, manuscript_path, version, sha256, authors, review_type, rubric_version, review_depth, dimension_scores, novelty_scores, novelty_total, novelty_rank, novelty_comparators, novelty_gate, visual_scores, assessed_weight, partial_score, total_score, academic_rank, gates, claims, core_proposition, core_proposition_checks, issues, submission_status, submission_evidence; in addition, language_rubric_version, language_scores, language_coverage, language_total, language_chapters, language_gate, language_reader_test, language_audit_paths, language_open_issues; and, from V2.4, also statement_validity_version, statement_validity_tests, statement_validity_counts, statement_validity_gate, text_acceptance.
-
-Version updates: minor versions refine the criteria, evidence location and templates; major versions change the academic weights, the dimensions or the hard requirements of the G class. Each evaluation is fixed to one edition of the standard; old and new manuscripts must be compared using the same standard; when the standard changes, re-evaluate them side by side and keep the old edition. Weights must not be adjusted because of review results.
+Use the [current evaluation report](../templates/report.md). Include the locked scope and provenance, core proposition, evidence-linked scores and scientific decisions, and open questions. Attach optional diagnostics rather than converting them to writing instructions. Record verified discipline, institutional and submission status separately. Keep earlier records and their grades intact. The [previous release](https://github.com/CPYMSU/econ-research-evaluation/tree/v1.4.0) preserves the full instructions and templates for replaying method edition 1.3.

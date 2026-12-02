@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0, 2026-12-03
+
+- Adopt the final MK V2.5 separation of academic evaluation and creative authority. Evaluation is read-only. Seven autonomous specialists jointly interpret the whole locked manuscript before any separately authorized new version.
+- Method edition 1.4 records substantive G decisions, preserves the original weighted scores, and offers optional L, Q and W diagnosis. Earlier locked reviews retain their original calculations and outcomes.
+
 ## 1.4.0, 2026-12-02
 
 - Update the Economic Judgment & Scholarly Taste Committee to J-V1.1 with the 2007–2026 Economics Prize cases, the supplemental 2006 case and eight qualitative research directions.

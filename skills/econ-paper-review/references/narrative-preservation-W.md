@@ -1,5 +1,7 @@
 # 16 | W-V1.0 narrative and claim preservation
 
+> Historical method edition 1.3 reference. Apply its gates for locked reviews under that edition. Use the [current diagnostic guide](language-diagnostics.md) and the [seven-expert committee workflow](creative-committee.md) in present work.
+
 W independently verifies that a paper expresses the strongest evidence-supported claim and retains the information needed to understand it. L assesses the quality of expression. Q tests the validity of existing statements. W identifies required information that may never have been written or may have disappeared in revision. Apply the existing academic and language weights and thresholds. Confirmed W failures block formal text acceptance.
 
 ## 16.1 | Three stages

@@ -9,6 +9,8 @@ Work only after the user authorizes writing and the creative chair has integrate
 
 For an abstract in scope, write the chair's core proposition for a reader who may see the abstract alone. By default, state the supported finding and its limits in words and give the exact numbers in the body, tables or appendix. Explain why the mechanism matters and which economic judgment the evidence changes. Settle the claim, strongest evidence and scope in the abstract before developing the body or conclusion. When the author is reviewing the abstract or has rejected it, focus on resolving its wording before revising other sections. If evidence changes the proposition, refer it to the chair and update the abstract before carrying the change through the paper.
 
+Defensive prose is prohibited. State the economic insight directly at the strength the evidence warrants. Incorporate each necessary qualification once at the claim it changes and explain other research limits in the methods or discussion. Remove boilerplate disclaimers, repeated caveats and blanket hedges throughout the authorized prose.
+
 Use authorial **we** in all English prose, including single-author abstracts, main text and appendices. Use matching pronouns and agreement, preserving quoted wording and actual authorship.
 
 Check the abstract's claims against the underlying results. Verify exact values and units in the sections that report them. Preserve decisive evidence, source attributions, conditions and useful negative results. Keep research materials and the original manuscript read-only. Refer a changed scientific claim or inadequate evidence back to the committee. Stop at the requested output version.

@@ -15,6 +15,8 @@ REFRAME changes the economic proposition, theoretical positioning and interpreta
 
 ## The chair's eight deliverables
 
+Defensive prose is prohibited in the manuscript. Give the strongest supported economic interpretation in direct language. Remove boilerplate disclaimers, repeated caveats and blanket hedges. Preserve each qualification once where it changes the inference, and place other research limits in the methods or discussion. Apply this when integrating the final expression, including the abstract.
+
 1. **Whole-work scholarly judgment.** Give a natural and coherent account of what the research accomplishes, its strongest evidence, its real contribution and the main limit a reader needs to understand. Explain how the work holds together as a whole.
 2. **Final core proposition.** State the supported economic claim, strongest evidence, mechanism, scope of inference and significance in a continuous argument. Lead with what the reader can now understand. Cite the work's own evidence and preserve negative results or counterevidence that change the claim. For an abstract in scope, express this same proposition in reader-ready manuscript prose.
 3. **Intended readership.** Name primary and secondary audiences. Describe their starting knowledge, the distinct understanding each can gain and how the explanation should change for them. State which inference, trade-off or decision the work helps readers reconsider. Distinguish actual reader feedback from your judgment about the clarity of the text.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.6, 2026-12-03
+
+- Prohibit defensive prose in the creative workflow. State supported findings and implications directly. Keep essential qualifications at the claims they change and discuss other limits in the methods or discussion.
+
 ## 1.6.5, 2026-12-03
 
 - Draft abstracts as economic arguments. Describe findings and limits in words by default, with exact numerical evidence in the body, tables or appendix. Close with the economic judgment the study changes.

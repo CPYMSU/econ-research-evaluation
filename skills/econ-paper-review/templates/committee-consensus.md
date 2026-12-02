@@ -49,6 +49,8 @@ Check each YES against the locked manuscript. If the evidence cannot be located 
 
 Give the integrated expression ready for the requested manuscript scope, or identify what to keep and why. For an abstract, explain the core proposition, the direction and scope of the supported finding, and the economic judgment it changes. Present the result in words by default and give exact numbers in the body, tables or appendix. Record the claim, strongest evidence and scope that guide the rest of the paper. If the author is still reviewing the abstract wording, record what remains to be settled before revising other sections. When writing a new version has been separately authorized, record source and output versions and preserve the source.
 
+Check that the prose states supported findings and implications directly. Remove defensive wording and keep each qualification that changes the inference once, beside the relevant claim. Cover other limits in the methods or discussion.
+
 ## 8. 最終裁決 · Final recommendation
 
 Choose 建議定稿 (recommend finalizing), 定向修訂 (targeted revision), 待核驗 (pending verification), or 重新立論 (reframe the proposition). Explain what led to the decision and the smallest useful follow-up if warranted.

@@ -11,6 +11,7 @@ Developed by Peiyuan Cai, an economics researcher at RUDN University. [Author an
 | Check a causal claim in an empirical economics paper | The claim, its evidence type, the inference the design supports, and a suggested revision |
 | Compare your contribution with the closest literature | The closest work examined, what your paper adds, and the limits of the comparison |
 | Review a journal submission or thesis | A core proposition, rubric scores, open checks, and prioritized revisions in `report.md` |
+| Calibrate for a specialty or defence | A source-backed 0–5 discipline rubric and a separate checklist for the institution or venue |
 
 > Review the Results section of `paper.pdf`. Which claims imply causality, and what can the study design actually establish?
 
@@ -20,7 +21,7 @@ In this fictional example, the Results section says “The subsidy increased emp
 
 ## Review workflow
 
-The framework includes the `econ-paper-review` skill, five specialist agents, review templates, and a Python scorer. The same versioned criteria apply when reviewing a revised manuscript.
+The framework includes the `econ-paper-review` skill, five manuscript review roles, two calibration roles, review templates, and Python checks. The same versioned criteria apply when reviewing a revised manuscript.
 
 It asks five questions of every manuscript:
 
@@ -34,6 +35,16 @@ It asks five questions of every manuscript:
   - A declared verification depth.
 - **Can a reader follow it?** A sentence-by-sentence language and argument audit, with an independent Agent reader test.
 - **Does every sentence deserve its place?** A statement-validity audit: no wrong, meaningless, circular, over-abstract or functionless sentence survives to the final version.
+
+For a review tailored to a discipline or venue, the report presents three independent conclusions.
+
+| Layer | What the report shows |
+| --- | --- |
+| Universal research rubric | Academic quality, with the existing weights and hard gates |
+| Discipline-specific rubric | Fit against a versioned 0–5 scale calibrated on external work and approved by the council and owner |
+| Institution and venue profile | Readiness against the documented requirements of the thesis committee, journal or other venue |
+
+Start with the calibration guide or inspect the World Economy pilot. The pilot includes a draft for Russian specialty 5.2.5 and separate RUDN context. [Calibration guide](skills/econ-paper-review/references/discipline-calibration.md) · [World Economy 5.2.5 draft](skills/econ-paper-review/references/profiles/world-economy-5.2.5.md)
 
 ## What it checks
 
@@ -88,6 +99,7 @@ Ask in plain words, for example:
 - "Review paper.docx as a journal paper."
 - "What is the core proposition of thesis.pdf?"
 - "Audit the introduction of draft.md sentence by sentence for language and statement validity."
+- "Propose a discipline rubric for a doctoral thesis in international trade economics and record the committee requirements separately."
 
 You can also call the skill directly: `/econ-research-evaluation:econ-paper-review path/to/paper.pdf`.
 
@@ -108,27 +120,28 @@ For Codex, install the skill into your current project with GitHub CLI.
 gh skill install CPYMSU/econ-research-evaluation econ-paper-review --agent codex
 ```
 
-You can also copy `skills/econ-paper-review` into the project’s `.agents/skills/` directory. With a full repository checkout, you can run the five instructions in `agents/` as separate review passes. The root `AGENTS.md` points to the rules.
+You can also copy `skills/econ-paper-review` into the project’s `.agents/skills/` directory. With a full checkout, use `agents/` for separate manuscript review and calibration runs. The root `AGENTS.md` points to the rules.
 
 ## The scorer
 
 ```
 python skills/econ-paper-review/scripts/score_review.py REVIEW_DIR --output score.json
 python skills/econ-paper-review/scripts/self_test.py
+python skills/econ-paper-review/scripts/discipline_profile.py check PROFILE.json --approval APPROVAL.json
 ```
 
-The scorer uses the Python standard library only. It checks arithmetic and the structure of the worksheets, never meaning: the reviewer makes every judgement and records the reason. The self-test runs 15 synthetic cases.
+Both scripts use the Python standard library. The universal scorer checks arithmetic and worksheet structure. The discipline checker verifies the profile and approval record and can compare the exact rubric used for two reviews. Reviewers record the rationale and evidence for each judgement.
 
 ## Repository layout
 
 ```
 .claude-plugin/            plugin and marketplace manifests
-agents/                    five review agents
+agents/                    manuscript review and discipline calibration agents
 skills/econ-paper-review/
   SKILL.md                 the procedure
   references/              the rules (English) and zh-Hant/ (Chinese original)
   templates/               review worksheets (CSV, JSON) and the report template
-  scripts/                 score_review.py and self_test.py
+  scripts/                 universal scorer, discipline checker and their tests
   rubric.json              weights, scales and gates read by the scorer
 AGENTS.md                  pointer for other AI agents
 ```
@@ -149,7 +162,7 @@ His research goal is to build a **mathematical bridge from micro to macro**. How
 - **Production and trade diversion.** A two-market model explains how a supplier can fill an additional export order by expanding output or redirecting existing sales. Spare capacity, supply elasticity, and the demand of other buyers determine the balance. [Market size and industrial significance](https://1economic.ru/lib/127433)
 - **Shock size and duration.** In a co-authored preprint, an event-window approach and a volatility model distinguish the size of market shocks from how long they last. [Differentiated crisis transmission in sanctioned markets](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5943490)
 
-This public method edition is based on the author's MK Research Evaluation system, V2.4 (2 December 2026). Method edition 1.1 adopts L-V1.1 for the independent Agent reader test.
+This public method edition is based on the author's MK Research Evaluation system, V2.4 (2 December 2026). Method edition 1.2 adds discipline and institution calibration and uses L-V1.1 for the independent Agent reader test.
 
 The Chinese original is `skills/econ-paper-review/references/zh-Hant/evaluation-framework.zh-Hant.md`. Where the English and the Chinese differ, the Chinese text governs.
 
@@ -160,7 +173,7 @@ The Chinese original is `skills/econ-paper-review/references/zh-Hant/evaluation-
 
 ## Citation
 
-Cai, Peiyuan (CPYMSU). (2026). *Economics Research Evaluation Framework*, method edition 1.1.
+Cai, Peiyuan (CPYMSU). (2026). *Economics Research Evaluation Framework*, method edition 1.2.
 
 https://github.com/CPYMSU/econ-research-evaluation
 

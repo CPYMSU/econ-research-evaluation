@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0, 2026-12-02
+
+- Add independent conclusions for universal research quality, discipline fit and institution or venue readiness. Preserve the universal scoring protocol and hard gates.
+- Add discipline researcher and council reviewer roles, a D01–D09 calibration guide, and version and approval tracking for comparisons.
+- Bundle a World Economy 5.2.5 draft profile with separately documented RUDN context. Add a standalone profile validator and focused tests.
+
 ## 1.1.0, 2026-12-02
 
 - L-V1.1 uses a fresh independent reader Agent for the formal comprehension test. A separate reviewer grades its six answers against a key fixed before the run.

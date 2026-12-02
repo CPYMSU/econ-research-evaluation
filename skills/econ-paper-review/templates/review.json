@@ -2,6 +2,8 @@
   "rubric_version": "1.0",
   "language_rubric_version": "L-V1.1",
   "statement_validity_rubric_version": "Q-V1.0",
+  "discipline_profile": null,
+  "institution_venue_profile": null,
   "review_id": "",
   "work_id": "",
   "review_type": "A",

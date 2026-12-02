@@ -1,6 +1,6 @@
 # <work ID> | Review report: academic value, language and statement validity
 
-Rules: method edition 1.1 (MK V2.4 basis, L-V1.1 / Q-V1.0) | Review ID: | Manuscript version: | SHA-256: | Authors: | Date: | Reviewer:
+Rules: method edition 1.2 (universal protocol 1.0, L-V1.1 / Q-V1.0) | Review ID: | Manuscript version: | SHA-256: | Authors: | Date: | Reviewer:
 
 ## 1. Scope and limits
 Main text, figures, appendices, sources and code actually read; verification depth R0–R3; materials not obtained. Never write an unverified item as PASS.
@@ -19,6 +19,22 @@ Assessed weight / partial score: ; total (only when nothing is NE): ; suggested 
 Closest literature and the precise addition: novelty.csv. Figure problems: figures.csv.
 
 Gates G1–G5 (PASS / FAIL / UNKNOWN) with evidence: ; verification depth R: .
+
+## 3A. Discipline fit (0–5)
+
+Record whether the layer was applied or is pending. Include the frozen profile ID, version and SHA-256 and the council and owner approval evidence IDs. Identify the exact manuscript version evaluated against it.
+
+| Criterion | Universal evidence link | Score or NE | Manuscript evidence and location | Reason and limits |
+| --- | --- | --- | --- | --- |
+| | | | | |
+
+## 3B. Institution and venue readiness
+
+Record the target institution, venue or committee, event, requirements version and effective date. Identify the source of each formal requirement and separate any documented contextual preferences.
+
+| Formal requirement | Source and exact locator | Met / unmet / unknown / N/A | Supporting artifact or outstanding evidence |
+| --- | --- | --- | --- |
+| | | | |
 
 ## 4. Language and argument quality (L; not part of the academic score)
 | Dimension | Weight | Applicable / scored | Score / NE | Main defects and locations |
@@ -58,7 +74,7 @@ Full worksheets: sentences.csv, links.csv, paragraphs.csv, claims.csv. Counter-e
 By P0–P3: exact location, action, expected improvement, acceptance evidence, and whether the author must approve. Record in issues.csv and revisions.csv. Re-check linked units after revising; stop once the gates pass.
 
 ## 7. Separate conclusions
-Academic assessment: ; language acceptance (L): ; zero-defect acceptance (Q): ; manuscript state: ; actual submission state, version and evidence: .
+Report the universal academic assessment, discipline fit, institutional readiness, language acceptance (L), statement validity (Q), manuscript state and actual submission state. Record evidence and outstanding checks for each applicable conclusion.
 
 ## 8. Change and re-review record
 Previous review ID and rules: ; revised manuscript hash: ; old-to-new ID map: ; closed and re-check issues: ; new issues and reasons: .

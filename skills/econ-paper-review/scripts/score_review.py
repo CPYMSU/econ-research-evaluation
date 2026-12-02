@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Economics Research Evaluation Framework, method edition 1.1 (MK V2.4 basis, L-V1.1 / Q-V1.0).
+"""Economics Research Evaluation Framework, method edition 1.2 (universal protocol 1.0).
 
 Deterministic arithmetic and structural checks of a filled review folder. The script does not judge meaning,
 verify sources or decide that a manuscript is ready: reviewers make every judgement and record its reason.
+The separate discipline_profile.py checker verifies discipline profile structure and approval records.
 
 Usage: python scripts/score_review.py REVIEW_DIR [--output result.json]
 Standard library only. Exit code 2 means the worksheets have structural errors.

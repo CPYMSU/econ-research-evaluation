@@ -1,12 +1,20 @@
 {
   "framework": "Economics Research Evaluation Framework (method edition)",
   "version": "1.0",
-  "based_on": "MK V2.4 / L-V1.0 / Q-V1.0 (2026-12-02)",
+  "method_edition": "1.2",
+  "based_on": "MK V2.4 / L-V1.1 / Q-V1.0 (2026-12-02)",
   "language_version": "L-V1.1",
   "language_reader_kinds": {"L-V1.0": "HUMAN", "L-V1.1": "AGENT"},
   "statement_validity_version": "Q-V1.0",
   "date": "2026-12-02",
   "authority": "references/framework.md, references/language-audit-L.md and references/statement-validity-Q.md; the Chinese edition in references/zh-Hant is the original text",
+  "discipline_fit": {
+    "minimum": 0,
+    "maximum": 5,
+    "required_for_universal_review": false,
+    "universal_score_weight": 0,
+    "authority": "references/discipline-calibration.md and a separately approved, frozen profile"
+  },
   "groups": {
     "A": {
       "scale": 100,

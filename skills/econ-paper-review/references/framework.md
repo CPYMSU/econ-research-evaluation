@@ -1,6 +1,6 @@
 # Economics Research Evaluation Framework (Method Edition)
 
-Economics Research Evaluation Framework · Method edition 1.1 · based on MK V2.4 · L-V1.1 / Q-V1.0
+Economics Research Evaluation Framework · Method edition 1.2 · based on MK V2.4 · L-V1.1 / Q-V1.0
 
 Version date: 2026-12-02 | Purpose: academic review of economics journal papers and theses, acceptance of language and argument, and review of statement validity | Status: weights and thresholds await calibration across manuscripts | Licence: CC BY 4.0
 
@@ -32,6 +32,14 @@ A complete score is issued only when sufficient materials have been obtained. Ev
 | Q01–Q08, Q-T1–Q-T6 | Statement validity | No weight and no added points; shares the sentence-by-sentence worksheet with L; finalisation is possible only after confirmed invalid statements have been cleared to zero (zero-defect), and this cannot be offset by any high score. |
 
 This document is the master text of the rules for the method edition; rubric.json, the review templates and the scoring tool are synchronised with this document. If a contradiction arises, first stop scoring the item concerned and record the discrepancy; do not choose the more lenient standard on your own initiative. Before each finalisation, carry out a separate L acceptance check under Section 14 and complete the Q zero-defect acceptance check under Section 15. Thresholds are not changed in the middle of scoring.
+
+### Three review layers
+
+- **Universal research quality.** Apply the framework's academic scores, evidence checks, gates and verification depth. Assess language and statement validity as specified in Sections 14 and 15.
+- **Discipline fit.** An approved discipline profile judges how the work contributes to a defined field. Use evidence-linked 0–5 anchors calibrated on external research. Universal mappings identify shared evidence and carry zero additional weight in the universal score.
+- **Institution and venue readiness.** Assess applicable degree, committee or journal requirements against authoritative records. Report documented research preferences separately as context. Academic merit and field fit cannot waive a formal requirement.
+
+Keep the three findings separate. Freeze the profile before assessing the target. Same-scale comparisons use the same profile ID, version and SHA-256. Historical reviews retain the original rules. [Discipline calibration workflow](discipline-calibration.md)
 
 ## 01 | Common research discipline and evidence gates
 
@@ -285,7 +293,7 @@ Recommended workflow (may be run on a single paper or on an entire authorised di
 
 ### Standard report template (copy it each time; do not overwrite history)
 
-Review ID: ________　Date: ________　Review rules: method edition 1.1 (V2.4 / L-V1.1 / Q-V1.0)　Work ID: ________　Type: D/A/N/V/L　Title / authors: ________　Manuscript version, path and SHA-256: ________　Actual scope of reading: ________　Materials not obtained: ________　Verification depth R0–R3: ________
+Review ID: ________　Date: ________　Review rules: method edition 1.2 (V2.4 / L-V1.1 / Q-V1.0)　Work ID: ________　Type: D/A/N/V/L　Title / authors: ________　Manuscript version, path and SHA-256: ________　Actual scope of reading: ________　Materials not obtained: ________　Verification depth R0–R3: ________
 
 Core Proposition: write one complete paragraph of academic argument in accordance with Section 01A (Proposition → Method → Evidence → Mechanism → Boundary → Value).
 

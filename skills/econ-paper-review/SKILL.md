@@ -1,21 +1,22 @@
 ---
 name: econ-paper-review
-description: Review economics papers and theses before submission or defense. Use to identify the core proposition, check causal claims against the evidence and identification strategy, compare novelty with the closest literature, or audit a section sentence by sentence. Produces evidence-linked findings and revision priorities, with a structured report and rubric scores for a full review.
+description: Review economics papers and theses before submission or defense. Use to check causal claims, assess novelty or academic writing, or calibrate a field-specific economics rubric. Produces evidence-linked findings, revision priorities and rubric scores.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "1.1"
+  version: "1.2"
   author: "Peiyuan Cai (CPYMSU)"
-  based-on: "MK V2.4 / L-V1.0 / Q-V1.0"
+  based-on: "MK V2.4 / L-V1.1 / Q-V1.0"
 ---
 
 # Economics paper review
 
-This skill applies the Economics Research Evaluation Framework, method edition 1.1. Read the applicable rules in `references/` in full before scoring.
+This skill applies the Economics Research Evaluation Framework, method edition 1.2. Read the applicable rules in `references/` in full before scoring.
 
 - `references/framework.md`: principles, evidence types, hard gates G1-G5, verification depth R0-R3, core proposition (CP), journal-paper scores (A, N, V), grades, thesis scores (D: E01-E16, C1-C3), manuscript states, review procedure and report.
 - `references/language-audit-L.md`: the sentence-by-sentence language and argument audit (L01-L07), logic edges R01-R12, the reader test and the L gate.
 - `references/statement-validity-Q.md`: the statement-validity audit (Q01-Q08, Q-T1-Q-T6) and its zero-defect gate.
-- `references/zh-Hant/evaluation-framework.zh-Hant.md`: the Chinese original of all three. If the English and the Chinese differ, the Chinese text governs.
+- `references/discipline-calibration.md` and its [Traditional Chinese counterpart](references/zh-Hant/discipline-calibration.zh-Hant.md) guide discipline calibration and separate institution or venue readiness.
+- `references/zh-Hant/evaluation-framework.zh-Hant.md`: the governing Chinese version of the evaluation framework, including L and Q.
 
 Peiyuan Cai developed the framework. [Author and research](https://github.com/CPYMSU/econ-research-evaluation#author-and-research)
 
@@ -38,6 +39,7 @@ Peiyuan Cai developed the framework. [Author and research](https://github.com/CP
 | a full review, a grade or a pre-submission check | 2 |
 | a sentence-level audit of a section or a short text | 3 |
 | a check of a revised version | 2, with the re-review rules (framework section 12; L section 14.9; Q section 15.3) |
+| establish, revise or apply a subfield-specific scoring profile | 4 |
 
 ### Mode 1: core proposition
 
@@ -46,6 +48,7 @@ Read the whole manuscript. Write the heading "<manuscript ID> | Core proposition
 ### Mode 2: full review
 
 1. **Lock the version.** Record the path and SHA-256 of every file you read (for example `python -c "import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest())" FILE`) and list the materials you could not obtain.
+   If the review includes field fit, confirm the approved discipline profile before scoring. Follow [mode 4](#mode-4-discipline-calibration) when the profile needs calibration. Record applicable institution or venue requirements separately from universal academic and text checks.
 2. **Open a review folder.** Create `reviews/<work-id>/<date>_<version>_<review-id>/` in the user's project (ask where if unclear) and copy every file from this skill's `templates/` into it. Fill `review.json`: identity, versions, scope, `review_type` A for a journal paper or D for a thesis.
 3. **Extract the text** (DOCX: python-docx or pandoc; PDF: pdftotext or PyMuPDF) and render the figure and equation pages to images.
 4. **Core proposition and local propositions.** Write the CP (mode 1). Fill `cp_map.csv` (B01, B02 and so on, each with T/D/A/I/U), `evidence.csv` and `cp_checks.csv`. Fix the section list in `chapters.csv` (main = YES or NO) before any scoring; a main section cannot be dropped later to pass a gate.
@@ -57,12 +60,16 @@ Read the whole manuscript. Write the heading "<manuscript ID> | Core proposition
    - `independent-reader`: freeze Q1–Q6 and their expected answers and source locations before delegation. Mark the core proposition, key indicator and evidence boundary questions critical. Start a fresh Agent session that did not take part in drafting, revising or reviewing this work. Provide only the locked manuscript and the six questions. Keep the key, CP summary and all review files outside the handoff. Have a separate reviewer score the returned answers against the frozen key. In `reader_test.csv`, record the actual answers, source locations and scoring reasons. In `review.json`, record `reader_kind: AGENT`, `reader_agent`, `reader_run_id`, `reader_date`, `reader_evidence` and `reader_manuscript_sha256`. Record `reader_independent: PASS` and `reader_isolated: PASS` only after verifying the run and its actual inputs.
 6. **Merge the parts** into the folder's own worksheets: one inventory, unique IDs, consecutive `order` within each source, exactly one adjacency edge for each pair of adjacent sentences (add the section edges between sections yourself; a cross-section edge belongs to the later section). Count sentences, paragraphs, edges, claims and sections yourself and enter the counts in `review.json` under `inventory_counts`. Set `inventory_verified` and `full_scope_verified` to PASS only after checking the inventory against the manuscript.
 7. **Run the scorer**: `python "${CLAUDE_SKILL_DIR}/scripts/score_review.py" <review folder> --output <review folder>/score_result.json` (outside Claude Code: `python scripts/score_review.py ...` from this skill's folder). Fix every `structural_errors` entry first, then read `pending`, `academic_pending` and `known_failures`. The scorer checks arithmetic and structure only.
-8. **Write `report.md`** from the template, in this order: core proposition; CP checks; A, N and V (or D) scores with evidence; G1-G5 and R; L scores and coverage; section diagnostics; logic breaks and off-topic sentences; Q zero-defect counts and the failed sentences; P0-P3 issues with exact rewrites; reader test; separate conclusions for the academic grade, text acceptance (L and Q) and the submission state.
+8. **Write `report.md`** from the template. Include the core proposition, CP checks, academic scores and evidence, hard gates and verification depth. Record the discipline profile scores and venue readiness independently when requested. Include L and Q results, the reader test, exact revision priorities, and separate conclusions for the academic grade, discipline fit, venue readiness, text acceptance and submission state.
 9. **Report unfinished checks** including missing materials, NE items, UNKNOWN gates and any outstanding independent Agent reader test.
 
 ### Mode 3: sentence-level audit
 
 For a section or a short text, build the inventory, score L01-L07 where they apply, run Q-T1-Q-T6 on every sentence, record the logic edges, and list every Q failure with its type, the failed test, the reason and a corrected sentence or a deletion. A partial audit never yields a full-text L score or a PASS.
+
+### Mode 4: discipline calibration
+
+Run [the calibration workflow](references/discipline-calibration.md) with the `research-discipline` Agent and a separate council Agent. Pin the approved discipline profile before scoring any target. Record discipline fit on its own 0–5 anchors and record venue readiness against verified requirements. If an approved profile is unavailable, report field fit as pending and continue any requested universal review.
 
 ## When is a manuscript READY?
 

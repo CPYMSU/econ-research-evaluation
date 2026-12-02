@@ -4,7 +4,7 @@ Work ID, source version and SHA-256, reviewer, date, rule edition, scope, and in
 
 ## Core proposition and evidence
 
-Record the economic proposition, method, strongest evidence, mechanism, bounds and consequence. Distinguish the submitted text from the reviewer's understanding. Give source locations and the actual verification depth R0–R3.
+Record the standalone core proposition file, exact version, SHA-256 and author approval reference before a current full evaluation. State the economic proposition, method, strongest evidence, mechanism, bounds and consequence. Distinguish the approved text, submitted manuscript and reviewer's understanding. Record any conflicts with evidence and leave the approved file intact. Give source locations and actual verification depth R0–R3. When no approved version exists, return the separate candidate for confirmation before giving a full evaluation or scores.
 
 ## Academic appraisal
 

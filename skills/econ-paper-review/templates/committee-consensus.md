@@ -7,6 +7,8 @@ Record the requested scope, actual participation of the seven specialists and th
 | Record | Details |
 | --- | --- |
 | Locked manuscript identifier, version and SHA-256 |  |
+| Approved core proposition file, version, SHA-256 and author approval reference |  |
+| Proposed version and approval pending, if applicable |  |
 | Chair run identity and first-turn input |  |
 | Timestamp and exact first reading or saved record |  |
 | Timestamp of second-turn handoff, same run identity, and material provided |  |
@@ -16,9 +18,9 @@ Record the requested scope, actual participation of the seven specialists and th
 
 Explain what the study accomplishes, how its argument holds together, its strongest evidence, and the principal limitation.
 
-## 2. 最終核心論點 · Final core proposition
+## 2. 核心論點與核准 · Core proposition and approval
 
-Record the chair-led interpretation shared with the seven before drafting. State the prior understanding, the supported economic finding and strongest evidence, the actors and constraints that explain its relevance, the limits and conditional channels, and the concrete judgment it changes. Cite the supporting evidence. Use the same proposition for the abstract when drafting is in scope.
+Record the exact approved version and the chair-led interpretation shared with the seven before drafting. State the prior understanding, the supported economic finding and strongest evidence, the actors and constraints that explain its relevance, the limits and conditional channels, and the concrete judgment it changes. Cite the supporting evidence. Use the approved proposition for the abstract when drafting is in scope. When a replacement is proposed, link the candidate and record the differences, evidence, affected sections and approval state. Keep the approved version intact.
 
 ## 3. 目標讀者判斷 · Intended readership
 

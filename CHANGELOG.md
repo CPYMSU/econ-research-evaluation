@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.7, 2026-12-03
+
+- Begin each current full evaluation and manuscript draft with the exact author-approved core proposition in its own versioned file. Preserve prior versions, present any proposed change for explicit author confirmation, and develop the approved proposition throughout the paper.
+
 ## 1.6.6, 2026-12-03
 
 - Prohibit defensive prose in the creative workflow. State supported findings and implications directly. Keep essential qualifications at the claims they change and discuss other limits in the methods or discussion.

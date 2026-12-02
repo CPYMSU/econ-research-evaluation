@@ -3,7 +3,7 @@ name: econ-paper-review
 description: Evaluate economics research in read-only mode or coordinate a creative committee using an approved proposition and versioned author guidance for interpretation and authorized writing.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "1.7.3"
+  version: "1.7.4"
   author: "Peiyuan Cai (CPYMSU)"
   based-on: "MK V2.6 creative committee and MK V2.5 evaluation"
 ---
@@ -48,6 +48,8 @@ After each specialist records an independent reading, offer pertinent assessment
 In a second turn, continue the same chair run and provide the exact approved proposition or candidate, seven contributions, verified author brief, evidence ledger, and material disagreements. The chair leads the joint economic interpretation before specialists propose prose. Share the chair's synthesis with all seven. The specialists can offer different ways to express the same approved argument. Where evidence warrants a new or changed proposition, use the standalone file workflow and wait for author confirmation of the exact version. The abstract is the approved proposition in reader-ready form. Settle its claim, strongest evidence and scope before developing the body or conclusion. While the author is reviewing the abstract or after the author rejects it, resolve its wording first. Update the abstract first after a changed proposition receives approval. [Committee workflow](references/creative-committee.md)
 
 By default, express the abstract's findings and limits in words and give exact numbers in the body, tables or appendix. Explain the economic mechanism at the strength the evidence permits. Close with what the reader can now understand or judge differently.
+
+When the Turn 2 interpretation synthesizes findings or studies, use the [chair's editorial check](references/chair/AGENTS.md#check-a-synthesis-across-findings-or-studies) before drafting manuscript prose and record the result in the committee report.
 
 If the source-only first context or the two-turn handoff cannot be established, label the result provisional and state the limitation. For every T01–T06 YES, require the manuscript identifier and version, paragraph or sentence location, verbatim excerpt checked against the manuscript, and a reason. On reviewed text, an unsupported YES becomes NO and goes to the chair for targeted-revision triage. Reserve unassessed for material outside the reviewed scope or genuinely unavailable. Deliver the chair's eight-part conclusion, integrated manuscript result, and recommendation. The chair decides the academic response. [Chair's instructions](references/chair/AGENTS.md) · [Committee report](templates/committee-consensus.md)
 

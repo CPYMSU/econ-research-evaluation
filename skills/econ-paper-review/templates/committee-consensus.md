@@ -34,6 +34,8 @@ Explain what the study accomplishes, how its argument holds together, its strong
 
 Record the exact approved version and the chair-led interpretation shared with the seven before drafting. State the prior understanding, the supported economic finding and strongest evidence, the actors and constraints that explain its relevance, the limits and conditional channels, and the concrete judgment it changes. Cite the supporting evidence. Use the approved proposition for the abstract when drafting is in scope. When a replacement is proposed, link the candidate and record the differences, evidence, affected sections and approval state. Keep the approved version intact.
 
+For a synthesis across findings or studies, record the passage or working argument checked, the fresh reader's response or a chair-only reread, and any material gap and resulting change to the argument.
+
 ## 3. 目標讀者判斷 · Intended readership
 
 Identify primary and secondary readers, each group's starting knowledge and distinct takeaway, and the explanation each needs. Distinguish actual reader evidence from the chair's inference.

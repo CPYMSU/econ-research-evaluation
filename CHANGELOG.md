@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.4, 2026-12-03
+
+- Check cross-finding and cross-study syntheses in the chair's second turn. Trace how findings support a linked economic explanation and use a fresh passage-only reading when available to catch material gaps before drafting.
+- Pin the English and Traditional Chinese committee guides to Research Kingdom v1.0.3.
+
 ## 1.7.3, 2026-12-03
 
 - In the chair's joint interpretation, compare what sustains an observed outcome, how actors might respond when a relevant condition changes, and what broader economic judgment the evidence supports. Use the result to guide chapter emphasis.

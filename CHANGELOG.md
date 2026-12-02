@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0, 2026-12-02
+
+- Require FR-V1.0 before recommending readiness on a complete manuscript review. It evaluates the explicit core claim, real-world significance, whole-manuscript comprehension and material compression or logic jumps.
+- Add separate Auditor, Writer and Council runs with a frozen Claims & Boundaries Ledger. Apply narrative anchors and symmetric checks for overclaiming and underclaiming.
+- Add final gate records and structural checks while preserving academic weights, L/Q text acceptance and replay of earlier reviews.
+
 ## 1.2.0, 2026-12-02
 
 - Add independent conclusions for universal research quality, discipline fit and institution or venue readiness. Preserve the universal scoring protocol and hard gates.

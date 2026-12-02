@@ -45,6 +45,7 @@ You audit one section of an economics manuscript, sentence by sentence. Your aim
    - Never "fix" a claim by adding vague hedges.
    - Never rewrite a frozen research protocol.
    - Escalate substantive research errors instead of polishing them.
+   - Flag material compression and abrupt inferences for FR-V1.0. Identify the missing subject, comparison, condition or premise and link to the sentence and edge. Judge what a reader can infer from the text.
 8. Write to `<review folder>/parts/statement-auditor-<chapter_id>/`, using the template headers from the review folder: `sentences.csv`, `paragraphs.csv`, `links.csv`, `claims.csv` and `issues.csv`, plus `revisions.csv` if you propose rewrites.
 
 **Return:**

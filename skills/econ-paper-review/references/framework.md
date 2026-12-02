@@ -1,6 +1,6 @@
 # Economics Research Evaluation Framework (Method Edition)
 
-Economics Research Evaluation Framework · Method edition 1.2 · based on MK V2.4 · L-V1.1 / Q-V1.0
+Economics Research Evaluation Framework · Method edition 1.3 · based on MK V2.4 · L-V1.1 / Q-V1.0 / FR-V1.0
 
 Version date: 2026-12-02 | Purpose: academic review of economics journal papers and theses, acceptance of language and argument, and review of statement validity | Status: weights and thresholds await calibration across manuscripts | Licence: CC BY 4.0
 
@@ -265,7 +265,7 @@ A thesis must also complete: unification of theoretical concepts; definition of 
 | Status (fixed code) | Meaning | Condition |
 | --- | --- | --- |
 | IDEA / STUDY / DRAFT | Idea / study in progress / draft | Not yet submitted. |
-| READY | Ready for submission | Internal academic, L language and Q statement-validity acceptance checks passed; not yet submitted. |
+| READY | Ready for submission | Internal academic, L language, Q statement validity and FR final manuscript checks passed; not yet submitted. |
 | SUBMITTED | Submitted | Formal submission completed, with traceable confirmation. |
 | UNDER_REVIEW / REVISION | Under review / revision request | A normal revision request does not change the submission status; if a major defect is found, work must be paused and re-reviewed. |
 | ACCEPTED | Accepted | Requires confirmation of acceptance; acceptance is not the same as having appeared in print. |
@@ -289,11 +289,13 @@ Recommended workflow (may be run on a single paper or on an entire authorised di
 
 5. Check authorship and submission evidence; report the overall grade, the N novelty grade and the V grade separately. Scores must not be worked backwards to reach a particular grade.
 
-6. Output the review report and keep the historical records. If an entire project is scanned, also output a deduplicated list of works and a list of insufficient evidence. Do not renumber without authorisation, or set unknown authors / statuses as certain.
+6. For a full manuscript or thesis review, run the [final manuscript review](final-review.md) on the same locked draft before issuing a readiness recommendation. Judge the explicit central claim, the grounded real-world implication, whole-manuscript reading with independent reader evidence and material compression or reasoning jumps. FR has zero weight and is required for READY under method edition 1.3.
+
+7. Output the review report and keep the historical records. If an entire project is scanned, also output a deduplicated list of works and a list of insufficient evidence. Do not renumber without authorisation, or set unknown authors / statuses as certain.
 
 ### Standard report template (copy it each time; do not overwrite history)
 
-Review ID: ________　Date: ________　Review rules: method edition 1.2 (V2.4 / L-V1.1 / Q-V1.0)　Work ID: ________　Type: D/A/N/V/L　Title / authors: ________　Manuscript version, path and SHA-256: ________　Actual scope of reading: ________　Materials not obtained: ________　Verification depth R0–R3: ________
+Review ID: ________　Date: ________　Review rules: method edition 1.3 (V2.4 / L-V1.1 / Q-V1.0 / FR-V1.0)　Work ID: ________　Type: D/A/N/V/L　Title / authors: ________　Manuscript version, path and SHA-256: ________　Actual scope of reading: ________　Materials not obtained: ________　Verification depth R0–R3: ________
 
 Core Proposition: write one complete paragraph of academic argument in accordance with Section 01A (Proposition → Method → Evidence → Mechanism → Boundary → Value).
 
@@ -317,6 +319,8 @@ Priority: P0 hard defect; P1 affects the core conclusion or obstructs understand
 Language specialist assessment: L01–L07; number of applicable / assessed units and coverage for each dimension; section scores and tasks; L total / NE; core-proposition tracing; number of open P0/P1 issues; independent Agent reader results and provenance; L PASS/FAIL/UNKNOWN; path of the sentence-by-sentence worksheet and mapping of revision IDs; see Section 14 for details.
 
 Statement validity specialist assessment: sentence-by-sentence coverage of Q-T1–Q-T6; the six zero-defect counts of Section 15.4; list of FAIL sentences (original text, type, tests failed, revision action); Q PASS/FAIL/UNKNOWN and text acceptance (L and Q combined); see Section 15 for details.
+
+Final manuscript review: record the four FR judgements with source locations, a plain-language takeaway, the most consequential repairs and the effect on readiness. See [FR-V1.0](final-review.md).
 
 Submission record: journal / formal reviewing body: ____; status code: ____; date, ID, path to the evidence / user confirmation: ____; author independence: ____.
 

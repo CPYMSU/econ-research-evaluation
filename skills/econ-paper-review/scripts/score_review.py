@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Economics Research Evaluation Framework, method edition 1.2 (universal protocol 1.0).
+"""Economics Research Evaluation Framework, method edition 1.3 (universal protocol 1.0).
 
 Deterministic arithmetic and structural checks of a filled review folder. The script does not judge meaning,
 verify sources or decide that a manuscript is ready: reviewers make every judgement and record its reason.
@@ -10,6 +10,7 @@ Standard library only. Exit code 2 means the worksheets have structural errors.
 """
 import argparse
 import csv
+import hashlib
 import json
 import re
 import sys
@@ -43,6 +44,77 @@ def serial(x):
     if isinstance(x, D):
         return str(x)
     raise TypeError(type(x))
+
+
+def recorded(value):
+    return isinstance(value, str) and value.strip().upper() not in ("", "NE", "UNKNOWN", "N/A")
+
+
+def score_final_review(folder, meta, full_inventory, reader_gate):
+    rule = RULES["final_review"]
+    record = meta.get("final_review")
+    if "final_review" not in meta and meta.get("method_edition") != rule["introduced_in"]:
+        return None
+
+    pending, failures, checked = [], [], {}
+    record = record if isinstance(record, dict) else {}
+    manuscript_hash, review_hash = meta.get("sha256"), record.get("manuscript_sha256")
+    version_matches = record.get("version") == rule["version"]
+    hash_matches = (isinstance(manuscript_hash, str) and re.fullmatch("[0-9a-fA-F]{64}", manuscript_hash)
+                    and isinstance(review_hash, str) and review_hash.lower() == manuscript_hash.lower())
+    if not version_matches:
+        pending.append("final review is missing or its rule version differs")
+    if not hash_matches:
+        pending.append("final review must be bound to the valid manuscript SHA-256")
+    if not full_inventory:
+        pending.append("whole-manuscript inventory is not verified or has structural errors")
+
+    narrative = record.get("narrative")
+    narrative = narrative if isinstance(narrative, dict) else {}
+    ledger_path = folder / "claims_boundaries.csv"
+    ledger_hash = narrative.get("ledger_sha256")
+    if not recorded(ledger_hash) or not ledger_path.is_file():
+        pending.append("Claims & Boundaries Ledger or its frozen SHA-256 is missing")
+    else:
+        try:
+            ledger = ledger_path.read_bytes()
+            if hashlib.sha256(ledger).hexdigest() != ledger_hash.lower():
+                pending.append("Claims & Boundaries Ledger hash differs from its frozen SHA-256")
+            if not any(recorded(row.get("claim_id"))
+                       for row in csv.DictReader(ledger.decode("utf-8-sig").splitlines(keepends=True))):
+                pending.append("Claims & Boundaries Ledger has no claims")
+        except (OSError, UnicodeError, csv.Error):
+            pending.append("Claims & Boundaries Ledger could not be read")
+    role_runs = [narrative.get(key) for key in ("auditor_run", "writer_run", "council_run")]
+    if not all(recorded(run) for run in role_runs) or len({run.strip() for run in role_runs}) != 3:
+        pending.append("the Auditor, Writer and Council need separate run references")
+
+    rows = record.get("checks")
+    rows = rows if isinstance(rows, dict) else {}
+    for name in rule["checks"]:
+        row = rows.get(name)
+        row = row if isinstance(row, dict) else {}
+        verdict = row.get("status")
+        required = ("evidence", "finding", "action") if verdict == "FAIL" else ("evidence", "finding")
+        fields_complete = all(recorded(row.get(key)) for key in required)
+        if not (version_matches and hash_matches and verdict in ("PASS", "FAIL") and fields_complete):
+            verdict = "UNKNOWN"
+            pending.append(name + ": missing or unverified assessment evidence")
+        if verdict == "FAIL":
+            failures.append(name + ": evidenced defect requiring revision")
+        if name == "comprehension" and version_matches and hash_matches:
+            if reader_gate == "UNKNOWN":
+                pending.append(name + ": independent Agent reader evidence is incomplete")
+                if verdict == "PASS":
+                    verdict = "UNKNOWN"
+            elif reader_gate == "FAIL":
+                failures.append(name + ": independent Agent reader gate failed")
+                verdict = "FAIL"
+        checked[name] = verdict
+
+    gate = "FAIL" if failures else ("UNKNOWN" if pending else "PASS")
+    return {"version": rule["version"], "gate": gate, "checks": checked,
+            "pending": pending, "known_failures": failures}
 
 
 def score_review(folder):
@@ -512,7 +584,9 @@ def score_review(folder):
                 "coverage": (D(q_done) / q_cells if q_cells else None), "failed_sentences": q_fail, "counts": q_counts,
                 "open_Q_issues": q_open, "pending": q_pending, "known_failures": q_failures}
     text_acceptance = "FAIL" if "FAIL" in (status, q_gate) else ("PASS" if status == "PASS" and q_gate == "PASS" else "UNKNOWN")
-    return {"framework": RULES["framework"], "rule_version": RULES["version"], "language_version": language_version,
+    final_reader_gate = reader_gate if required_reader_kind == "AGENT" else "UNKNOWN"
+    final_review = score_final_review(folder, meta, full_inventory and not errors, final_reader_gate)
+    result = {"framework": RULES["framework"], "rule_version": RULES["version"], "language_version": language_version,
             "statement_validity_version": RULES["statement_validity_version"], "review_id": meta.get("review_id"),
             "academic": academic, "G_status": meta.get("gates", {}), "review_depth": meta.get("review_depth"),
             "language": {"dimension_results": lang, "total": full_total, "recorded_total": total,
@@ -524,6 +598,9 @@ def score_review(folder):
                        "run provenance. Reader scores are worksheet entries, with the official status in language.reader_test.gate. "
                        "If structural_errors is not empty, "
                        "every score is for debugging only.")}
+    if final_review is not None:
+        result["final_review"] = final_review
+    return result
 
 
 def main():

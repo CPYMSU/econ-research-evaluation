@@ -7,6 +7,7 @@ This repository holds a standard for evaluating economics manuscripts.
   - `framework.md`;
   - `language-audit-L.md`;
   - `statement-validity-Q.md`;
+  - `final-review.md` for the mandatory last check on full manuscript reviews;
   - `discipline-calibration.md` for discipline and venue-specific work;
   - the Chinese original in `zh-Hant/`.
   Read the parts you apply in full. They are longer than many tools load by default.

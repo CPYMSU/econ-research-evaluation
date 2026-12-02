@@ -1,6 +1,6 @@
 # <work ID> | Review report: academic value, language and statement validity
 
-Rules: method edition 1.2 (universal protocol 1.0, L-V1.1 / Q-V1.0) | Review ID: | Manuscript version: | SHA-256: | Authors: | Date: | Reviewer:
+Rules: method edition 1.3 (universal protocol 1.0, L-V1.1 / Q-V1.0 / FR-V1.0) | Review ID: | Manuscript version: | SHA-256: | Authors: | Date: | Reviewer:
 
 ## 1. Scope and limits
 Main text, figures, appendices, sources and code actually read; verification depth R0–R3; materials not obtained. Never write an unverified item as PASS.
@@ -73,8 +73,27 @@ Full worksheets: sentences.csv, links.csv, paragraphs.csv, claims.csv. Counter-e
 ## 6. Revision plan
 By P0–P3: exact location, action, expected improvement, acceptance evidence, and whether the author must approve. Record in issues.csv and revisions.csv. Re-check linked units after revising; stop once the gates pass.
 
-## 7. Separate conclusions
-Report the universal academic assessment, discipline fit, institutional readiness, language acceptance (L), statement validity (Q), manuscript state and actual submission state. Record evidence and outstanding checks for each applicable conclusion.
+## 7. Final manuscript review (FR-V1.0)
 
-## 8. Change and re-review record
+- Claims & Boundaries Ledger, date, SHA-256 and Auditor run
+- Writer's narrative trace and run
+- Independent Council run, applicable narrative anchors and any constraints
+
+| Check | PASS / FAIL / UNKNOWN | Source locations and ledger or reader run IDs | Finding | Required revision or verification |
+| --- | --- | --- | --- | --- |
+| Explicit central claim | | | | |
+| Real-world significance | | | | |
+| Whole-manuscript comprehension | | | | |
+| Compression and logical jumps | | | | |
+
+- Central claim in plain language
+- Practical takeaway, who can use it and under what conditions
+- Priority repairs and how to verify them
+- Anchored overclaiming or underclaiming, including any P0 anchor failures
+- Final gate and manuscript readiness recommendation
+
+## 8. Other conclusions
+Report the universal academic assessment, discipline fit, institutional readiness, L/Q text acceptance and actual submission state. Record evidence and outstanding checks for each applicable conclusion.
+
+## 9. Change and re-review record
 Previous review ID and rules: ; revised manuscript hash: ; old-to-new ID map: ; closed and re-check issues: ; new issues and reasons: .

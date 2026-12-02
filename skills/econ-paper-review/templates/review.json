@@ -1,5 +1,6 @@
 {
   "rubric_version": "1.0",
+  "method_edition": "1.3",
   "language_rubric_version": "L-V1.1",
   "statement_validity_rubric_version": "Q-V1.0",
   "discipline_profile": null,
@@ -44,6 +45,22 @@
     "links": null,
     "claims": null,
     "chapters": null
+  },
+  "final_review": {
+    "version": "FR-V1.0",
+    "manuscript_sha256": "",
+    "narrative": {
+      "ledger_sha256": "",
+      "auditor_run": "",
+      "writer_run": "",
+      "council_run": ""
+    },
+    "checks": {
+      "claim": {"status": "UNKNOWN", "evidence": "", "finding": "", "action": ""},
+      "significance": {"status": "UNKNOWN", "evidence": "", "finding": "", "action": ""},
+      "comprehension": {"status": "UNKNOWN", "evidence": "", "finding": "", "action": ""},
+      "expression": {"status": "UNKNOWN", "evidence": "", "finding": "", "action": ""}
+    }
   },
   "submission_status": "UNKNOWN"
 }

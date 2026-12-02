@@ -2,6 +2,7 @@
 """Synthetic regression tests for score_review.py. No real manuscript, review or reader result is asserted.
 Usage: python scripts/self_test.py"""
 import csv
+import hashlib
 import json
 import shutil
 import sys
@@ -262,6 +263,60 @@ def main():
         q = r["statement_validity"]
         assert q["gate"] == "FAIL" and any("no Q01-Q08 type" in x for x in q["pending"]) and any("no Q issue record" in x for x in q["pending"])
         print("PASS: a failed Q test without a type or an issue record is still FAIL and is listed as incomplete.")
+
+        setup(p)
+        r = score_review(p)
+        assert r["final_review"]["gate"] == "UNKNOWN" and r["text_acceptance"] == "PASS"
+        metadata_path = p / "review.json"
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        del metadata["final_review"]
+        metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+        assert score_review(p)["final_review"]["gate"] == "UNKNOWN"
+        del metadata["method_edition"]
+        metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+        assert "final_review" not in score_review(p)
+        print("PASS: new reviews require FR, and historical records retain the original result shape.")
+
+        setup(p)
+        ledger = p / "claims_boundaries.csv"
+        write_rows(ledger, [dict(claim_id="CL1", manuscript_location="§1", source_location="Table 1",
+                                 evidence_type="D", status="VERIFIED", defensible_wording="Synthetic claim",
+                                 boundary="Synthetic window", uncertainty="Synthetic limit")])
+        final = {
+            "version": "FR-V1.0",
+            "manuscript_sha256": "ab" * 32,
+            "narrative": {
+                "ledger_sha256": hashlib.sha256(ledger.read_bytes()).hexdigest(),
+                "auditor_run": "AUD-1", "writer_run": "WR-1", "council_run": "CNC-1",
+            },
+            "checks": {key: {"status": "PASS", "evidence": "synthetic section locator", "finding": "synthetic review"}
+                       for key in RULES["final_review"]["checks"]},
+        }
+        update_metadata(p, final_review=final)
+        assert score_review(p)["final_review"]["gate"] == "PASS"
+        ledger.write_bytes(ledger.read_bytes() + b"\n")
+        assert score_review(p)["final_review"]["gate"] == "UNKNOWN"
+        final["narrative"]["ledger_sha256"] = hashlib.sha256(ledger.read_bytes()).hexdigest()
+        final["narrative"]["writer_run"] = final["narrative"]["auditor_run"]
+        update_metadata(p, final_review=final)
+        assert score_review(p)["final_review"]["gate"] == "UNKNOWN"
+        final["narrative"]["writer_run"] = "WR-1"
+        update_metadata(p, final_review=final, reader_isolated="UNKNOWN")
+        assert score_review(p)["final_review"]["checks"]["comprehension"] == "UNKNOWN"
+        print("PASS: the final gate requires a frozen ledger, distinct role runs and an isolated reader.")
+
+        final["checks"]["expression"].update(status="FAIL", action="Restore the missing premise in §1.")
+        update_metadata(p, final_review=final, reader_isolated="PASS")
+        r = score_review(p)
+        assert r["final_review"]["gate"] == "FAIL" and r["text_acceptance"] == "PASS"
+        del final["checks"]["expression"]["action"]
+        update_metadata(p, final_review=final)
+        assert score_review(p)["final_review"]["gate"] == "UNKNOWN"
+        final["manuscript_sha256"] = "cd" * 32
+        update_metadata(p, final_review=final)
+        assert set(score_review(p)["final_review"]["checks"].values()) == {"UNKNOWN"}
+        print("PASS: a located FR blocker overrides passing text checks. Unsupported or stale FR judgements stay UNKNOWN.")
+
     r = score_review(ROOT / "templates")
     assert r["language"]["gate"] == "UNKNOWN" and r["language"]["total"] is None and not r["structural_errors"]
     assert r["statement_validity"]["gate"] == "UNKNOWN" and r["text_acceptance"] == "UNKNOWN"

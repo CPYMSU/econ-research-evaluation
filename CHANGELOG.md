@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.0, 2026-12-03
+
+- Add an author requirements liaison and a versioned author guidance record for each creative committee run.
+- Discuss new or materially changed guidance after independent readings. Retain the author's confirmation and the committee's disposition of each applicable item.
+
 ## 1.6.9, 2026-12-03
 
 - Retire L07 from current language scoring and record consequential style observations as advice. The five remaining weights use a basis of 75 in method edition 1.6.

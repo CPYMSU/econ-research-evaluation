@@ -8,11 +8,23 @@ Record the requested scope, actual participation of the seven specialists and th
 | --- | --- |
 | Locked manuscript identifier, version and SHA-256 |  |
 | Approved core proposition file, version, SHA-256 and author approval reference |  |
+| Author brief path, version, SHA-256 and liaison run or verification reference |  |
+| Author confirmation of the exact brief or candidate and open decisions |  |
 | Proposed version and approval pending, if applicable |  |
 | Chair run identity and first-turn input |  |
 | Timestamp and exact first reading or saved record |  |
 | Timestamp of second-turn handoff, same run identity, and material provided |  |
 | Result provisional and reason, if the source-only reading or handoff is unverified |  |
+
+## 作者要求的處理 · Author guidance dispositions
+
+| Brief item | Level | Committee disposition | Evidence location or reason |
+| --- | --- | --- | --- |
+|  |  |  |  |
+
+Record evidence for satisfied requirements, explain departures from preferences, and indicate which context informed the decision. Identify applicable REQUIRED items still open and the writing they affect. Record the liaison check against the exact brief version used.
+
+Required items: [CLEAR when applicable requirements have been checked and satisfied, or OPEN with the unresolved items and affected writing scope.]
 
 ## 1. 全文學術定論 · Whole-work scholarly judgment
 

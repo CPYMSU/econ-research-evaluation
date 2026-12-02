@@ -4,6 +4,8 @@
 
 An agent skill for read-only evaluation of economics work and a separate creative committee with seven specialists and an independent chair. Both workflows assess claims against evidence and show how the research adds to existing knowledge.
 
+An author requirements liaison prepares the versioned guidance for each committee run. The chair receives it after the manuscript-only first reading and records how the result addresses the author's requirements. [Author brief](skills/econ-paper-review/references/author-brief.md)
+
 Developed by Peiyuan Cai, an economics researcher at RUDN University. [Author and research](#author-and-research)
 
 | When to use it | What the reviewer returns |

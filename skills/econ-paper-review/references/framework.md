@@ -29,7 +29,7 @@ A complete score is issued only when sufficient materials have been obtained. Ev
 | L01–L07 | Language and argument quality | Independent weighted diagnostic score, with the method and passages assessed. |
 | Q01–Q08, Q-T1–Q-T6 | Statement diagnostics | Record meaningful falsehoods, omissions and obstacles. Refer substantive scientific problems to G. |
 | W | Claim boundaries and preservation | Diagnose evidence overreach and the loss of necessary results, context, and qualifications. |
-| Creative Committee | Seven specialists' integrated reading | A distinct, explicitly requested activity. No academic score. |
+| Creative Committee | Seven specialists' findings and a separate chair's final expression | A distinct, explicitly requested activity with qualitative judgments. |
 
 The root AGENTS.md defines authority to evaluate and to write. This framework records the academic criteria. Fix the assessed manuscript and rule editions before scoring. For an earlier locked record, use its original checks. Current language diagnosis can use holistic reading, sampled passages, or optional detailed worksheets and independent reader evidence.
 

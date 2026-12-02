@@ -1,11 +1,11 @@
 ---
 name: econ-paper-review
-description: Evaluate economics research and evidence in read-only mode, or coordinate seven independent specialists to interpret a manuscript and prepare a separately authorized new version.
+description: Evaluate economics research in read-only mode or coordinate seven specialists and a separate chair for joint manuscript interpretation and separately authorized writing.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "1.5"
+  version: "1.6"
   author: "Peiyuan Cai (CPYMSU)"
-  based-on: "MK V2.5 final integrated edition (2026-12-03)"
+  based-on: "MK V2.6 creative committee and MK V2.5 evaluation"
 ---
 
 # Economics paper review
@@ -33,14 +33,14 @@ The discipline calibration procedure is in [discipline calibration](references/d
 
 ## Creative Committee
 
-Use the [committee workflow](references/creative-committee.md), its [Traditional Chinese version](references/zh-Hant/creative-committee.zh-Hant.md), and the [portable role guides](agents/). Start with the whole locked manuscript. Have `creative-core` establish a provisional common proposition and start `creative-abstract`, `creative-introduction`, `creative-theory`, `creative-model`, `creative-data`, and `creative-conclusion` with the same complete draft, relevant evidence and their own role instructions. In Claude Code use the `econ-research-evaluation:` prefix. Record the specialists' actual contributions and run identities, or disclose a same-session role-based workflow.
+Use the [committee workflow](references/creative-committee.md), its [Traditional Chinese version](references/zh-Hant/creative-committee.zh-Hant.md), and the [portable role guides](agents/). Start with the whole locked manuscript. Give the separate `creative-chair` the manuscript and relevant evidence for an independent first reading. Have `creative-core` establish a provisional common proposition and convene `creative-abstract`, `creative-introduction`, `creative-theory`, `creative-model`, `creative-data`, and `creative-conclusion` with the same draft, relevant evidence and their roles. In Claude Code use the `econ-research-evaluation:` prefix. Record all eight roles' actual contributions and run identities, or disclose a same-session role-based workflow.
 
 After each specialist records an independent reading, share any pertinent assessment as reference material. Each specialist may adopt, decline, or disregard any diagnostic rule, score or recommendation by academic judgment. Verify substantive objections against data, math, sources, protocol and ethics. Reframe a contradicted proposition and preserve valid negative results. The [Nobel case library](references/nobel-calibration.md) supplies optional qualitative comparisons after the initial reading and proposition.
 
-Have the core expert integrate all seven contributions. Align abstract and conclusion, theory and model, model and evidence, figures and text, and the claims with their evidence boundaries. Record material disagreements and residual gaps. A [committee report](templates/committee-consensus.md) is optional. A provisional or incomplete result stays a proposal. An integrated result can also recommend preserving the manuscript as it stands.
+Have the core specialist hand over the candidate claim, seven contributions and material disagreements after the chair records an independent reading. The chair decides final academic expression and integrates the argument, evidence and scope. Deliver the chair's eight-part conclusion, including six independent binary indicators with evidence, the manuscript result, and the final recommendation. A provisional or incomplete result stays a proposal. The chair may recommend preserving current text. [Chair's instructions](references/chair/AGENTS.md) · [Committee report](templates/committee-consensus.md)
 
-When the user authorizes writing, the integrated committee result can be written once into a separate version using the `narrative-writer` role. Check the output against the authorized scope and the original evidence. Use authorial **we** in English drafts and revisions, including single-author abstracts, main text and appendices. Preserve quoted wording and attribution. Preserve original artifacts and actual authorship. Record the source and output versions. A later evaluation, submission, or research redesign is a separate task.
+When the user authorizes writing, the chair's integrated result can be written once into a separate version using the `narrative-writer` role. Check the output against the authorized scope and the original evidence. Use authorial **we** in English drafts and revisions, including single-author abstracts, main text and appendices. Preserve quoted wording and attribution. Preserve original artifacts and actual authorship. Record the source and output versions. A later evaluation, submission, or research redesign is a separate task.
 
 ## Historical replay
 
-Method edition 1.3 and earlier recorded worksheets retain their original outputs, including version-specific L/Q/W, FR and reader checks where applicable. The [previous release](https://github.com/CPYMSU/econ-research-evaluation/tree/v1.4.0) preserves its instructions. The `economic-judgment-committee` role and J-V1.1 guide are available for applicable historical work. Use the current seven-expert committee for new joint interpretation.
+Method edition 1.3 and earlier recorded worksheets retain their original outputs, including version-specific L/Q/W, FR and reader checks where applicable. The [v1.4.0 release](https://github.com/CPYMSU/econ-research-evaluation/tree/v1.4.0) preserves its instructions. The `economic-judgment-committee` role and J-V1.1 guide are available for applicable historical work. Use the current committee and separate chair for new joint interpretation.

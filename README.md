@@ -2,7 +2,7 @@
 
 **Which claims can your evidence support?**
 
-An agent skill for read-only evaluation of economics work and a separate seven-expert committee for joint interpretation and authorized writing. Both tasks assess claims against evidence and show how the research adds to existing knowledge.
+An agent skill for read-only evaluation of economics work and a separate creative committee with seven specialists and an independent chair. Both workflows assess claims against evidence and show how the research adds to existing knowledge.
 
 Developed by Peiyuan Cai, an economics researcher at RUDN University. [Author and research](#author-and-research)
 
@@ -12,7 +12,7 @@ Developed by Peiyuan Cai, an economics researcher at RUDN University. [Author an
 | Compare your contribution with the closest literature | The closest work examined, what your paper adds, and the limits of the comparison |
 | Review a journal submission or thesis | A core proposition, rubric scores, evidence scope and the most consequential findings in `report.md` |
 | Calibrate for a specialty or defence | A source-backed 0–5 discipline rubric and a separate checklist for the institution or venue |
-| Ask for a joint interpretation or authorized new version | A unified core proposition and the seven experts' integrated treatment |
+| Ask for a joint interpretation or authorized new version | A unified core proposition and the independent chair's integrated treatment |
 
 > Review the Results section of `paper.pdf`. Which claims imply causality, and what can the study design actually establish?
 
@@ -37,7 +37,7 @@ It asks five questions of every manuscript:
 - **Can a reader follow it?** Diagnose language and argument using the appropriate scope. Sentence-level inventories and independent reader evidence are optional.
 - **Does the wording carry the supported argument?** Diagnose misleading statements, evidence overreach and supported ideas lost from the text.
 
-A review is read-only. Request the Creative Committee separately for joint interpretation or drafting. Its seven specialists read the whole manuscript and relevant evidence, form a shared proposition, and integrate what the reader should learn. A separately authorized new version uses that joint result. [Committee workflow](skills/econ-paper-review/references/creative-committee.md)
+A review is read-only. Request the Creative Committee separately for joint interpretation or drafting. Its seven specialists read the whole work and form a shared proposition. An eighth role reads the manuscript independently before hearing the specialists, then delivers the final expression, six qualitative judgments, and a reasoned conclusion about the audience, the actors whose choices matter, and what readers learn. A separately authorized new version can use that integrated result. [Committee workflow](skills/econ-paper-review/references/creative-committee.md)
 
 The committee may consult the 2007–2026 Economics Prize cases after the initial reading, selecting useful comparisons by problem, mechanism or evidence. The 2006 case supplements the collection. [Case index](skills/econ-paper-review/references/nobel-calibration.md)
 
@@ -65,7 +65,7 @@ Start with the calibration guide or inspect the World Economy pilot. The pilot i
 | L01–L07 | Independent language and argument diagnosis | 0–100 per dimension, with method and scope |
 | Q01–Q08, Q-T1–Q-T6 | Statement validity where assessed | Source-linked diagnosis |
 | FR-V1.0 and J1–J7 | Earlier final and qualitative review protocols | Replay by recorded edition |
-| Creative Committee | Whole-work interpretation and authorized writing | Seven-specialist qualitative judgement |
+| Creative Committee | Whole-work interpretation and authorized writing | Seven specialists' findings and the chair's final qualitative judgment |
 | W | Claim boundaries and preservation | Source-linked diagnosis |
 
 Every claim is labelled with its evidence type:
@@ -113,7 +113,7 @@ Ask in plain words, for example:
 
 You can also call the skill directly: `/econ-research-evaluation:econ-paper-review path/to/paper.pdf`.
 
-A full evaluation returns the versioned proposition, academic scores, evidence and substantive issues. A requested committee run records the seven contributions and builds one integrated result. An authorized writing task can then place that result in a separate manuscript version. The supplied worksheets support optional detailed language diagnosis.
+A full evaluation returns the versioned proposition, academic scores, evidence and substantive issues. A requested committee run records the seven specialist contributions and the separate chair's decision. An authorized writing task can then place the integrated result in a separate manuscript version. The supplied worksheets support optional detailed language diagnosis.
 
 ## Other AI tools
 
@@ -165,7 +165,7 @@ His research goal is to build a **mathematical bridge from micro to macro**. How
 - **Production and trade diversion.** A two-market model explains how a supplier can fill an additional export order by expanding output or redirecting existing sales. Spare capacity, supply elasticity, and the demand of other buyers determine the balance. [Market size and industrial significance](https://1economic.ru/lib/127433)
 - **Shock size and duration.** In a co-authored preprint, an event-window approach and a volatility model distinguish the size of market shocks from how long they last. [Differentiated crisis transmission in sanctioned markets](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5943490)
 
-Method edition 1.4 implements the final MK Research Evaluation V2.5, separating read-only evaluation from a seven-expert Creative Committee. The academic weights and historical record replay retain their original basis.
+Method edition 1.4 implements the final MK Research Evaluation V2.5. The MK V2.6 creative workflow adds an independent chair to the seven specialists. Academic weights and historical record replay retain their original basis.
 
 The Chinese original is `skills/econ-paper-review/references/zh-Hant/evaluation-framework.zh-Hant.md`. Where the English and the Chinese differ, the Chinese text governs.
 

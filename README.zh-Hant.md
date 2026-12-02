@@ -15,7 +15,9 @@
 - **讀者能否看懂？** 按需求進行整體、抽樣或逐句診斷，可另行安排獨立讀者。
 - **讀者能否從文字掌握可靠的主張？** 記錄誤導、語意障礙、證據越界和有據內容的遺漏。
 
-評估模式唯讀，交付有據學術評價。七位品味委員會專家可受託另作全文解讀與統稿，獲授權時將聯合成果寫入新版本。L、Q、W 用於診斷，科學要求依 G 和實際證據判斷。 [語言診斷](skills/econ-paper-review/references/language-diagnostics.md) · [品味委員會](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md)
+評估模式唯讀，交付有據學術評價。品味委員會由七位專家協作解讀全文，再由獨立主席統整。獲授權時才將主席的整合成果寫入新版本。L、Q、W 用於診斷，科學要求依 G 和實際證據判斷。 [語言診斷](skills/econ-paper-review/references/language-diagnostics.md) · [品味委員會](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md)
+
+主席定論交代文章寫給誰、哪些社會主體的選擇形成了結果，以及讀者因此多懂了甚麼。六項二元指標獨立判斷核心論點、經濟機制、自然表達、讀者認知、社會主體和讀者適配。 [主席定論](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md#主席的完整定論)
 
 七位專家可在初讀後按研究問題選讀 2007–2026 年經濟學獎案例及 2006 年 Phelps 補充案例。 [案例索引](skills/econ-paper-review/references/nobel-calibration.md)
 
@@ -43,7 +45,7 @@
 | L01–L07 | 獨立語言與論證品質診斷 | 每維度 0–100，保留採用方法與範圍 |
 | Q01–Q08、Q-T1–Q-T6 | 學術表述有效性 | 有據診斷 |
 | FR-V1.0、J1–J7 | 歷史方法的全文及質性評審 | 依版本重現 |
-| 品味委員會 | 七位專家聯合解讀與創作 | 定性判斷 |
+| 品味委員會 | 七位專家聯合解讀，獨立主席統整 | 定性判斷 |
 | W | 有據主張、適用條件和證據的保全 | 有據診斷 |
 
 每一項主張都標明證據類型：
@@ -85,7 +87,7 @@
 
 ## 來源與授權
 
-公開方法版 1.4 採用 MK V2.5 正式整合規則，分開唯讀評估與七位專家的創作權。既有評分權重與歷史版本可繼續重現。
+公開方法版 1.4 沿用 MK V2.5 評估規則。MK V2.6 的創作流程由七位專家協作，再由獨立主席決定學術表達。既有評分權重與歷史版本可繼續重現。
 
 中文原文見 `skills/econ-paper-review/references/zh-Hant/evaluation-framework.zh-Hant.md`；英文與中文不一致時，以中文為準。
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0, 2026-12-03
+
+- Adopt the MK V2.6 creative workflow with a separate eighth role, the Chairman of Economic Judgment & Scholarly Taste. The core specialist convenes the seven specialists. The chair reads the work independently, hears their findings and decides the final academic expression.
+- Deliver the chair's eight-part conclusion and record six independent evidence-based judgments covering the core claim, economic mechanism, language, reader insight, social actors and audience fit. Leave unsupported judgments unassessed. Continue to use method edition 1.4 and the existing scientific and writing authority rules.
+
 ## 1.5.0, 2026-12-03
 
 - Adopt the final MK V2.5 separation of academic evaluation and creative authority. Evaluation is read-only. Seven autonomous specialists jointly interpret the whole locked manuscript before any separately authorized new version.

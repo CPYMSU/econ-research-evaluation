@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.2, 2026-12-03
+
+- Make the abstract the reader-facing expression of the supported core proposition. Lead with the economic insight and the judgment it changes. Keep evidence designations and material qualifications in view.
+- Have the chair lead the joint economic interpretation before specialists draft prose. Use the same proposition throughout the paper. Method edition 1.4 and writing authorization continue to apply.
+
 ## 1.6.1, 2026-12-03
 
 - Start the chair's first reading in a fresh context using the locked manuscript alone. Save the exact reading and timestamp before the same chair receives specialist contributions and other evidence. Mark the conclusion provisional if the two-turn handoff cannot be established.

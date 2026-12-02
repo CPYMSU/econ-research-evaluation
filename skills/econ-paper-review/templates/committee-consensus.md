@@ -18,7 +18,7 @@ Explain what the study accomplishes, how its argument holds together, its strong
 
 ## 2. 最終核心論點 · Final core proposition
 
-Give one complete paragraph integrating the seven contributions. Connect the question, method, result, mechanism, scope of inference, and significance. Cite the supporting evidence.
+Record the chair-led interpretation shared with the seven before drafting. State the prior understanding, the supported economic finding and strongest evidence, the actors and constraints that explain its relevance, the limits and conditional channels, and the concrete judgment it changes. Cite the supporting evidence. Use the same proposition for the abstract when drafting is in scope.
 
 ## 3. 目標讀者判斷 · Intended readership
 
@@ -47,7 +47,7 @@ Check each YES against the locked manuscript. If the evidence cannot be located 
 
 ## 7. 最終稿件成果 · Final manuscript result
 
-Give the integrated expression ready for the requested manuscript scope, or identify what to keep and why. When writing a new version has been separately authorized, record source and output versions and preserve the source.
+Give the integrated expression ready for the requested manuscript scope, or identify what to keep and why. For an abstract, express the core proposition in prose a reader can understand on its own. When writing a new version has been separately authorized, record source and output versions and preserve the source.
 
 ## 8. 最終裁決 · Final recommendation
 

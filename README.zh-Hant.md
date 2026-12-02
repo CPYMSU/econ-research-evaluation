@@ -17,7 +17,7 @@
 
 評估模式唯讀，交付有據學術評價。品味委員會由七位專家協作解讀全文，再由獨立主席統整。獲授權時才將主席的整合成果寫入新版本。L、Q、W 用於診斷，科學要求依 G 和實際證據判斷。 [語言診斷](skills/econ-paper-review/references/language-diagnostics.md) · [品味委員會](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md)
 
-主席先在全新工作階段只讀鎖定稿件。協調者原樣保存初讀後，才在同一次執行中提交七方意見。主席定論交代文章寫給誰、哪些社會主體的選擇形成了結果，以及讀者因此多懂了甚麼。六項指標的每個肯定判定都須附確切稿件版本、段落或句子位置及逐字核對的原文。重新立論保留凍結協議、檢驗規格及原確認性或事後探索性標籤。 [主席定論](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md#主席的完整定論)
+主席先在全新工作階段只讀鎖定稿件。協調者原樣保存初讀後，才在同一次執行中提交七方意見。主席先帶領聯合解讀，再開始撰寫。摘要就是核心論點面向讀者的表達，交代證據改變了甚麼經濟判斷以及為甚麼。六項指標的每個肯定判定都須附確切稿件版本、段落或句子位置及逐字核對的原文。重新立論保留凍結協議、檢驗規格及原確認性或事後探索性標籤。 [主席定論](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md#主席的完整定論)
 
 七位專家可在初讀後按研究問題選讀 2007–2026 年經濟學獎案例及 2006 年 Phelps 補充案例。 [案例索引](skills/econ-paper-review/references/nobel-calibration.md)
 

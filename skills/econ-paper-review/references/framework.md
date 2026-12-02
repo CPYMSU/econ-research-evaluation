@@ -71,7 +71,7 @@ Verification depth is recorded separately: R0 not read in full; R1 main text and
 
 ## 01A | Core proposition (CP): extraction, writing and acceptance
 
-The core proposition (CP) is not a research topic, an abstract, a slogan or a mere empirical finding; it unites the economic idea, theory and method, specific evidence, the mechanism at work, scientific boundaries and real-world significance in a single paragraph of argument. It applies to all research papers and theses; the six layers below are fixed content requirements, not additional scoring dimensions.
+The core proposition (CP) unites the economic idea, theory and method, specific evidence, the mechanism at work, scientific boundaries and real-world significance in a single paragraph of argument. Derive it from the full work and verify it against the evidence. In the creative workflow the abstract expresses the supported CP for the reader. For evaluation, the six content requirements below apply to research papers and theses and carry no additional score. [Creative Committee workflow](creative-committee.md)
 
 | Six-layer structure | Acceptance requirements for the core proposition |
 | --- | --- |

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.8, 2026-12-03
+
+- Retire L01 from current language scoring in method edition 1.5. The remaining six criteria keep their relative weights and use a weight basis of 85. Use Q-T2 for material ambiguities that remain in context.
+- Preserve edition 1.4 diagnostic replay and earlier historical L/Q/W gates.
+
 ## 1.6.7, 2026-12-03
 
 - Begin each current full evaluation and manuscript draft with the exact author-approved core proposition in its own versioned file. Preserve prior versions, present any proposed change for explicit author confirmation, and develop the approved proposition throughout the paper.

@@ -3,14 +3,14 @@ name: econ-paper-review
 description: Evaluate economics research in read-only mode or coordinate seven specialists and a separate chair for joint manuscript interpretation and separately authorized writing.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "1.6.7"
+  version: "1.6.8"
   author: "Peiyuan Cai (CPYMSU)"
   based-on: "MK V2.6 creative committee and MK V2.5 evaluation"
 ---
 
 # Economics paper review
 
-Use method edition 1.4 for current work. Use the version and source recorded in a locked historical review to reproduce it. Read the appropriate framework in full, including sections hidden by tool truncation.
+Use method edition 1.5 for current work. Use the version and source recorded in a locked historical review to reproduce it. Read the appropriate framework in full, including sections hidden by tool truncation.
 
 | Request | Mode |
 | --- | --- |
@@ -27,7 +27,7 @@ For a current full evaluation or manuscript-writing task, start with the work's 
 
 1. Identify the work, version, scope and actual evidence read. Record the manuscript path and SHA-256. Read the whole manuscript and necessary appendices for a full review. Render relevant figures, tables and formulas before judging them. Record unexamined evidence as NE or UNKNOWN. Keep the actual verification depth R0–R3.
 2. Identify the approved proposition version and record its file, hash and approval reference. If that version is missing or unclear, extract a candidate with the evidence, mechanism, actual scope and economic takeaway, and present it for author confirmation before a full evaluation. If the user requests only the core proposition, return it and any supported omissions. Report divergence between the manuscript, approved proposition and evidence without editing those records. Give scores only in a scoring task.
-3. Delegate on the [academic framework](references/framework.md). The core proposition reviewer assesses A, D, G and R. The novelty comparator examines the closest literature. The figure reviewer assesses the actual figures. For L/Q/W use the [diagnostic guide](references/language-diagnostics.md) and statement auditor if useful for the requested scope. A detailed sentence audit or independent reader is optional. Give a reader a fresh context and retain the actual evidence if the user requests an independent reader.
+3. Delegate on the [academic framework](references/framework.md). The core proposition reviewer assesses A, D, G and R. The novelty comparator examines the closest literature. The figure reviewer assesses the actual figures. For L/Q/W use the [diagnostic guide](references/language-diagnostics.md) and statement auditor if useful for the requested scope. Current optional language scores cover L02–L07. Use Q-T2 for material ambiguity that remains in context. A detailed audit or independent reader is optional. Give a reader a fresh context and retain the actual evidence if the user requests an independent reader.
 4. Report scores and evidence in [the evaluation report](templates/report.md). Identify where a claim, number or inference fails and its practical consequence. Separate established problems, open questions, and matters of judgment. Do not draft replacement passages, issue a fixed revision queue, launch the creative committee, or edit any manuscript or research artifact under evaluation authority.
 5. If a machine-readable review is useful, copy the relevant templates to a versioned review folder. The normal scorer uses `review.json`, `academic_scores.csv`, and optional `language_scores.csv`. Use `python scripts/score_review.py REVIEW_DIR` from the skill folder. Add `--unit-diagnostics` to examine optional detailed records. The tool reports scores and recorded scientific decisions. L/Q/W, older reader targets, and FR checks are diagnostic material and do not decide current manuscript readiness. Preserve substantive G1–G5 findings and unknowns.
 

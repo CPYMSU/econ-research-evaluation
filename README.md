@@ -66,7 +66,7 @@ Start with the calibration guide or inspect the World Economy pilot. The pilot i
 | E01–E16, C1–C3 | Thesis: the whole work and three functional chapters | 0–5 |
 | G1–G5 | Hard gates: integrity and data, theory, evidence match, compliance and independent contribution, verifiability | PASS / FAIL / UNKNOWN |
 | R0–R3 | Verification depth actually reached | — |
-| L01–L07 | Independent language and argument diagnosis | 0–100 per dimension, with method and scope |
+| L02–L07 | Independent language and argument diagnosis | Optional 0–100 per dimension, with method and scope |
 | Q01–Q08, Q-T1–Q-T6 | Statement validity where assessed | Source-linked diagnosis |
 | FR-V1.0 and J1–J7 | Earlier final and qualitative review protocols | Replay by recorded edition |
 | Creative Committee | Whole-work interpretation and authorized writing | Seven specialists' findings and the chair's final qualitative judgment |
@@ -169,7 +169,7 @@ His research goal is to build a **mathematical bridge from micro to macro**. How
 - **Production and trade diversion.** A two-market model explains how a supplier can fill an additional export order by expanding output or redirecting existing sales. Spare capacity, supply elasticity, and the demand of other buyers determine the balance. [Market size and industrial significance](https://1economic.ru/lib/127433)
 - **Shock size and duration.** In a co-authored preprint, an event-window approach and a volatility model distinguish the size of market shocks from how long they last. [Differentiated crisis transmission in sanctioned markets](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5943490)
 
-Method edition 1.4 implements the final MK Research Evaluation V2.5. The MK V2.6 creative workflow adds an independent chair to the seven specialists. Academic weights and historical record replay retain their original basis.
+Method edition 1.5 implements the current MK Research Evaluation V2.5 language diagnostics. The MK V2.6 creative workflow adds an independent chair to the seven specialists. Replay pinned diagnostic scores from method edition 1.4 under its original weights.
 
 The Chinese original is `skills/econ-paper-review/references/zh-Hant/evaluation-framework.zh-Hant.md`. Where the English and the Chinese differ, the Chinese text governs.
 
@@ -180,7 +180,7 @@ The Chinese original is `skills/econ-paper-review/references/zh-Hant/evaluation-
 
 ## Citation
 
-Cai, Peiyuan (CPYMSU). (2026). *Economics Research Evaluation Framework*, method edition 1.4.
+Cai, Peiyuan (CPYMSU). (2026). *Economics Research Evaluation Framework*, method edition 1.5.
 
 https://github.com/CPYMSU/econ-research-evaluation
 

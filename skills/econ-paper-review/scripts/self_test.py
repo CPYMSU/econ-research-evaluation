@@ -382,8 +382,10 @@ def main():
 
         setup(p)
         historical = score_review(p)
-        write_rows(p / "language_scores.csv", [dict(id=item["id"], score=70, evidence="Section 3", reason="Synthetic finding")
-                                                for item in RULES["groups"]["L"]["items"]])
+        previous_scores = [dict(id=item["id"], score=20 if item["id"] == "L01" else 70,
+                                evidence="Section 3", reason="Synthetic finding")
+                           for item in RULES["groups"]["L"]["items"]]
+        write_rows(p / "language_scores.csv", previous_scores)
         update_metadata(p, method_edition="1.4", language_method="sampled", language_scope="Selected evidence passages",
                         gates={f"G{i}": "PASS" for i in range(1, 6)},
                         gate_evidence={f"G{i}": "Synthetic source record" for i in range(1, 6)})
@@ -392,7 +394,8 @@ def main():
         current = score_review(p)
         assert not current["structural_errors"] and not current["pending"], current
         assert current["academic"] == historical["academic"]
-        assert current["language"]["total"] == D(70) and current["scientific_status"] == "PASS"
+        assert current["method_edition"] == "1.4" and current["language"]["scores"]["L01"] == D(20)
+        assert current["language"]["total"] == D("62.5") and current["scientific_status"] == "PASS"
         assert "text_acceptance" not in current and "gate" not in current["language"]
         assert "optional_unit_diagnostics" not in current
         diagnosed = score_review(p, unit_diagnostics=True)
@@ -401,7 +404,33 @@ def main():
         assert score_review(p)["scientific_status"] == "FAIL"
         update_metadata(p, gates={"G3": "PASS"}, gate_evidence={})
         assert score_review(p)["G_status"]["G3"] == "UNKNOWN"
-        print("PASS: current scoring uses optional diagnostic L and retains substantive G decisions without text gates.")
+        print("PASS: pinned edition 1.4 reproduces all seven diagnostic scores and its original weighted total.")
+
+        setup(p)
+        update_metadata(p, method_edition=RULES["method_edition"], language_method="sampled", language_scope="Selected evidence passages")
+        current_scores = [dict(row, score=87) if row["id"] == "L03" else row
+                          for row in previous_scores if row["id"] != "L01"]
+        write_rows(p / "language_scores.csv", current_scores)
+        current = score_review(p)
+        assert set(current["language"]["scores"]) == set(RULES["language_diagnostic_criteria"])
+        assert current["language"]["total"] == D(75) and current["language"]["assessed_weight"] == D(100)
+        assert not current["structural_errors"] and "text_acceptance" not in current
+        write_rows(p / "language_scores.csv", current_scores[:-1])
+        missing = score_review(p)["language"]
+        assert missing["total"] is None and missing["assessed_weight"] == D(75) * 100 / 85
+        write_rows(p / "language_scores.csv", previous_scores)
+        assert any("L01 is retired" in message for message in score_review(p)["structural_errors"])
+        print("PASS: edition 1.5 excludes L01 and normalizes the retained weights to 100.")
+
+        rows = read_rows(p / "sentences.csv")
+        for row in rows:
+            row["L01"] = row["plain_meaning"] = row["Q_T2"] = ""
+        write_rows(p / "sentences.csv", rows)
+        write_rows(p / "language_scores.csv", current_scores)
+        detail = score_review(p, unit_diagnostics=True)["optional_unit_diagnostics"]
+        assert detail["language"]["total"] == D(100) and "L01" not in detail["language"]["dimension_results"]
+        assert detail["statement_validity"]["tests_total"] == 5 * len(rows) and not detail["structural_errors"]
+        print("PASS: current unit diagnostics accept legacy worksheets without L01 scores or compulsory Q-T2 entries.")
 
     r = score_review(ROOT / "templates")
     assert r["language"]["total"] is None and not r["structural_errors"]

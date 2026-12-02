@@ -1,6 +1,6 @@
 # Economics Research Evaluation Framework (Method Edition)
 
-Economics Research Evaluation Framework · Method edition 1.4 · MK V2.5
+Economics Research Evaluation Framework · Method edition 1.5 · MK V2.5
 
 Version date is 2026-12-03. License is CC BY 4.0.
 
@@ -26,7 +26,7 @@ A complete score is issued only when sufficient materials have been obtained. Ev
 | V01–V05 | Visualisation quality | The only specialist score for A06; diagnosed separately for the D class; a figure or table that actually misleads must be referred to G. |
 | E01–E16, C1–C3 | Thesis and three-chapter diagnosis | Not replaced by A; chapter scores are not added up. |
 | G1–G5, R0–R3 | Hard gates, verification depth | A high score does not offset a major defect; an unknown cannot be deemed a pass. |
-| L01–L07 | Language and argument quality | Independent weighted diagnostic score, with the method and passages assessed. |
+| L02–L07 | Language and argument quality | Optional weighted diagnostic score, with the method and passages assessed. Edition 1.4 keeps the original seven-dimension score. |
 | Q01–Q08, Q-T1–Q-T6 | Statement diagnostics | Record meaningful falsehoods, omissions and obstacles. Refer substantive scientific problems to G. |
 | W | Claim boundaries and preservation | Diagnose evidence overreach and the loss of necessary results, context, and qualifications. |
 | Creative Committee | Seven specialists' findings and a separate chair's final expression | A distinct, explicitly requested activity with qualitative judgments. |

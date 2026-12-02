@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.1, 2026-12-03
+
+- Point the English and Traditional Chinese committee guides to Research Kingdom v1.0.0.
+
 ## 1.7.0, 2026-12-03
 
 - Add an author requirements liaison and a versioned author guidance record for each creative committee run.

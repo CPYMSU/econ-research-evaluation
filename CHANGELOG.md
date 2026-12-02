@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.9, 2026-12-03
+
+- Retire L07 from current language scoring and record consequential style observations as advice. The five remaining weights use a basis of 75 in method edition 1.6.
+- Assess L04 by paragraph or argument unit, with paragraph scores in the optional detailed worksheet. Pinned earlier editions use their original scoring units and weights.
+
 ## 1.6.8, 2026-12-03
 
 - Retire L01 from current language scoring in method edition 1.5. The remaining six criteria keep their relative weights and use a weight basis of 85. Use Q-T2 for material ambiguities that remain in context.

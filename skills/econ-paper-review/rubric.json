@@ -1,10 +1,10 @@
 {
   "framework": "Economics Research Evaluation Framework (method edition)",
   "version": "1.0",
-  "method_edition": "1.5",
+  "method_edition": "1.6",
   "based_on": "MK V2.5 independent evaluation and creative authority (2026-12-03)",
   "language_diagnostic_methods": ["holistic", "sampled", "sentence-level"],
-  "language_diagnostic_criteria": ["L02", "L03", "L04", "L05", "L06", "L07"],
+  "language_diagnostic_criteria": ["L02", "L03", "L04", "L05", "L06"],
   "language_version": "L-V1.1",
   "language_reader_kinds": {"L-V1.0": "HUMAN", "L-V1.1": "AGENT"},
   "statement_validity_version": "Q-V1.0",

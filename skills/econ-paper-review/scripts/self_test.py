@@ -407,12 +407,12 @@ def main():
         print("PASS: pinned edition 1.4 reproduces all seven diagnostic scores and its original weighted total.")
 
         setup(p)
-        update_metadata(p, method_edition=RULES["method_edition"], language_method="sampled", language_scope="Selected evidence passages")
+        update_metadata(p, method_edition="1.5", language_method="sampled", language_scope="Selected evidence passages")
         current_scores = [dict(row, score=87) if row["id"] == "L03" else row
                           for row in previous_scores if row["id"] != "L01"]
         write_rows(p / "language_scores.csv", current_scores)
         current = score_review(p)
-        assert set(current["language"]["scores"]) == set(RULES["language_diagnostic_criteria"])
+        assert set(current["language"]["scores"]) == {"L02", "L03", "L04", "L05", "L06", "L07"}
         assert current["language"]["total"] == D(75) and current["language"]["assessed_weight"] == D(100)
         assert not current["structural_errors"] and "text_acceptance" not in current
         write_rows(p / "language_scores.csv", current_scores[:-1])
@@ -420,7 +420,7 @@ def main():
         assert missing["total"] is None and missing["assessed_weight"] == D(75) * 100 / 85
         write_rows(p / "language_scores.csv", previous_scores)
         assert any("L01 is retired" in message for message in score_review(p)["structural_errors"])
-        print("PASS: edition 1.5 excludes L01 and normalizes the retained weights to 100.")
+        print("PASS: pinned edition 1.5 reproduces the six-dimension total.")
 
         rows = read_rows(p / "sentences.csv")
         for row in rows:
@@ -430,7 +430,34 @@ def main():
         detail = score_review(p, unit_diagnostics=True)["optional_unit_diagnostics"]
         assert detail["language"]["total"] == D(100) and "L01" not in detail["language"]["dimension_results"]
         assert detail["statement_validity"]["tests_total"] == 5 * len(rows) and not detail["structural_errors"]
-        print("PASS: current unit diagnostics accept legacy worksheets without L01 scores or compulsory Q-T2 entries.")
+        print("PASS: edition 1.5 unit diagnostics accept legacy worksheets without L01 scores or compulsory Q-T2 entries.")
+
+        update_metadata(p, method_edition=RULES["method_edition"])
+        latest_scores = [dict(row, score=85) if row["id"] == "L03" else row
+                         for row in current_scores if row["id"] != "L07"]
+        write_rows(p / "language_scores.csv", latest_scores)
+        latest = score_review(p)
+        assert set(latest["language"]["scores"]) == {"L02", "L03", "L04", "L05", "L06"}
+        assert latest["language"]["total"] == D(75) and latest["language"]["assessed_weight"] == D(100)
+        assert not latest["structural_errors"]
+        write_rows(p / "language_scores.csv", current_scores)
+        assert any("L07 is retired" in message for message in score_review(p)["structural_errors"])
+        write_rows(p / "language_scores.csv", latest_scores)
+        for row in rows:
+            row.update(branch_ids="unused-legacy-sentence-branch", trace_path="", function="UNLINKED")
+        write_rows(p / "sentences.csv", rows)
+        detail = score_review(p, unit_diagnostics=True)["optional_unit_diagnostics"]["language"]
+        assert detail["dimension_results"]["L04"]["score"] is None and detail["total"] is None
+        assert "L07" not in detail["dimension_results"]
+        paragraphs = read_rows(p / "paragraphs.csv")
+        for row, score in zip(paragraphs, (4, 2)):
+            row.update(L04=score, reason="Synthetic paragraph argument finding")
+        write_rows(p / "paragraphs.csv", paragraphs)
+        detail = score_review(p, unit_diagnostics=True)["optional_unit_diagnostics"]
+        contribution = detail["language"]["dimension_results"]["L04"]
+        assert contribution["score"] == D(75) and contribution["scored"] == 2
+        assert not detail["structural_errors"] and detail["language"]["total"] == D(7000) / 75
+        print("PASS: edition 1.6 excludes L07 and calculates L04 only from paragraph scores.")
 
     r = score_review(ROOT / "templates")
     assert r["language"]["total"] is None and not r["structural_errors"]

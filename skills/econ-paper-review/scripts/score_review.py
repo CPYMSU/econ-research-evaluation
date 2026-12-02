@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Economics Research Evaluation Framework, method edition 1.5 (universal protocol 1.0).
+"""Economics Research Evaluation Framework, method edition 1.6 (universal protocol 1.0).
 
 Deterministic arithmetic and structural checks of a filled review folder. The script does not judge meaning,
 verify sources or decide that a manuscript is ready: reviewers make every judgement and record its reason.
@@ -22,8 +22,12 @@ from narrative_audit import gate_status, recorded, score_narrative
 ROOT = Path(__file__).resolve().parent.parent
 RULES = json.loads((ROOT / "rubric.json").read_text(encoding="utf-8"))
 LW = {x["id"]: D(x["weight"]) for x in RULES["groups"]["L"]["items"]}
-CURRENT_LW = {criterion: LW[criterion] for criterion in RULES["language_diagnostic_criteria"]}
-PREVIOUS_DIAGNOSTIC_EDITION = "1.4"
+PARAGRAPH_CONTRIBUTION_EDITION = "1.6"
+DIAGNOSTIC_WEIGHTS = {
+    "1.4": LW,
+    "1.5": {criterion: weight for criterion, weight in LW.items() if criterion != "L01"},
+    PARAGRAPH_CONTRIBUTION_EDITION: {criterion: LW[criterion] for criterion in RULES["language_diagnostic_criteria"]},
+}
 # Categorical values may be written in English or in the Chinese of the original framework.
 CP_STATUS = {"sufficient": "sufficient", "充分": "sufficient", "partial": "partial", "部分": "partial",
              "missing": "missing", "缺失": "missing", "ne": "NE"}
@@ -166,8 +170,8 @@ def score_review(folder, unit_diagnostics=False):
     if unit_diagnostics:
         legacy_metadata = dict(meta, method_edition="1.3", language_rubric_version=RULES["language_version"],
                                statement_validity_rubric_version=RULES["statement_validity_version"])
-        diagnostic_weights = None if edition == PREVIOUS_DIAGNOSTIC_EDITION else CURRENT_LW
-        legacy = score_legacy_review(folder, legacy_metadata, diagnostic_weights=diagnostic_weights)
+        diagnostic_edition = None if result["method_edition"] == "1.4" else result["method_edition"]
+        legacy = score_legacy_review(folder, legacy_metadata, diagnostic_edition=diagnostic_edition)
         result["optional_unit_diagnostics"] = {
             "language": {key: value for key, value in legacy["language"].items() if key != "gate"},
             "statement_validity": {key: value for key, value in legacy["statement_validity"].items() if key != "gate"},
@@ -180,10 +184,11 @@ def score_current_review(folder, meta):
     errors, pending, academic_pending = [], [], []
     edition = meta.get("method_edition")
     version = meta.get("rubric_version")
-    if edition not in (None, PREVIOUS_DIAGNOSTIC_EDITION, RULES["method_edition"]) or version not in (None, RULES["version"]):
+    supported = isinstance(edition, str) and edition in DIAGNOSTIC_WEIGHTS
+    if (edition is not None and not supported) or version not in (None, RULES["version"]):
         errors.append("rule version mismatch: check the rules and templates first; never mix versions")
-    edition = PREVIOUS_DIAGNOSTIC_EDITION if edition == PREVIOUS_DIAGNOSTIC_EDITION else RULES["method_edition"]
-    language_weights = LW if edition == PREVIOUS_DIAGNOSTIC_EDITION else CURRENT_LW
+    edition = edition if supported else RULES["method_edition"]
+    language_weights = DIAGNOSTIC_WEIGHTS[edition]
     weight_basis = sum(language_weights.values())
 
     def read_scores(name):
@@ -219,7 +224,7 @@ def score_current_review(folder, meta):
         pending.append("record a language diagnostic method and describe the passages examined")
     for criterion in sorted(language_rows.keys() - language_weights.keys()):
         if criterion in LW:
-            errors.append(f"language_scores: {criterion} is retired for current reviews; use the original method edition 1.4 for replay")
+            errors.append(f"language_scores: {criterion} is retired in method edition {edition}; use the record's original edition for replay")
         else:
             errors.append("language_scores: unknown criterion " + criterion)
     scores, assessed_weight, partial = {}, D(0), D(0)
@@ -270,9 +275,10 @@ def score_current_review(folder, meta):
     }
 
 
-def score_legacy_review(folder, meta, *, diagnostic_weights=None):
+def score_legacy_review(folder, meta, *, diagnostic_edition=None):
     errors, pending, failures, academic_pending = [], [], [], []
-    language_weights = LW if diagnostic_weights is None else diagnostic_weights
+    language_weights = LW if diagnostic_edition is None else DIAGNOSTIC_WEIGHTS[diagnostic_edition]
+    paragraph_contribution = diagnostic_edition == PARAGRAPH_CONTRIBUTION_EDITION
     weight_basis = sum(language_weights.values())
 
     def read(name):
@@ -402,10 +408,14 @@ def score_legacy_review(folder, meta, *, diagnostic_weights=None):
     seq = defaultdict(list)
     bypara, bych, claim_count = Counter(), Counter(), Counter()
     fields = ("source", "location", "original_text")
-    if diagnostic_weights is None:
+    if diagnostic_edition is None:
         fields += ("plain_meaning",)
-    fields += ("function", "branch_ids", "trace_path")
-    sentence_dimensions = [dim for dim in ("L01", "L02", "L04", "L07") if dim in language_weights]
+    if not paragraph_contribution:
+        fields += ("function", "branch_ids", "trace_path")
+    sentence_dimensions = [
+        dim for dim in ("L01", "L02", "L04", "L07")
+        if dim in language_weights and not (dim == "L04" and paragraph_contribution)
+    ]
     for sid, r in sentences.items():
         ch, p, source = r.get("chapter_id", ""), r.get("paragraph_id", ""), r.get("source", "")
         if ch not in chapters:
@@ -418,13 +428,14 @@ def score_legacy_review(folder, meta, *, diagnostic_weights=None):
         bych[ch] += 1
         for k in fields:
             has(r, k, sid)
-        if r.get("function") == "UNLINKED":
-            failures.append(sid + " cannot be traced to the core argument")
-        elif r.get("function") not in ("DIRECT", "INDIRECT", "BOUNDARY", "STRUCTURAL", "SUMMARY"):
-            pending.append(sid + " argumentative function not set")
-        for b in r.get("branch_ids", "").split(";"):
-            if b.strip() and b.strip() not in branches:
-                errors.append(sid + " cites unregistered branch " + b.strip())
+        if not paragraph_contribution:
+            if r.get("function") == "UNLINKED":
+                failures.append(sid + " cannot be traced to the core argument")
+            elif r.get("function") not in ("DIRECT", "INDIRECT", "BOUNDARY", "STRUCTURAL", "SUMMARY"):
+                pending.append(sid + " argumentative function not set")
+            for b in r.get("branch_ids", "").split(";"):
+                if b.strip() and b.strip() not in branches:
+                    errors.append(sid + " cites unregistered branch " + b.strip())
         try:
             order = int(r.get("order", ""))
             if order < 1:
@@ -443,6 +454,8 @@ def score_legacy_review(folder, meta, *, diagnostic_weights=None):
             pending.append(p + " has no sentence inventory")
         for k in ("location", "purpose", "branch_ids", "explanation"):
             has(r, k, p)
+        if paragraph_contribution:
+            add("L04", r, p, ch)
         add("L05", r, p, ch, True)
     for ch in chapters:
         if not bych[ch]:
@@ -530,7 +543,7 @@ def score_legacy_review(folder, meta, *, diagnostic_weights=None):
         total = total * 100 / weight_basis
     if not complete:
         pending.append(f"not all {len(language_weights)} L dimensions have complete scores"
-                       if diagnostic_weights is not None else "not all seven L dimensions have complete scores")
+                       if diagnostic_edition is not None else "not all seven L dimensions have complete scores")
     th = RULES["language_gate"]
     if total is not None and total < D(th["total"]):
         failures.append("L total below the gate")
@@ -649,7 +662,7 @@ def score_legacy_review(folder, meta, *, diagnostic_weights=None):
         failed = []
         for t in QV["tests"]:
             v = (r.get(t["field"]) or "").strip().upper()
-            if diagnostic_weights is not None and t["id"] == "Q-T2" and v in ("", "NE", "N/A"):
+            if diagnostic_edition is not None and t["id"] == "Q-T2" and v in ("", "NE", "N/A"):
                 continue
             q_cells += 1
             if v in ("", "NE"):

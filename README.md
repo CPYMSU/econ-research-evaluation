@@ -41,7 +41,7 @@ A review is read-only. Request the Creative Committee separately for joint inter
 
 A reframed proposition preserves the frozen protocol, test specifications and each original Confirmatory or Post-hoc label. A proposed new confirmatory test needs separate registration and authorization before execution. [Chair's instructions](skills/econ-paper-review/references/chair/AGENTS.md)
 
-The committee may consult the 2007–2026 Economics Prize cases after the initial reading, selecting useful comparisons by problem, mechanism or evidence. The 2006 case supplements the collection. [Case index](skills/econ-paper-review/references/nobel-calibration.md)
+The abstract, core proposition and introduction specialists develop their own academic judgment and prose. After their independent reading, they may use the MK writing examples and Nobel-related core propositions to study how a paper turns a theorem or finding into a broader economic insight. Assessments provide advice. [Independent editorial judgment and example libraries](skills/econ-paper-review/references/creative-committee.md#independent-editorial-judgment)
 
 For a review tailored to a discipline or venue, the report presents three independent conclusions.
 

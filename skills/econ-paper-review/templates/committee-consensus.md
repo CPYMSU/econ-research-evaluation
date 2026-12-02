@@ -30,7 +30,7 @@ Describe every material actor's objectives, incentives, information, constraints
 
 ## 5. 學術品味判斷 · Scholarly taste
 
-Explain what to preserve, where the argument needs a clearer explanation, and which proposed changes serve the economic insight. Record the reasons for resolving material disagreement.
+Explain what to preserve, where the argument needs a clearer explanation, and which proposed changes serve the economic insight. Where relevant, capture the distinct editorial choices behind the abstract, core proposition, and introduction. Record the reasons for resolving material disagreement in prose.
 
 ## 6. 六項二元指標 · Six binary indicators
 

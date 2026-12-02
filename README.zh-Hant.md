@@ -19,7 +19,7 @@
 
 主席先在全新工作階段只讀鎖定稿件。協調者原樣保存初讀後，才在同一次執行中提交七方意見。主席先帶領聯合解讀，再開始撰寫。摘要就是核心論點面向讀者的表達，交代證據改變了甚麼經濟判斷以及為甚麼。六項指標的每個肯定判定都須附確切稿件版本、段落或句子位置及逐字核對的原文。重新立論保留凍結協議、檢驗規格及原確認性或事後探索性標籤。 [主席定論](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md#主席的完整定論)
 
-七位專家可在初讀後按研究問題選讀 2007–2026 年經濟學獎案例及 2006 年 Phelps 補充案例。 [案例索引](skills/econ-paper-review/references/nobel-calibration.md)
+摘要、核心論點與引言專家各自形成學術見解，選擇適合的語氣與論述方式。獨立初讀後，可選讀 MK 自有例子及諾獎相關核心論點，學習如何從定理或實證發現提出值得理解的經濟學思想。評估意見可供參考。 [各自的學術判斷與文字風格](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md#各自的學術判斷與文字風格)
 
 ## 三層評估
 

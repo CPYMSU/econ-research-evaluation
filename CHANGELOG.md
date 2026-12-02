@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.3, 2026-12-03
+
+- Give each specialist an independent first reading and qualitative editorial judgment. The abstract, core proposition and introduction roles each write in their own voice before the chair integrates their findings.
+- Point the creative workflow to optional writing examples and explain how theory and empirical evidence support different contributions. The seven reasoning functions can be used in any order. Method edition 1.4 and author authorization continue to apply.
+
 ## 1.6.2, 2026-12-03
 
 - Make the abstract the reader-facing expression of the supported core proposition. Settle the claim, strongest evidence and scope in the abstract before extending the argument through the body and conclusion.

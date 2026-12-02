@@ -3,7 +3,7 @@ name: econ-paper-review
 description: Evaluate economics research in read-only mode or coordinate a creative committee using an approved proposition and versioned author guidance for interpretation and authorized writing.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "1.7.2"
+  version: "1.7.3"
   author: "Peiyuan Cai (CPYMSU)"
   based-on: "MK V2.6 creative committee and MK V2.5 evaluation"
 ---

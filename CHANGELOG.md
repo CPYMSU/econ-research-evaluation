@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.3, 2026-12-03
+
+- In the chair's joint interpretation, compare what sustains an observed outcome, how actors might respond when a relevant condition changes, and what broader economic judgment the evidence supports. Use the result to guide chapter emphasis.
+- Pin the English and Traditional Chinese committee guides to Research Kingdom v1.0.2.
+
 ## 1.7.2, 2026-12-03
 
 - Apply the permanent prohibition of defensive prose to evaluation reports and manuscript writing. Address detached caveats in high-level syntheses and link essential qualifications to the claims they affect.

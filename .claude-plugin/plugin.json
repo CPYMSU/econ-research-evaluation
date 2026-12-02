@@ -1,6 +1,6 @@
 {
   "name": "econ-research-evaluation",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Pre-submission review for economics papers and theses. Assess evidence, field fit and venue readiness, then verify the central claim, practical significance and readability.",
   "author": {
     "name": "Peiyuan Cai",

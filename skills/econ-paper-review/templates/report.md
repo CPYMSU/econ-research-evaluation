@@ -1,6 +1,6 @@
 # <work ID> | Review report: academic value, language and statement validity
 
-Rules: method edition 1.3 (MK V2.5, universal protocol 1.0, L-V1.1 / Q-V1.0 / W-V1.0 / FR-V1.0 / J-V1.0) | Review ID: | Manuscript version: | SHA-256: | Authors: | Date: | Reviewer:
+Rules: method edition 1.3 (MK V2.5, universal protocol 1.0, L-V1.1 / Q-V1.0 / W-V1.0 / FR-V1.0 / J-V1.1) | Review ID: | Manuscript version: | SHA-256: | Authors: | Date: | Reviewer:
 
 ## 1. Scope and limits
 Main text, figures, appendices, sources and code actually read; verification depth R0–R3; materials not obtained. Never write an unverified item as PASS.
@@ -107,13 +107,21 @@ By P0–P3: exact location, action, expected improvement, acceptance evidence, a
 - Anchored overclaiming or underclaiming, including any P0 anchor failures
 - Final gate and manuscript readiness recommendation
 
-## 8. Economic Judgment & Scholarly Taste Committee (J-V1.0)
+## 8. Economic Judgment & Scholarly Taste Committee (J-V1.1)
 
 - Assessed draft, SHA-256, review scope, CP and evidence references, and verification depth
-- First reading record, source access and any prior exposure to grades or reviews
+- First reading record, source access and any prior exposure to grades, reviews or calibration cases
 - J1–J7 qualitative judgement, with the clearest contribution, the scholarly comparison, and the practical takeaway
 - Evidence-to-mechanism-to-use chain, evidence limits, and what to retain, restore or repair
 - Recommendation of READY / TARGETED REVISION / HOLD / REFRAME, with rationale and the separate formal gate state
+
+### Scholarly taste references
+
+| Case ID or closer primary study | Shared economic reasoning | Manuscript contribution and comparative evidence boundary | Smallest useful action |
+| --- | --- | --- | --- |
+| | | | |
+
+Record one to three relevant cases or explain why closer primary literature is a better match. Link the sources consulted and treat any T01–T08 direction as qualitative. Use the closest literature for the novelty assessment.
 
 | Issue ID and location | Material effect and evidence | OVER / UNDER / OTHER | Existing rule and priority | Responsible role | Smallest action and closure criterion |
 | --- | --- | --- | --- | --- | --- |

@@ -291,7 +291,7 @@ Recommended workflow (may be run on a single paper or on an entire authorised di
 
 5. Check authorship and submission evidence; report the overall grade, the N novelty grade and the V grade separately. Scores must not be worked backwards to reach a particular grade.
 
-6. For a full review, freeze the Auditor's Claims & Boundaries Ledger before narrative revision. Use a separate authorized Writer and independent Gatekeeper. Complete W01–W06 and FR on the final assessed draft. Then send the locked manuscript alone to the Economic Judgment Committee, share formal results after its first reading, and record its qualitative recommendation alongside the formal checks. Formal READY requires all applicable academic and text checks. [W-V1.0](narrative-preservation-W.md) · [FR-V1.0](final-review.md) · [J-V1.0](economic-judgment.md)
+6. For a full review, freeze the Auditor's Claims & Boundaries Ledger before narrative revision. Use a separate authorized Writer and independent Gatekeeper. Complete W01–W06 and FR on the final assessed draft. Then send the locked manuscript and necessary appendices to the Economic Judgment Committee. Share formal results and calibration cases after its first reading and core proposition are on record. Record the qualitative recommendation alongside the formal checks. Formal READY requires all applicable academic and text checks. [W-V1.0](narrative-preservation-W.md) · [FR-V1.0](final-review.md) · [J-V1.1](economic-judgment.md)
 
 7. Output the review report and keep the historical records. If an entire project is scanned, also output a deduplicated list of works and a list of insufficient evidence. Do not renumber without authorisation, or set unknown authors / statuses as certain.
 
@@ -324,7 +324,7 @@ Report Q-T1–Q-T6 coverage, the six zero-defect counts in Section 15.4, and the
 
 Final manuscript review: record the four FR judgements with source locations, a plain-language takeaway, the most consequential repairs and the effect on readiness. See [FR-V1.0](final-review.md).
 
-Economic Judgment Committee: record the independent first reading, J1–J7 judgement, reasoned recommendation, material repairs and stopping point. Maintain separate qualitative and formal conclusions. [J-V1.0](economic-judgment.md)
+Record the Economic Judgment Committee's independent first reading, J1–J7 judgement, relevant calibration cases, reasoned recommendation, material repairs and stopping point. Maintain separate qualitative and formal conclusions. [J-V1.1](economic-judgment.md)
 
 Submission record: journal / formal reviewing body: ____; status code: ____; date, ID, path to the evidence / user confirmation: ____; author independence: ____.
 

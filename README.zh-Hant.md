@@ -17,6 +17,8 @@
 
 全文評估最後由經濟學學術品味終審委員會先獨立讀稿，再核對證據和舊評。質性裁決交代讀者獲得甚麼認知、哪些修改確有必要，以及何時停止。W-V1.0 檢查必要主張與限定是否保留。文本驗收要求 L、Q、W 三項通過。[敘事與主張保全](skills/econ-paper-review/references/zh-Hant/narrative-preservation-W.zh-Hant.md) · [學術品味終審](skills/econ-paper-review/references/zh-Hant/economic-judgment.zh-Hant.md)
 
+委員會 V1.1 在首次獨立讀稿後，以 2007–2026 年經濟學獎案例校準學術判斷，對照稿件如何提出問題、解釋機制或檢驗命題。2006 年研究另作補充。 [案例索引](skills/econ-paper-review/references/nobel-calibration.md)
+
 ## 三層評估
 
 | 層級 | 報告內容 |
@@ -81,7 +83,7 @@
 
 ## 來源與授權
 
-公開方法版 1.3 採用作者的「MK 研究評估體系」V2.5，加入 W-V1.0 敘事與主張保全、FR-V1.0 全文審查及 J-V1.0 委員會裁決。學科及機構校準與 L-V1.1 獨立 Agent 讀者測試亦適用。
+公開方法版 1.3 採用作者的「MK 研究評估體系」V2.5，包含 W-V1.0 敘事與主張保全、FR-V1.0 全文審查及委員會質性裁決。學科及機構校準與 L-V1.1 獨立 Agent 讀者測試亦適用。發布版 1.4.0 為新的委員會審查加入 J-V1.1 案例參照。
 
 中文原文見 `skills/econ-paper-review/references/zh-Hant/evaluation-framework.zh-Hant.md`；英文與中文不一致時，以中文為準。
 

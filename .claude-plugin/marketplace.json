@@ -10,7 +10,7 @@
       "name": "econ-research-evaluation",
       "source": "./",
       "description": "Pre-submission review for economics papers and theses. Assess evidence, field fit and venue readiness, then verify the central claim, practical significance and readability.",
-      "version": "1.3.0"
+      "version": "1.4.0"
     }
   ]
 }

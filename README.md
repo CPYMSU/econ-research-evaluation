@@ -38,6 +38,8 @@ It asks five questions of every manuscript:
 
 A full review ends with an independent Economic Judgment & Scholarly Taste Committee. It reads the manuscript before seeing prior scores, then tests that first reading against the evidence. Its qualitative recommendation explains what a reader gains, which changes are necessary, and when to stop. W-V1.0 checks whether each required finding and qualification is preserved. Text acceptance requires L, Q, and W to pass. [Narrative and claim preservation](skills/econ-paper-review/references/narrative-preservation-W.md) · [Final Committee](skills/econ-paper-review/references/economic-judgment.md)
 
+Committee V1.1 uses the 2007–2026 Economics Prize cases to calibrate scholarly judgment after an independent first reading. It looks for comparable ways of framing a question, explaining a mechanism or testing a claim. The 2006 case supplements the collection. [Case index](skills/econ-paper-review/references/nobel-calibration.md)
+
 For a review tailored to a discipline or venue, the report presents three independent conclusions.
 
 | Layer | What the report shows |
@@ -114,7 +116,7 @@ For a full review, the skill:
 3. merges their worksheets;
 4. runs the scorer;
 5. freezes the Auditor's ledger, runs the Writer separately when revisions are authorized, and verifies W and FR;
-6. records the independent Committee's first reading and reconciliation with the reviewed evidence;
+6. records the independent Committee's first reading, reconciliation with the reviewed evidence, and any relevant quality calibration;
 7. writes `report.md`.
 
 A full sentence-by-sentence audit of a long paper takes many agent runs. For a quick result, ask for the core proposition or audit one section.
@@ -169,7 +171,7 @@ His research goal is to build a **mathematical bridge from micro to macro**. How
 - **Production and trade diversion.** A two-market model explains how a supplier can fill an additional export order by expanding output or redirecting existing sales. Spare capacity, supply elasticity, and the demand of other buyers determine the balance. [Market size and industrial significance](https://1economic.ru/lib/127433)
 - **Shock size and duration.** In a co-authored preprint, an event-window approach and a volatility model distinguish the size of market shocks from how long they last. [Differentiated crisis transmission in sanctioned markets](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5943490)
 
-Method edition 1.3 implements the author's MK Research Evaluation V2.5. It adds W-V1.0 narrative and claim preservation, the FR-V1.0 manuscript synthesis, and the J-V1.0 Committee recommendation. The L-V1.1 independent Agent reader test and discipline and institution calibration also apply.
+Method edition 1.3 implements the author's MK Research Evaluation V2.5. It includes W-V1.0 narrative and claim preservation, the FR-V1.0 manuscript synthesis, and the qualitative Committee recommendation. The L-V1.1 independent Agent reader test and discipline and institution calibration also apply. Release 1.4.0 adds the J-V1.1 reference cases for new Committee reviews.
 
 The Chinese original is `skills/econ-paper-review/references/zh-Hant/evaluation-framework.zh-Hant.md`. Where the English and the Chinese differ, the Chinese text governs.
 

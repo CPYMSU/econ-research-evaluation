@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0, 2026-12-02
+
+- Update the Economic Judgment & Scholarly Taste Committee to J-V1.1 with the 2007–2026 Economics Prize cases, the supplemental 2006 case and eight qualitative research directions.
+- Use relevant cases after the Committee records its independent first reading and core proposition. Document the shared economic mechanism, the evidence boundary and the smallest useful recommendation. Use the closest studies to judge originality.
+
 ## 1.3.0, 2026-12-02
 
 - Require FR-V1.0 before recommending readiness on a complete manuscript review. It evaluates the explicit core claim, real-world significance, whole-manuscript comprehension and material compression or logic jumps.

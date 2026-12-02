@@ -1,4 +1,4 @@
-# Economic Judgment & Scholarly Taste Committee (J-V1.0)
+# Economic Judgment & Scholarly Taste Committee (J-V1.1)
 
 Use this qualitative Committee function at the end of a complete economics paper, thesis or research proposal review. It asks what a reader with economics training learns, why the knowledge matters and how far the evidence can support it. Model complexity, number of checks, surprising results and venue prestige do not establish value.
 
@@ -6,10 +6,18 @@ The Committee is the final synthesis of the Gatekeeper stage. It follows the app
 
 ## Two passes within the Committee review
 
-1. **Unanchored reading.** In a fresh reviewer context, provide only the locked manuscript, necessary appendices and the Committee instructions. Withhold prior verdicts, scores, issue lists, ledger and editorial guidance. Read the full draft and look at the figures, equations and tables. Record the economic question, the result worth remembering, passages that hinder understanding and gaps in access. Save this judgement before releasing earlier review records. If the reviewer already knows earlier findings, record the exposure.
+1. **Unanchored reading.** In a fresh reviewer context, provide only the locked manuscript, necessary appendices and first-reading instructions. Reserve prior verdicts, scores, issue lists, ledger, editorial guidance and calibration cases for the follow-up. Read the full draft and look at the figures, equations and tables. Record the economic question, the result worth remembering, passages that hinder understanding, gaps in access and the manuscript's CP01–CP06 core proposition. Save this judgement before releasing the second-pass material. Record any prior exposure.
 2. **Reconcile with evidence.** Provide the actual locked evidence and applicable technical results, including the Claims & Boundaries Ledger, the independent reader's answers and the revision history when available. Compare the first impression with the closest literature, reproducible sources, both claim bounds and any prior requests. Look for new errors and for valid findings, explanations, counterevidence or conditions lost in revision. Reject mechanical edits and additional analyses that cannot affect a material conclusion. Name the evidence, the original issue ID, and the smallest repair or verification step. Where prior reviews do not match the draft or lack evidence, record UNKNOWN or NE and preserve the distinction between qualitative and formal findings.
 
 For a proposal, record planned and observed evidence separately. Judge whether its question, planned method and expected evidence are proportionate. Keep unexecuted verification pending. When more than one reviewer is available, the review can compare independent judgements about contribution, evidence and readability. A single reviewer reports these as perspectives. Resolve disagreements with source evidence and identify material disagreements that remain.
+
+### Positive calibration after the initial reading
+
+Read the [calibration index](nobel-calibration.md) after the first judgement and core proposition are on record. Choose one to three cases that share an important economic question, mechanism or way of discriminating between explanations. Read the full entries and the relevant sources. If none fits, record the reason and use closer primary research.
+
+For each reference, record its ID or citation, the shared reasoning, the manuscript's contribution at its own scope, the main difference or boundary, and the smallest useful recommendation. The recommendation can be to retain a strength, make a targeted revision or stop. Any proposed experiment or extension should identify the economic judgement it could change.
+
+Use T01–T08 as qualitative research directions. Base claims on the manuscript's evidence and judge novelty against the closest literature actually examined. Assess the work at its own scale and preserve the documented review version on replay.
 
 | Question | What to establish |
 | --- | --- |
@@ -31,5 +39,7 @@ For a proposal, record planned and observed evidence separately. Judge whether i
 | REFRAME | The claimed contribution exceeds what can be established or the original question is unsupported. Preserve valid and negative results, and propose the narrower question the evidence can answer. Changing the study requires authorization. |
 
 In the report give the draft, version and applicable rules, actual reading and verification depth, first reading and possible anchoring, qualitative verdict and official gate state. State the CP01–CP06 core proposition coherently, what the reader will remember and why that contribution matters. Present the chain from evidence to mechanism to use, including boundaries and any uncertainty. Point to what to keep, restore or repair, list only necessary actions and specify the readiness or stop condition. Reuse earlier scores and findings with links to their records. Keep unsupported hypotheses and competing explanations visible.
+
+Record the calibration reference and the reason it bears on the manuscript's economic reasoning under the Committee's judgement. Include the comparison's boundary and smallest useful action there, even if the recommendation is to retain the existing result and stop.
 
 In a fictional subsidy study, the preregistered test estimates a 0.1 percentage point change in participation, with a 95% interval from −0.4 to 0.6. This can inform officials who expected a two-point gain if the identification and comparison are sound. Preserve the finding and its uncertainty. A post hoc pattern can motivate a later test. If the main estimate is sound and only the data-access statement is awaiting confirmation, the Committee may recommend READY while formal readiness remains UNKNOWN.

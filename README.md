@@ -12,17 +12,18 @@ Developed by Peiyuan Cai, an economics researcher at RUDN University. [Author an
 
 ```mermaid
 flowchart TD
-    A["Exact manuscript version and author-approved proposition"]
+    A["Locked manuscript, scope and proposition status"]
     A --> B["Economics specialists examine evidence and reasoning"]
-    B --> C["Read-only report with source locations"]
-    B --> D["Research Kingdom leads assess the whole work"]
-    A --> E["Creative Committee and author liaison"]
-    D --> F["Three independent judgments and scientific status"]
-    E --> G["Chair decisions and versioned revision opinions"]
+    B --> C["Scoped read-only review with source locations"]
+    B --> D["Default whole-paper review by Research Kingdom"]
+    D --> F["Separate scores, eligible mean, execution and scientific status"]
+    A --> E["Scholarly Interpretation by Chair and seven specialists"]
+    E --> I["Read-only scholarly judgment"]
+    E --> G["Scholarly Composition with approved proposition and author guidance"]
     G --> H["Author-authorized new draft"]
 ```
 
-A qualitative review can end with located findings. For a full score, the shared [Research Kingdom workflow](skills/econ-paper-review/references/three-institutes.md) records each lead’s independent judgment. For editorial work, the committee integrates specialist readings and the author’s requirements. Authorized revisions link the chair’s decisions to passages and checks in a separate draft. This lets an author see which inference changed and which evidence led to the change. [Architecture](ARCHITECTURE.md)
+Requests to evaluate an entire manuscript use the [Research Kingdom Three-Institute workflow](skills/econ-paper-review/references/three-institutes.md) by default. The work can be assessed with an approved core proposition, a candidate or neither. A scoped review can end with located findings. Scholarly Interpretation delivers a judgment about the evidence and reasoning. Scholarly Composition applies the approved proposition and the author's requirements. Authorized revisions link the chair’s decisions to passages and checks in a separate draft. This lets an author see which inference changed and which evidence led to the change. [Architecture](ARCHITECTURE.md)
 
 Read a score with its field, research design, claims and evidence requirements. Numerical comparisons require equivalent claims, review coverage and protocols. A theoretical proof can answer a mathematical proposition. A causal assertion requires evidence that identifies the effect. A separately scored peer benchmark is available by request when the required comparison records can be verified. [Score scope and optional benchmark](skills/econ-paper-review/references/three-institutes.md)
 
@@ -34,7 +35,7 @@ flowchart TD
     A --> P["Economics plugin"]
     A --> R["Research Kingdom<br/>Shared full-work scoring"]
     P --> Q["Qualitative review and field calibration"]
-    P --> T["Creative Committee<br/>Chair, seven experts and author liaison"]
+    P --> T["Creative Committee<br/>Chair and seven specialists<br/>Liaison for composition"]
     R --> S["Scientific Assessment<br/>Prof. Dr. Edmund Lu"]
     R --> U["Scholarly Taste<br/>Prof. Dr. Alexander Gu"]
     R --> K["Research Advancement<br/>Prof. Dr. Benjamin Meng"]
@@ -46,7 +47,7 @@ The economics plugin provides the Claude Code roles for qualitative work and man
 | --- | --- |
 | Check a causal claim in an empirical economics paper | The claim, its evidence type and the inference the design supports |
 | Compare your contribution with the closest literature | The closest work examined, what your paper adds, and the limits of the comparison |
-| Review a journal submission or doctoral thesis | The approved core proposition, source-linked interpretations and consequential findings. Full scoring uses the three-institute workflow. |
+| Review a journal submission or doctoral thesis | The reconstructed proposition, any approved/candidate/absent record, source-linked findings and three lead judgments under the current shared workflow. |
 | Calibrate for a specialty or defence | A source-backed 0–5 discipline rubric and a separate checklist for the institution or venue |
 | Ask for a joint interpretation or authorize a revision | The chair's synthesis of specialist readings and a new draft when authorized |
 
@@ -152,7 +153,7 @@ Ask in plain words, for example:
 
 You can also call the skill directly: `/econ-research-evaluation:econ-paper-review path/to/paper.pdf`.
 
-A full review returns the versioned proposition, evidence and substantive findings. Use [Research Kingdom v1.9.0](skills/econ-paper-review/references/three-institutes.md) for current scoped full scoring. A creative committee run records the seven specialist contributions and the separate chair's decision. For an authorized revision, the chair records the review decisions in a standalone file. The writer follows the adopted and adapted items in a new manuscript version, with a verification result linked to each item's new location. [Reviewer revision opinions](skills/econ-paper-review/references/revision-opinions.md)
+A full review returns the read-only reconstruction, proposition status, evidence, three original lead judgments, actual scope, execution and scientific status. Use [Research Kingdom v1.10.0](skills/econ-paper-review/references/three-institutes.md) for current full scoring. A creative committee run records the seven specialist contributions and the separate chair's decision. For an authorized revision, the chair records the review decisions in a standalone file. The writer follows the adopted and adapted items in a new manuscript version, with a verification result linked to each item's new location. [Reviewer revision opinions](skills/econ-paper-review/references/revision-opinions.md)
 
 ## Other AI tools
 
@@ -167,7 +168,7 @@ You can also copy `skills/econ-paper-review` into the project’s `.agents/skill
 ## Historical scorer and discipline calibration
 
 ```
-python skills/econ-paper-review/scripts/score_review.py REVIEW_DIR --output score.json
+python skills/econ-paper-review/scripts/score_review.py REVIEW_DIR --historical --output score.json
 python skills/econ-paper-review/scripts/self_test.py
 python skills/econ-paper-review/scripts/discipline_profile.py check PROFILE.json --approval APPROVAL.json
 ```

@@ -2,9 +2,9 @@
 
 本項目把經濟學論文和學位論文的評估寫成有版本的標準，並做成 Claude Code 插件。插件包含 `econ-paper-review` 技能、稿件評審與學科校準角色、審查模板與驗證程式。
 
-同一版本的稿件與作者核准的核心論點，是評審和創作共同使用的依據。評審可交付附有證據定位的定性報告。完整評分採用 Research Kingdom 的三院流程。獲作者授權後，委員會把採納的修訂意見逐項連到新稿的位置與核對結果。作者因此能追查哪一個推論改變了，以及依據是什麼。 [架構圖、執行順序與設計理由](ARCHITECTURE.zh-Hant.md) · [English](ARCHITECTURE.md)
+全文評估預設採用 Research Kingdom 的三院唯讀流程。評審從鎖定稿件與證據重建核心論點，可登記為已核准、候選或缺失。局部評審交付附有證據定位的定性報告。創作另依作者已核准的核心論點進行。獲作者授權後，委員會把採納的修訂意見逐項連到新稿的位置與核對結果。作者因此能追查哪一個推論改變了，以及依據是什麼。 [架構圖、執行順序與設計理由](ARCHITECTURE.zh-Hant.md) · [English](ARCHITECTURE.md)
 
-品味院從人的處境出發，解釋資訊、預期與可行選擇如何形成不同決策，以及決策如何影響其他人的成本、利益與風險。各專家以原技術角色提交獨立解讀、證據位置與分歧。三位院長獨立初讀，聽取各自院內意見，對照最接近的原始研究和相關領域的優秀原作後各自給分。報告列出三個分數，三院均完成評估時才計等權平均。實質科學問題未通過或待查時暫緩定品。 [人事名冊](skills/econ-paper-review/references/personnel-registry.json) · [三院流程](skills/econ-paper-review/references/three-institutes.md)
+品味院從人的處境出發，解釋資訊、預期與可行選擇如何形成不同決策，以及決策如何影響其他人的成本、利益與風險。各專家以原技術角色提交獨立解讀、證據位置與分歧。三位院長獨立初讀，聽取各自院內意見，對照最接近的原始研究和相關領域的優秀原作後各自給分。報告分別列出三個分數、評估範圍、執行情況和科學狀態。三個同範圍、有據的數字可計等權平均，包括明示的暫評。實質科學問題未通過、待查或評價暫定時不授正式品級。 [人事名冊](skills/econ-paper-review/references/personnel-registry.json) · [三院流程](skills/econ-paper-review/references/three-institutes.md)
 
 分數須附上專業領域、研究設計、主張及證據要求。只有評審規則、範圍和研究要求實質相當的作品，才適合比較數字。主張不可缺少的證據尚未核驗時，完整分數留空。想另外評一篇同類論文，可主動提出要求。 [分數的適用範圍](skills/econ-paper-review/references/zh-Hant/evaluation-framework.zh-Hant.md#現行三院分數的適用範圍)
 
@@ -16,7 +16,7 @@ flowchart TD
     A --> P["經濟學插件"]
     A --> R["Research Kingdom<br/>共用的全文評分流程"]
     P --> Q["定性評審與學科校準"]
-    P --> T["學術品味委員會<br/>主席、七位專家和作者聯絡官"]
+    P --> T["學術品味委員會<br/>主席與七位專家<br/>作者聯絡官協助授權創作"]
     R --> S["學術評估院<br/>Prof. Dr. Edmund Lu"]
     R --> U["學術品味院<br/>Prof. Dr. Alexander Gu"]
     R --> K["科研成果院<br/>Prof. Dr. Benjamin Meng"]
@@ -41,13 +41,13 @@ flowchart TD
 
 主席先在全新工作階段只讀鎖定稿件。協調者原樣保存初讀後，才在同一次執行中提交七方意見。主席先帶領聯合解讀，再開始撰寫。摘要就是核心論點面向讀者的表達，交代證據改變了甚麼經濟判斷以及為甚麼。六項指標的每個肯定判定都須附確切稿件版本、段落或句子位置及逐字核對的原文。重新立論保留凍結協議、檢驗規格及原確認性或事後探索性標籤。 [主席定論](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md#主席的完整定論)
 
-每輪由作者需求對接 Agent 整理並核對獨立、版本化的指導文件。主席在第二輪讀取同一版本，合議報告記錄各項要求如何處理。 [作者指導文件](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md#作者指導文件)
+創作由作者需求對接 Agent 整理並核對版本化指導文件，主席在第二輪讀取並記錄如何處理各項要求。唯讀學術解讀可在獨立閱讀後使用適用的作者背景。未形成寫作指導文件時，仍可完成獨立評估。 [作者指導文件](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md#作者指導文件)
 
-每篇論文以獨立的核心論點文件保存作者核准的確切版本。現行全文評估和寫作由這份文件開始。論點如需更改，提出新版、證據和改動理由，取得作者明確核准後才採用。 [核心論點流程](skills/econ-paper-review/references/core-proposition.md)
+每篇論文由獨立核心論點文件保存作者核准的確切版本。全文評估先獨立重建稿件的主張，然後比較核准版本。唯讀解讀可以交付證據支持的新觀點。要將它採為論文的正式核心論點，須提出確切文字和證據並取得作者核准。 [核心論點流程](skills/econ-paper-review/references/core-proposition.md)
 
 已授權改稿時，主席先建立具版本的評審修訂意見，逐項記錄採納決定、改法及核對方式。撰稿者依該版本修改，並在新稿逐項記錄落點和核對結果。 [評審修訂意見流程](skills/econ-paper-review/references/revision-opinions.md)
 
-摘要、核心論點與引言專家各自形成學術見解，選擇適合的語氣與論述方式。獨立初讀後，可選讀 MK 自有例子及諾獎相關核心論點，學習如何從定理或實證發現提出值得理解的經濟學思想。評估意見可供參考。 [各自的學術判斷與文字風格](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md#各自的學術判斷與文字風格)
+摘要、核心論點與引言專家各自形成學術見解，選擇適合的語氣與論述方式。獨立初讀和學術抽象後，正式撰寫核心論點時讀一份完整、獲授權的 MK 範例，以及一份完整、適用的諾獎相關論點。無獲授權的 MK 範例時，用公開虛構的完整範例。評估意見可供參考。 [各自的學術判斷與文字風格](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md#各自的學術判斷與文字風格)
 
 ## 三層評估
 

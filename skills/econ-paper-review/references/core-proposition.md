@@ -1,16 +1,16 @@
 # The paper's approved core proposition
 
-Use one standalone, versioned [core proposition file](../templates/core-proposition.md) for each paper. This file is the reference for the current manuscript and its full evaluation. It records the economic claim, the decisive evidence and mechanism, the scope that evidence supports, and the judgment it changes. The abstract presents this same proposition to the reader. The file can preserve exact evidence references and quantities as needed for verification.
+Use one standalone, versioned [core proposition file](../templates/core-proposition.md) for each paper in Scholarly Composition. For read-only evaluation, treat the record as author guidance and recover the actual argument from the manuscript independently. It records the economic claim, the decisive evidence and mechanism, the scope that evidence supports, and the judgment it changes. The abstract presents this same proposition to the reader. The file can preserve exact evidence references and quantities as needed for verification.
 
 ## Start with the proposition
 
-- **Existing paper.** Identify the work and the version under review. Retrieve and read its approved core proposition file when available. Check which version applies to the task. If the author has already approved that exact version and it remains the one being used, reuse it. If there is no confirmed version, read the manuscript and evidence as needed to prepare a separate candidate. Show the exact candidate and ask the author to confirm it before proceeding to a full evaluation or manuscript draft. A request to identify the core proposition alone can return a candidate and its supporting evidence.
+- **Existing paper.** Identify the work and version. For full read-only evaluation, record approved, candidate or absent proposition status. Recover the argument from the manuscript before comparing it with the exact approved version in the later handoff. A paper without an approved proposition can receive a full read-only judgment. Report an evidence-based reconstruction as a reviewer interpretation or separate candidate. Before writing, obtain or reuse the author's confirmation of the applicable exact proposition.
 - **New paper.** Experiments, theory and interpretation may come first. Develop and refine provisional propositions as results become available. Identify whether a claim is a hypothesis, conditional interpretation or evidence-supported finding. When manuscript work starts, prepare the exact proposed core proposition in its own file and obtain the author's approval before drafting the abstract or body.
 - **Pinned historical review.** Reproduce it with its recorded sources, proposition if one was recorded, and method edition. Preserve the historical record as it stood.
 
 ## Seven-sentence argument
 
-Use this sequence for every new or revised core proposition, including a paper, a dissertation, and a synthesis across studies. Develop one continuous argument. Aim for one natural sentence per function. When a function needs more room, use an additional sentence there to preserve the substance and order of the reasoning.
+Use this sequence for every new or revised core proposition, including a paper, a dissertation, and a synthesis across studies. For this author's new propositions, replacements and full explanations, develop one continuous argument in seven sentences, one sentence per move. Quote the exact version if asked for approved wording. Retain an approved version in a different form and label any seven-sentence expansion a candidate for separate approval.
 
 1. State the central idea with general economic significance.
 2. Show the real economic phenomenon and the contrast that makes it worth investigating.
@@ -24,6 +24,14 @@ Review the exact text sentence by sentence. Identify the economic insight each s
 
 State supported findings directly. Remove boilerplate limitations, generic identification disclaimers and defensive language. Give a necessary qualification once alongside the exact claim, method or evidence it changes. Keep this qualitative review distinct from the existing CP01–CP06 evaluation records. A format change requires the same explicit approval as any other edit to confirmed wording.
 
+## Formal proposition writing
+
+First reconstruct and abstract the economic argument from the manuscript and evidence. Give the Chair the strongest supported inference, a serious alternative and the scope of each. Distinguish ideas already articulated, ideas established by the existing research that the text leaves implicit, and prospective ideas requiring further work. Preserve the independent reading before bringing in writing examples.
+
+After the independent interpretation, select and read one complete, relevant author-approved MK writing example from the authorized workspace and one complete appropriate Nobel-related example from the [Research Kingdom collection](https://github.com/CPYMSU/research-kingdom/blob/v1.10.0/skills/research-kingdom/references/core-proposition-library.md) or the [Nobel case index](nobel-calibration.md). Open the full seven-move argument and read its evidence, assumptions and applicability. If no MK example is available with the necessary permission, use the [complete fictional example](framework.md#example-hypothetical-study-the-figures-are-fictitious-and-only-illustrate-the-writing). Record the selected examples and their relevance in the private writing handoff and what they illustrate about exposition or reasoning. Use the current research's own findings and evidence to write the proposition. Keep permitted private samples within the workspace.
+
+Write seven connected sentences in the prescribed order. The core specialist explains the mechanism and conditional deeper inference, and the Chair critically tests the draft against the evidence and competing interpretation before returning the exact candidate. Identify the evidence for each move. Only the author can activate a new or changed official wording. Deliver read-only scholarly findings under their own status while the author decides.
+
 ## Retain the exact approval
 
 Record the work ID, the proposition file and version, its document hash, and a durable reference to the author's explicit approval of that text. Bind the approval to the exact file content shown to the author. Save the approval reference with the review or writing record, or beside the versioned file. Claims reported by reviewers and candidate texts prepared by the committee remain identifiable as their own interpretations.
@@ -34,4 +42,4 @@ Once confirmed, every sentence serves that core proposition. It can introduce ne
 
 Keep the last approved version intact. Prepare a new candidate file and show the relevant old and proposed wording, the evidence or reason for the change, and the sections affected. In an evaluation, report any conflict directly and assess the evidence for the approved proposition. Keep the changed version proposed while the author decides. For writing affected by a conflict, resolve it and obtain the author's approval before adopting a new claim. Update the abstract first once the author approves a changed proposition, then carry it into the authorized sections.
 
-Approval establishes which proposition the author wants evaluated or expressed. Scientific verification establishes what the evidence supports. Manuscript writing and revision require their own authorization. Preserve all frozen protocols, contrary results and original test classifications when proposing a change.
+Approval establishes which author proposition may be adopted in the manuscript. Scientific evaluation independently establishes what the submitted manuscript and evidence support. Manuscript writing and revision require their own authorization. Preserve all frozen protocols, contrary results and original test classifications when proposing a change.

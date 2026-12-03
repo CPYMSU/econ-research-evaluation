@@ -4,7 +4,9 @@ Usage: python scripts/self_test.py"""
 import csv
 import hashlib
 import json
+import os
 import shutil
+import subprocess
 import sys
 import tempfile
 from decimal import Decimal as D
@@ -103,6 +105,16 @@ def main():
         assert r["academic"]["A"]["total"] == D("88.62") and r["academic"]["A"]["rank"] == 3
         assert r["statement_validity"]["gate"] == "PASS" and r["text_acceptance"] == "PASS", r["statement_validity"]
         print("PASS: synthetic all-complete; N/V/A weights and the A02/A06 dependencies; L = 100; Q gate PASS.")
+        command = [sys.executable, str(Path(__file__).with_name("score_review.py")), str(p)]
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+        bare = subprocess.run(command, capture_output=True, encoding="utf-8", env=env, check=False)
+        assert bare.returncode == 2 and "--historical" in bare.stderr, bare
+        replay = subprocess.run(command + ["--historical"], capture_output=True, encoding="utf-8", env=env, check=False)
+        assert replay.returncode == 0 and json.loads(replay.stdout)["academic"]["A"]["rank"] == 3, replay
+        update_metadata(p, method_edition="", language_rubric_version="", statement_validity_rubric_version="")
+        unknown = subprocess.run(command + ["--historical"], capture_output=True, encoding="utf-8", env=env, check=False)
+        assert unknown.returncode == 2 and "recorded method edition" in unknown.stderr, unknown
+        print("PASS: the CLI requires an explicit historical replay and a recorded method edition or early rubric marker.")
         setup(p, chinese_values=True)
         r = score_review(p)
         assert r["language"]["gate"] == "PASS" and not r["structural_errors"] and not r["academic_pending"], r

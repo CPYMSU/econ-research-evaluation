@@ -1,6 +1,6 @@
 # Author guidance for a committee run
 
-The author requirements liaison explains the committee's reasoning to the author and carries the author's decisions back into every creative committee run. The private brief identifies the exact instructions that apply to the work and scope. Keep it with the approved [core proposition](core-proposition.md), source evidence and authorization records.
+The author requirements liaison explains the committee's reasoning to the author and carries the author's decisions back into the Scholarly Composition workflow. Read-only Scholarly Interpretation may take relevant author guidance after independent reading, and can deliver its judgment when no writing brief applies. The private brief identifies the exact instructions that apply to the work and scope. Keep it with the approved [core proposition](core-proposition.md), source evidence and authorization records.
 
 ## Levels
 

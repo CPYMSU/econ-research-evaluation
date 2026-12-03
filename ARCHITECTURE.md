@@ -16,7 +16,7 @@ An economics review should let the author retrace the path from an observation o
 
 ```mermaid
 flowchart TD
-    C["One locked manuscript, approved proposition and evidence"]
+    C["One locked manuscript, requested scope and common evidence<br/>Proposition approved, candidate or absent"]
     C --> A["Scientific Assessment<br/>Prof. Dr. Edmund Lu · research_council"]
     C --> T["Scholarly Taste<br/>Prof. Dr. Alexander Gu · research_creative_chair"]
     C --> O["Research Advancement<br/>Prof. Dr. Benjamin Meng · research_quality_lead"]
@@ -25,7 +25,7 @@ flowchart TD
     O -->|"Sealed judgment"| R
 ```
 
-The arrows trace inputs and reports. The three institutes work independently on the same locked version. The coordinator withholds the approved proposition file and supporting evidence packet from each lead's first read, then records the handoff before scoring. Each lead scores within their own remit. The names denote fictional AI role identities. [Personnel registry](skills/econ-paper-review/references/personnel-registry.json) · [Scoring and dispatch rules](skills/econ-paper-review/references/three-institutes.md)
+The arrows trace inputs and reports. Complete manuscript evaluations default to the three institutes. The coordinator sends the same source-only manuscript input to each lead in a fresh native context, retains the original reading, then sends the sealed handoff to that same lead. The full plan, author proposition and supporting evidence are later inputs. Each lead scores within their own remit. The names denote fictional AI role identities. [Personnel registry](skills/econ-paper-review/references/personnel-registry.json) · [Scoring and dispatch rules](skills/econ-paper-review/references/three-institutes.md)
 
 ### Native Claude Code review and calibration roles
 
@@ -56,45 +56,47 @@ flowchart TD
     S --> P["Proposition and exposition<br/>Prof. Dr. Theodore Xie · creative-core<br/>Prof. Dr. Elizabeth Song · creative-abstract<br/>Prof. Dr. Nicholas Xiao · creative-introduction"]
     S --> E["Mechanism and evidence<br/>Prof. Dr. Leonard Liang · creative-theory<br/>Prof. Dr. Felix He · creative-model<br/>Dr. Daniel Fang · creative-data"]
     S --> B["Implications<br/>Prof. Dr. Samuel Zhang · creative-conclusion"]
-    A["Author"] --> L["Dr. Vivian Bai · author-requirements-liaison<br/>Versioned author brief"]
+    A["Author"] --> L["Dr. Vivian Bai · author-requirements-liaison<br/>Applicable composition brief"]
     C --> H["Prof. Dr. Alexander Gu · same creative-chair<br/>Turn 2 and integrated interpretation"]
     P --> H
     E --> H
     B --> H
     L --> H
     A -->|"Separate writing authorization"| V["Authorized revision"]
-    H -->|"Versioned revision opinions"| V
+    H --> J["Read-only scholarly judgment"]
+    H -->|"Approved proposition, brief and revision opinions"| V
     V --> W["Dr. Arthur Liu · narrative-writer or composing specialist<br/>Separate new draft"]
 ```
 
-The specialists and liaison hand their retained findings to the Chair after the independent first read. The Chair integrates the argument and records which revisions to pursue. The author decides the exact core proposition and whether to authorize the writing. [Committee roles and handoffs](skills/econ-paper-review/references/creative-committee.md) · [Revision records](skills/econ-paper-review/references/revision-opinions.md)
+The Chair reads the specialists’ original replies after the independent first read and renders a read-only judgment. For composition, the liaison carries the applicable brief and the Chair records which authorized revisions to pursue. The author decides the exact core proposition and whether to authorize the writing. [Committee roles and handoffs](skills/econ-paper-review/references/creative-committee.md) · [Revision records](skills/econ-paper-review/references/revision-opinions.md)
 
 ## Workflow and handoffs
 
 ```mermaid
 flowchart TD
     A["Define the task and lock the manuscript"]
-    B["Bind the approved proposition and evidence"]
+    B["Record evidence and proposition status"]
     C["Read independently and retain source locations"]
     D["Complete the scoped qualitative report"]
     E["Compare primary studies and seal institute judgments"]
-    F["Report separate scores, mean and scientific status"]
-    G["Chair integrates the evidence and author brief"]
+    F["Report scores, eligible mean, assessed scope, execution and science"]
+    G["Chair integrates the scholarly argument"]
     H["Record revision decisions under author authority"]
     I["Write and verify a separate draft"]
     A --> B --> C
     C --> D
     C --> E --> F
-    C --> G --> H --> I
+    C --> G --> J["Read-only interpretation"]
+    G -->|Approved proposition and applicable author brief| H --> I
 ```
 
 | Stage | Who acts | Inputs and recorded output | When it advances |
 | --- | --- | --- | --- |
-| 1. Lock scope and intent | Coordinator and author | Identify the exact manuscript, stage, approved proposition file and confirmation reference. Register relevant figures, appendices, evidence and frozen research protocols. | For full review or writing, use the applicable confirmed proposition. If none applies, surface exact candidate wording and its evidence for author approval. |
+| 1. Lock scope and intent | Coordinator and author | Identify the exact manuscript, scope and proposition status. Register relevant figures, appendices and available evidence. | A read-only assessment proceeds with an approved, candidate or absent proposition. The exact approved wording becomes necessary for writing. |
 | 2. Reconstruct independently | Specialists and the lead or chair | Specialists keep their source-linked readings, alternative explanations and effects on the reader’s judgment. A lead's or chair's first read starts with the locked manuscript alone in a fresh session, with its response and run identity retained. | Share specialist interpretations after the first reads. Where the context or review coverage is incomplete, record the limitation. |
 | 3. Establish economics and evidence | Relevant economics reviewers | Distinguish a theorem under stated assumptions, an observed pattern, an estimated association and a causally identified effect. Link each substantial claim to a paragraph, proposition, table or result and the relevant design or model conditions. | A scoped review ends at the evidence-linked report. For full scoring or revision, hand off material disagreements and gaps. |
-| 4. Judge the whole work | Three institute leads | Compare the closest primary research and an exemplary relevant original study, give a holistic score or NE, and record reasons, dissent and actual verification depth. Scientific Assessment records its scientific check. | Verify and seal each report before exchange. Report the mean when all three comparable scores have been assessed. A material scientific FAIL or HOLD keeps the formal grade open. |
-| 5. Integrate an editorial judgment | Chair, seven specialists and the author liaison | In the second turn use the first read, specialist contributions, evidence ledger and exact author brief. Record how material guidance was handled and what changes in the economics. | Treat substantive changes to the core proposition as a candidate until the author approves the exact version. The committee can deliver an interpretation as its result. |
+| 4. Judge the whole work | Three institute leads | Compare the closest primary research and an exemplary relevant original study, give a holistic score or NE, and record reasons, dissent and actual verification depth. Scientific Assessment records its scientific check. | Verify and seal each report before exchange. Report the eligible mean when three justified numeric assessments share the same scope. A temporary assessment or execution yields a provisional mean. A scientific HOLD or FAIL makes an eligible mean diagnostic. Either leaves the grade open. |
+| 5. Integrate an editorial judgment | Chair, seven specialists and the author liaison | In the second turn use the retained first read, original specialist contributions and evidence ledger. For composition, include the applicable author brief. Record how material guidance was handled and what changes in the economics. | Deliver the independent scholarly interpretation. Keep any new proposition as a candidate until the author approves the exact version for adoption. |
 | 6. Authorize, edit and verify | Author, chair and authorized writer | Under explicit writing authority, the chair records material review findings, decisions, actions and checks in the versioned revision-opinions file. The writer applies the adopted items to a separate manuscript version, linking changes and checks to their new locations. | Recheck the new draft against the approved argument, original evidence and frozen Confirmatory or Post-hoc classifications. |
 
 The common record lets the same finding travel from review to an editorial decision without losing the claim it concerns. The three-institute path and the committee path can start from the same source. An assessment supplies advice, while the author retains the decision to approve a proposition or authorize writing. [Review template](skills/econ-paper-review/templates/report.md) · [Committee report](skills/econ-paper-review/templates/committee-consensus.md)
@@ -103,7 +105,7 @@ The common record lets the same finding travel from review to an editorial decis
 
 | Design decision | Research problem it addresses | Practical benefit |
 | --- | --- | --- |
-| Lock the manuscript and link it to the exact approved core proposition | Results, claims and drafts can drift across a dissertation, abstract and defense presentation. | Later review can identify a change in the claim and check it against the evidence available at that version. A proposed replacement remains identifiable until the author confirms it. |
+| Lock the manuscript and record proposition status | Results, claims and drafts can drift across a dissertation, abstract and defense presentation. | Later review can identify a change in the claim and check it against the evidence available at that version. A proposed replacement remains identifiable until the author confirms it. |
 | Save independent readings before discussion | A shared preliminary verdict can steer every reviewer toward the same interpretation. | The report can show what a reader actually understood and where specialists reached different conclusions. |
 | Preserve primary comparisons and scientific status alongside three holistic scores | A single aggregate hides whether the issue is the strength of evidence, the reader’s understanding or the knowledge added. | Authors can act on the specific finding. Each lead’s score remains visible. A material scientific failure or hold prevents formal grading. |
 | Give review and drafting distinct permissions | An edit made to satisfy feedback can alter inference, erase a failed hypothesis or change the agreed argument. | Review stays read-only. For authorized revision, the chair records the decisions and the writer traces adopted changes to the new draft and its verification. |
@@ -116,13 +118,13 @@ The common record lets the same finding travel from review to an editorial decis
 | Researcher asks for | Workflow and output |
 | --- | --- |
 | “Can my design support this causal claim?” | Use the [economics skill](skills/econ-paper-review/SKILL.md) for a scoped read-only assessment. Return the claim, source locations and the strongest inference the design supports. |
-| “Evaluate and score the entire paper.” | Use the [three-institute procedure](skills/econ-paper-review/references/three-institutes.md) with the installed Research Kingdom verifier or a verified v1.9.0 checkout. Return the three judgments, verification status and the mean when all three are assessed. |
+| “Evaluate the entire paper.” | Use the [three-institute procedure](skills/econ-paper-review/references/three-institutes.md) with the installed Research Kingdom verifier or a verified v1.10.0 checkout. Return the three judgments, execution and scientific status, and the mean when three supported numeric assessments share one scope. |
 | “Help us express the mechanism more clearly.” | Use the [Creative Committee](skills/econ-paper-review/references/creative-committee.md) to obtain an integrated interpretation. With author authorization and versioned decisions, issue a separate revised draft. |
 | “Review this thesis for a particular field or committee.” | Use [discipline calibration](skills/econ-paper-review/references/discipline-calibration.md) for field fit and separately record the venue requirements and readiness findings. |
 
 For a fictional example, suppose Table 2 shows higher employment among businesses that received a subsidy and the Results section says that the subsidy increased employment. The methods reviewer examines who qualified and whether selection alone can explain the gap. The theory specialist asks why a recipient might hire in response, given financing constraints and expected demand. The originality reviewer traces the nearest prior result. Together these readings can establish a descriptive difference, motivate a conditional mechanism and point to the evidence needed for a policy effect. If the author requests a revision, the chair can record an adopted change for the Results sentence, retain Table 2 and put the hypothetical channel in the discussion. The writer verifies the exact sentence and evidence in the new draft. [Public review example](README.md#a-short-review-example)
 
-In a separate fictional scoring example, three assessed scores of 88, 94 and 83 yield 88.33 for the registered research design and claim scope. If evidence indispensable to the central claim is missing, Scientific Assessment can give a supported narrower provisional judgment or report NE. The full composite stays open. A separate material scientific HOLD can leave a diagnostic mean with the formal grade open when three final scores exist. [Scoring and record states](skills/econ-paper-review/references/three-institutes.md)
+In a separate fictional scoring example, three assessed scores of 88, 94 and 83 yield 88.33 for the registered research design and claim scope. If evidence indispensable to the central claim is missing, Scientific Assessment can give a supported narrower provisional judgment or report NE. The full composite stays open with a narrower academic score. Three supported numbers on the same assessed scope can still yield a provisional mean. A material scientific HOLD leaves an eligible mean diagnostic and the formal grade open. [Scoring and record states](skills/econ-paper-review/references/three-institutes.md)
 
 Each report states which papers its scores can meaningfully be compared with. A proof of an equilibrium property and a policy-effect estimate call for different evidence, even when both address the same market. The ordinary review uses primary papers to understand what the current paper adds. A second complete review for direct numerical comparison is a separate, optional task and requires materially matched studies and compatible verified records. [Comparison basis and optional benchmark](skills/econ-paper-review/references/three-institutes.md#set-the-basis-for-comparison)
 
@@ -133,7 +135,7 @@ A host needs separate fresh agent contexts to record genuinely independent readi
 | Entry point | Who uses it and what happens |
 | --- | --- |
 | [`econ-paper-review/SKILL.md`](skills/econ-paper-review/SKILL.md) and [`agents/`](agents/) | The host loads the skill and actually dispatches the applicable review, committee or calibration roles. |
-| [Research Kingdom `institute_review.py`](https://github.com/CPYMSU/research-kingdom/blob/v1.9.0/skills/research-kingdom/scripts/institute_review.py) | The coordinator plans, seals and checks the full assessment records and prepares an exchange when the participant records support it. [Example commands](https://github.com/CPYMSU/research-kingdom/blob/v1.9.0/skills/research-kingdom/references/three-institutes.md#record-and-verify-a-run) |
+| [Research Kingdom `institute_review.py`](https://github.com/CPYMSU/research-kingdom/blob/v1.10.0/skills/research-kingdom/scripts/institute_review.py) | The coordinator plans, seals and checks the full assessment records and prepares an exchange when the participant records support it. [Example commands](https://github.com/CPYMSU/research-kingdom/blob/v1.10.0/skills/research-kingdom/references/three-institutes.md#record-and-verify-a-run) |
 | [`discipline_profile.py`](skills/econ-paper-review/scripts/discipline_profile.py) | The coordinator checks a discipline profile and its approval, or compares the profile used in two reviews. |
 | [`score_review.py`](skills/econ-paper-review/scripts/score_review.py) | The coordinator reproduces a pinned historical weighted worksheet from its original rubric and recorded input. |
 

@@ -5,7 +5,7 @@ Deterministic arithmetic and structural checks of a filled review folder. The sc
 verify sources or decide that a manuscript is ready: reviewers make every judgement and record its reason.
 The separate discipline_profile.py checker verifies discipline profile structure and approval records.
 
-Usage: python scripts/score_review.py REVIEW_DIR [--output result.json]
+Usage: python scripts/score_review.py REVIEW_DIR --historical [--output result.json]
 Standard library only. Exit code 2 means the worksheets have structural errors.
 """
 import argparse
@@ -755,9 +755,16 @@ def score_legacy_review(folder, meta, *, diagnostic_edition=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("review_dir")
+    ap.add_argument("--historical", action="store_true", required=True,
+                    help="replay a previously recorded weighted review under its recorded edition")
     ap.add_argument("--output")
     ap.add_argument("--unit-diagnostics", action="store_true", help="include optional sentence and claim checks")
     args = ap.parse_args()
+    metadata = read_metadata(Path(args.review_dir))
+    if not metadata.get("method_edition") and not any(
+        metadata.get(key) for key in ("language_rubric_version", "statement_validity_rubric_version")
+    ):
+        ap.error("Historical replay requires a recorded method edition or original early-version rubric markers.")
     result = score_review(args.review_dir, unit_diagnostics=args.unit_diagnostics)
     out = json.dumps(result, ensure_ascii=False, indent=2, default=serial)
     if args.output:

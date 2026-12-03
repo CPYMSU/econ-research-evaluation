@@ -6,7 +6,7 @@ State supported findings and economic implications directly. Include a material 
 
 ## Core proposition and evidence
 
-Record the standalone core proposition file, exact version, SHA-256 and author approval reference before a current full evaluation. State the economic proposition, method, strongest evidence, mechanism, bounds and consequence. Distinguish the approved text, submitted manuscript and reviewer's understanding. Record any conflicts with evidence and leave the approved file intact. Give source locations and actual verification depth R0–R3. When no approved version exists, return the separate candidate for confirmation before giving a full evaluation or scores.
+Record the work, version and proposition status as approved, candidate or absent. Give the exact version, digest and approval reference when recorded. State the manuscript's economic proposition, the strongest interpretation the evidence supports and the consequence for the reader. Distinguish what the text communicates, what the existing evidence can support and what remains to be researched. Where the evidence warrants a new proposition, label it as an evaluation finding or separate candidate. Give substantive source locations and actual verification depth R0–R3.
 
 ## Academic appraisal
 
@@ -18,7 +18,7 @@ For a current full scored assessment, use the sealed reports from the [Three-Ins
 | --- | --- | --- | --- |
 | [Exact claim] | [Indispensable check] | [SUPPORTED, MISSING, UNVERIFIED or CONTRADICTED] | [Which part of the claim stands or remains open] |
 
-Explain any materially irrelevant check separately. Show the equal-weight mean when all three scores are assessed under the common scope. Missing central evidence leaves the full score open. Report the scientific status and grade decision alongside the judgment. Show a second numeric benchmark only if requested and supported by comparable verified records. Reproduce a pinned appraisal under its original protocol and sources.
+Report the requested scope and each lead’s actual assessed scope. Show the three original scores, applicable mean, actual execution and scientific status in separate fields. Three evidence-supported numbers on the same scope can yield a provisional mean if any judgment or the execution is provisional. A scientific HOLD or FAIL makes any eligible mean diagnostic. Withhold the formal grade for either case. A genuinely absent score or mismatched scope leaves the mean unavailable. A missing central requirement leaves a full-scope assessment open, so show a narrower mean only for explicitly matched and supported narrower assessments. Show a second numeric benchmark only if requested and supported by comparable records. Reproduce pinned appraisals under their original protocols and sources.
 
 ## Language and argument diagnosis
 

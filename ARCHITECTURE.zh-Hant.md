@@ -18,7 +18,7 @@
 
 ```mermaid
 flowchart TD
-    C["同一版鎖定稿件、核准的核心論點與證據"]
+    C["同一版鎖定稿件、範圍及證據<br/>核心論點可為已核准、候選或缺失"]
     C --> A["學術評估院<br/>Prof. Dr. Edmund Lu · research_council"]
     C --> T["學術品味院<br/>Prof. Dr. Alexander Gu · research_creative_chair"]
     C --> O["科研成果院<br/>Prof. Dr. Benjamin Meng · research_quality_lead"]
@@ -65,38 +65,40 @@ flowchart TD
     B --> H
     L --> H
     A -->|"另行授權寫作"| V["經授權的修訂"]
-    H -->|"版本化的評審修訂意見"| V
+    H --> J["唯讀學術定論"]
+    H -->|"核准論點、指導文件及修訂意見"| V
     V --> W["Dr. Arthur Liu · narrative-writer 或適用的撰稿專家<br/>另存新稿"]
 ```
 
-專家及聯絡官的紀錄在主席完成獨立首讀後交接。主席統整論證並記錄建議採用的修改。作者確認核心論點的確切版本，並決定是否授權寫作。 [委員會繁中規則](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md) · [修訂記錄](skills/econ-paper-review/references/revision-opinions.md)
+主席完成獨立首讀後，接收各專家原始回覆並作出唯讀學術定論。進入創作時，再採用對應的作者指導文件及修訂意見。作者確認核心論點的確切版本，並決定是否授權寫作。 [委員會繁中規則](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md) · [修訂記錄](skills/econ-paper-review/references/revision-opinions.md)
 
 ## 執行順序與交接
 
 ```mermaid
 flowchart TD
     A["鎖定稿件版本與評審範圍"]
-    B["登記作者核准的核心論點與證據"]
+    B["登記核心論點狀態與證據"]
     C["獨立初讀並保存證據位置"]
     D["交付定向的唯讀報告"]
     E["三院對照原始文獻並各自封存判斷"]
-    F["交付獨立分數、平均分及科學狀態"]
-    G["主席整合專家解讀和作者指導"]
+    F["交付分數、適用平均、範圍、執行與科學狀態"]
+    G["主席獨立研判後綜合專家解讀"]
     H["按作者授權記錄修訂決策"]
     I["另存並核驗新稿"]
     A --> B --> C
     C --> D
     C --> E --> F
-    C --> G --> H --> I
+    C --> G --> J["交付唯讀學術解讀"]
+    G -->|核准論點及適用作者指導| H --> I
 ```
 
 | 階段 | 負責人 | 讀入、交付與進入下一步的條件 |
 | --- | --- | --- |
-| 1. 確認研究範圍 | 協調者、作者 | 登記稿件版本、適用的核心論點及核准位置、圖表、附錄和可查核的研究證據。正式全文評估及寫作須有適用的作者確認版本。缺少時，先整理候選論點與支撐證據，再交作者確認。 |
+| 1. 確認研究範圍 | 協調者、作者 | 登記稿件版本、範圍、核心論點狀態及可查證資料。唯讀全文評估容許已核准、候選或缺失。採用正式論點及寫作時須有作者確認的確切版本。 |
 | 2. 獨立重建論證 | 各專家、當值院長或主席 | 專家保存考察的原句、表格、假設、替代解釋及判斷。院長或主席先在新上下文單獨讀稿，留下初讀和執行記錄，之後才接收同行意見。看不到的資料逐項標示。 |
 | 3. 評估經濟推論 | 經濟學領域與方法專家 | 核對資料形成方式、比較組、識別條件、模型假設及替代行為。說清楚哪項證據讓原推論成立，或只能支持較窄的解釋。定向評審在此交付附有定位的報告。 |
-| 4. 形成三院判斷 | 三位院長 | 各自以最接近的原始研究和相關優秀原作比較，保留判斷、分歧及核驗深度。只有院長給出整體分數或 NE。三院先分別封存報告，再交換和計算可用的整體分。 |
-| 5. 形成編修決定 | 主席、七位專家、作者需求對接者 | 主席在第二輪讀取專家解讀、證據與確切作者指導，記錄各項要求如何處理。若結論涉及核心論點的實質改動，保留舊版，將新文字及證據交作者確認。委員會可在此交付聯合解讀。 |
+| 4. 形成三院判斷 | 三位院長 | 各自以最接近的原始研究和相關優秀原作比較，保留判斷、分歧及核驗深度。只有院長給出整體分數或 NE。三院先分別封存報告，再交換。三個有據數字須評估同一範圍才能平均。暫評須明示且不授品級。科學暫緩或未通過時，適用平均只供診斷。 |
+| 5. 形成編修決定 | 主席、七位專家、作者需求對接者 | 主席在第二輪讀取專家原始解讀與證據。唯讀時給學術定論，創作時另按適用作者指導記錄各項要求的處置。若結論涉及核心論點的實質改動，保留舊版，將新文字及證據交作者確認。委員會可在此交付聯合解讀。 |
 | 6. 修訂與驗證 | 作者、主席、獲授權的撰稿者 | 主席用具版本的修訂意見檔記錄採納決策、改法及驗證條件。撰稿者將採納事項逐項連到新稿的位置，核對證據、協議及原確認性或事後探索性分類的使用。 |
 
 [核心論點記錄](skills/econ-paper-review/references/core-proposition.md) · [委員會工作流](skills/econ-paper-review/references/creative-committee.md) · [作者指導](skills/econ-paper-review/references/author-brief.md) · [評審修訂意見](skills/econ-paper-review/references/revision-opinions.md)
@@ -122,7 +124,7 @@ flowchart TD
 | 入口 | 實際用途 |
 | --- | --- |
 | [技能入口](skills/econ-paper-review/SKILL.md)與[角色指令](agents/) | 由支援獨立工作階段的宿主依任務調度專家。Claude Code 可載入插件角色，完整評分需另使用 Research Kingdom 的可攜角色與驗證器。 |
-| [Research Kingdom 三院驗證程式](https://github.com/CPYMSU/research-kingdom/blob/v1.9.0/skills/research-kingdom/scripts/institute_review.py) | 準備評估計畫、封存各院報告、檢查記錄，再準備交換。 [可執行命令](https://github.com/CPYMSU/research-kingdom/blob/v1.9.0/skills/research-kingdom/references/three-institutes.md#record-and-verify-a-run) |
+| [Research Kingdom 三院驗證程式](https://github.com/CPYMSU/research-kingdom/blob/v1.10.0/skills/research-kingdom/scripts/institute_review.py) | 準備評估計畫、封存各院報告、檢查記錄，再準備交換。 [可執行命令](https://github.com/CPYMSU/research-kingdom/blob/v1.10.0/skills/research-kingdom/references/three-institutes.md#record-and-verify-a-run) |
 | [學科校準核對程式](skills/econ-paper-review/scripts/discipline_profile.py) | 檢查學科專項尺度及核准記錄，也可以比對兩次評審使用的尺度是否相同。 |
 | [歷史加權評分程式](skills/econ-paper-review/scripts/score_review.py) | 使用原評估記錄及原量表，重現指定版本的歷史加權結果。 |
 

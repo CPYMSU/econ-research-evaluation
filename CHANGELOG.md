@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.12.0, 2026-12-04
+
+- Route whole-manuscript evaluation by default through Research Kingdom v1.10.0 and the current Three-Institute protocol. Read-only assessment works with an approved, candidate or absent core proposition.
+- Give scholarly interpretation its own read-only authority. Reserve confirmed proposition, applicable author guidance and revision authorization for composition.
+- Use manuscript-only lead dispatch, retained native Agent replies and sealed handoffs. Show execution, scientific status and assessed scope separately, with a provisional mean for three supported and equally scoped numeric readings.
+- Require `--historical` and the original rubric markers on the weighted scorer CLI. Preserve the previous arithmetic and retained data.
+
 ## 1.11.0, 2026-12-04
 
 - Use Research Kingdom v1.9.0 for current full scoring. Bind scores to a comparison scope and require explicit findings on indispensable evidence.

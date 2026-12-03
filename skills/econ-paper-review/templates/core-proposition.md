@@ -11,6 +11,10 @@
 
 [Write one connected argument in the seven-sentence sequence. Start with the economic idea and the real contrast, then state the question and approach, give the decisive finding and evidence, explain the actors' choices and interactions, derive a deeper theoretical insight, and end with the new economic judgment and its practical significance. Retain the exact wording with its version once approved.]
 
+## Writing reference record
+
+[After the independent argument was retained, identify the complete, authorized MK example or full synthetic replacement and the complete applicable Nobel-related example. Say why each helps with this argument and keep private sample text in the authorized workspace. Record how the Chair tested the candidate against a consequential alternative and the evidence.]
+
 ## Evidence and inference
 
 [Cite locations, identifiers and verified detail for the decisive evidence, necessary assumptions, contrary findings and remaining uncertainty. Identify exploratory, confirmatory, theoretical and conditional claims as applicable.]

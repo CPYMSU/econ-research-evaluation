@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.0, 2026-12-04
+
+- Align the Skill and Claude plugin release with Research Kingdom v2.0.0, including the three-institute verifier and core-proposition references.
+
 ## 1.12.1, 2026-12-04
 
 - Use Research Kingdom v1.10.1. Keep standalone proposition approval out of read-only scoring decisions.

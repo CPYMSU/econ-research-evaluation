@@ -3,7 +3,7 @@ name: econ-paper-review
 description: Evaluate an economics manuscript through the independent Three-Institute workflow or conduct a scoped review, scholarly interpretation, or author-authorized revision.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "1.12.1"
+  version: "2.0.0"
   author: "Peiyuan Cai (CPYMSU)"
   based-on: "MK V2.6 creative committee and Research Kingdom three-institute review"
 ---

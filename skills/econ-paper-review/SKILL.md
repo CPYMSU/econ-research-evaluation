@@ -3,7 +3,7 @@ name: econ-paper-review
 description: Evaluate economics research in read-only mode or coordinate a creative committee using an approved proposition and versioned author guidance for interpretation and authorized writing.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "1.9.0"
+  version: "1.9.1"
   author: "Peiyuan Cai (CPYMSU)"
   based-on: "MK V2.6 creative committee and MK V2.5 evaluation"
 ---
@@ -51,6 +51,8 @@ For an existing draft, start the separate `creative-chair` in a fresh context wi
 After each specialist records an independent reading, offer pertinent assessments and writing examples as optional references. Specialists decide which arguments are sound and how best to express them. Keep their qualitative judgments independent of scores. Verify substantive objections against data, math, sources, protocol and ethics. When reframing a contradicted proposition, preserve negative results and keep the frozen protocol, recorded test specifications, and Confirmatory or Post-hoc status intact. Record unknown classifications as unknown. Any proposed new confirmatory work requires separate authorization and registration before execution. [Independent editorial judgment and example libraries](references/creative-committee.md#independent-editorial-judgment)
 
 In a second turn, continue the same chair run and provide the exact approved proposition or candidate, seven contributions, verified author brief, evidence ledger, and material disagreements. The chair leads the joint economic interpretation before specialists propose prose. Share the chair's synthesis with all seven. The specialists can offer different ways to express the same approved argument. Where evidence warrants a new or changed proposition, use the standalone file workflow and wait for author confirmation of the exact version. The abstract is the approved proposition in reader-ready form. Settle its claim, strongest evidence and scope before developing the body or conclusion. While the author is reviewing the abstract or after the author rejects it, resolve its wording first. Update the abstract first after a changed proposition receives approval. [Committee workflow](references/creative-committee.md)
+
+Ask the core specialist and Chair to build their own interpretation before revising prose. After the sealed handoff, capture in the existing joint report the strongest further inference or competing account they tested, the evidence that bears on it, and the judgment it changes. A comparison that confirms the original framing can show why that framing holds. Where evidence leaves a consequential distinction open, identify the smallest relevant check. Any proposal to change the approved proposition's scientific meaning follows its separate author-confirmation process.
 
 In the [joint economic interpretation](references/economic-reasoning.md), explain the decisions between the research conditions and the observed outcomes. Compare relevant differences in information, expectations and feasible alternatives. Trace how one person's choice alters another's costs, options or risks. Show which mechanisms the available evidence can distinguish and give conditional deductions their model assumptions.
 

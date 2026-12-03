@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.1, 2026-12-04
+
+- Have the core proposition specialist and Chair test independent scholarly interpretations against the evidence and document the judgment those interpretations change.
+
 ## 1.9.0, 2026-12-04
 
 - Record the chair's review decisions in a standalone, versioned reviewer revision-opinions file before editing an existing manuscript. Bind the exact plan to the writing handoff and verify adopted and adapted items at their locations in the new draft.

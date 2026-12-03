@@ -2,15 +2,27 @@
 
 **What does your paper establish about the economy?**
 
-An agent skill for peer review and scholarly editing of economics papers and doctoral theses. A full review starts from the author's approved core proposition. Reviewers trace model results to the assumptions that produce them. For empirical results, they distinguish what the data show from what the research design can establish.
+An agent skill for peer review and scholarly editing of economics papers and doctoral theses. It traces each result to the model assumptions or empirical design that support it, then asks how actors’ choices, constraints and interactions produce the outcome.
 
-A read-only review connects each finding to the relevant passage and evidence, then explains which conclusion it affects. The report records the manuscript version, rubric edition and exact proposition version, so you can compare reviews as the draft changes.
-
-For editorial work, seven specialists read the draft independently. The coordinator saves the chair's manuscript-only first reading before sharing the specialists' findings. The author requirements liaison turns your feedback into actions with owners and checks in a versioned brief for you to confirm. The chair records how the committee handled your requirements, and an authorized revision produces a separate draft. [Author brief](skills/econ-paper-review/references/author-brief.md)
-
-The economics specialists examine how people form beliefs, choose among alternatives and change the options available to others. They submit independent interpretations with source locations. For a scored review, the three Research Kingdom institute leads read the manuscript independently, compare its contribution with relevant primary research, then give their separate holistic scores. The report shows those scores and their equally weighted mean when all three are assessed. A material scientific failure or hold leaves the grade open. [Economic interpretation](skills/econ-paper-review/references/economic-reasoning.md) · [Personnel registry](skills/econ-paper-review/references/personnel-registry.json) · [Three-institute workflow](skills/econ-paper-review/references/three-institutes.md)
+[Architecture and design rationale](ARCHITECTURE.md) · [Install](#install-in-claude-code) · [Traditional Chinese](README.zh-Hant.md)
 
 Developed by Peiyuan Cai, an economics researcher at RUDN University. [Author and research](#author-and-research)
+
+## How the parts work together
+
+```mermaid
+flowchart TD
+    A["Exact manuscript version and author-approved proposition"]
+    A --> B["Economics specialists examine evidence and reasoning"]
+    B --> C["Read-only report with source locations"]
+    B --> D["Research Kingdom leads assess the whole work"]
+    A --> E["Creative Committee and author liaison"]
+    D --> F["Three independent judgments and scientific status"]
+    E --> G["Chair decisions and versioned revision opinions"]
+    G --> H["Author-authorized new draft"]
+```
+
+A qualitative review can end with located findings. For a full score, the shared [Research Kingdom workflow](skills/econ-paper-review/references/three-institutes.md) records each lead’s independent judgment. For editorial work, the committee integrates specialist readings and the author’s requirements. Authorized revisions link the chair’s decisions to passages and checks in a separate draft. This lets an author see which inference changed and which evidence led to the change. [Architecture](ARCHITECTURE.md)
 
 | When to use it | What you receive |
 | --- | --- |
@@ -19,6 +31,8 @@ Developed by Peiyuan Cai, an economics researcher at RUDN University. [Author an
 | Review a journal submission or doctoral thesis | The approved core proposition, source-linked interpretations and consequential findings. Full scoring uses the three-institute workflow. |
 | Calibrate for a specialty or defence | A source-backed 0–5 discipline rubric and a separate checklist for the institution or venue |
 | Ask for a joint interpretation or authorize a revision | The chair's synthesis of specialist readings and a new draft when authorized |
+
+## A short review example
 
 > Review the Results section of `paper.pdf`. Which claims imply causality, and what can the study design actually establish?
 

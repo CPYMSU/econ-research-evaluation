@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.1, 2026-12-04
+
+- Add an architecture diagram to the project overview and publish detailed English and Traditional Chinese architecture guides. Document the economics roles, Research Kingdom integration, evidence and score handoffs, author authority, and the requirements for real independent Agent sessions.
+
 ## 1.10.0, 2026-12-04
 
 - Route current full scoring through Research Kingdom v1.8.0. Specialists submit independent evidence-linked interpretations. Institute leads issue separate holistic judgments after comparing the manuscript with relevant primary research.

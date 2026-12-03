@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.12.1, 2026-12-04
+
+- Use Research Kingdom v1.10.1. Keep standalone proposition approval out of read-only scoring decisions.
+- Align the bilingual formal-writing handoff with complete authorized examples and the seven-sentence composition workflow.
+
 ## 1.12.0, 2026-12-04
 
 - Route whole-manuscript evaluation by default through Research Kingdom v1.10.0 and the current Three-Institute protocol. Read-only assessment works with an approved, candidate or absent core proposition.

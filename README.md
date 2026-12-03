@@ -78,11 +78,11 @@ It asks five questions of every manuscript:
 
 A review is read-only. Request the Creative Committee separately for joint interpretation or drafting. The chair first reads only the locked manuscript in a fresh run. The coordinator saves the first reading before continuing the same run with the seven specialists' findings. The chair leads the joint interpretation before drafting begins. The abstract expresses the supported core proposition in reader-ready form, showing which economic judgment the evidence changes and why. Each YES among the six qualitative indicators cites the exact version and a verified passage. A separately authorized new version can use the integrated result. [Committee workflow](skills/econ-paper-review/references/creative-committee.md)
 
-Each paper has a standalone versioned core proposition confirmed by the author. Current full evaluations and drafting use that exact version first. To adopt a new proposition, put the proposed wording and supporting evidence before the author for confirmation. [Core proposition workflow](skills/econ-paper-review/references/core-proposition.md)
+Each paper has a standalone versioned core proposition confirmed by the author. Current read-only evaluations reconstruct the submitted argument first and compare an approved version when available. Manuscript drafting uses the exact applicable approved version. To adopt a new proposition, put the proposed wording and supporting evidence before the author for confirmation. [Core proposition workflow](skills/econ-paper-review/references/core-proposition.md)
 
 A reframed proposition preserves the frozen protocol, test specifications and each original Confirmatory or Post-hoc label. A proposed new confirmatory test needs separate registration and authorization before execution. [Chair's instructions](skills/econ-paper-review/references/chair/AGENTS.md)
 
-The abstract, core proposition and introduction specialists develop their own academic judgment and prose. After their independent reading, they may use the MK writing examples and Nobel-related core propositions to study how a paper turns a theorem or finding into a broader economic insight. Assessments provide advice. [Independent editorial judgment and example libraries](skills/econ-paper-review/references/creative-committee.md#independent-editorial-judgment)
+The abstract, core proposition and introduction specialists develop their own academic judgment and prose. After independent interpretation, the formal writing handoff supplies a selected complete worked argument. It uses a permitted MK example when available and adds a relevant Nobel-related example to study how a theorem or finding supports a broader economic insight. Assessments provide advice. [Independent editorial judgment and example libraries](skills/econ-paper-review/references/creative-committee.md#independent-editorial-judgment)
 
 For a review tailored to a discipline or venue, the report presents three independent conclusions.
 
@@ -153,7 +153,7 @@ Ask in plain words, for example:
 
 You can also call the skill directly: `/econ-research-evaluation:econ-paper-review path/to/paper.pdf`.
 
-A full review returns the read-only reconstruction, proposition status, evidence, three original lead judgments, actual scope, execution and scientific status. Use [Research Kingdom v1.10.0](skills/econ-paper-review/references/three-institutes.md) for current full scoring. A creative committee run records the seven specialist contributions and the separate chair's decision. For an authorized revision, the chair records the review decisions in a standalone file. The writer follows the adopted and adapted items in a new manuscript version, with a verification result linked to each item's new location. [Reviewer revision opinions](skills/econ-paper-review/references/revision-opinions.md)
+A full review returns the read-only reconstruction, proposition status, evidence, three original lead judgments, actual scope, execution and scientific status. Use [Research Kingdom v1.10.1](skills/econ-paper-review/references/three-institutes.md) for current full scoring. A creative committee run records the seven specialist contributions and the separate chair's decision. For an authorized revision, the chair records the review decisions in a standalone file. The writer follows the adopted and adapted items in a new manuscript version, with a verification result linked to each item's new location. [Reviewer revision opinions](skills/econ-paper-review/references/revision-opinions.md)
 
 ## Other AI tools
 

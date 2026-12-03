@@ -1,7 +1,7 @@
 {
   "name": "econ-research-evaluation",
-  "version": "1.7.5",
-  "description": "Read-only economics evaluation and a separate creative committee with seven specialists and an independent chair.",
+  "version": "1.8.0",
+  "description": "Read-only economics assessment and an independent committee for economic thought and scholarly taste.",
   "author": {
     "name": "Peiyuan Cai",
     "url": "https://github.com/CPYMSU"

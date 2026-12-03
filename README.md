@@ -8,6 +8,8 @@ A read-only review connects each finding to the relevant passage and evidence, t
 
 For editorial work, seven specialists read the draft independently. The coordinator saves the chair's manuscript-only first reading before sharing the specialists' findings. The author requirements liaison turns your feedback into actions with owners and checks in a versioned brief for you to confirm. The chair records how the committee handled your requirements, and an authorized revision produces a separate draft. [Author brief](skills/econ-paper-review/references/author-brief.md)
 
+The economics specialists examine how people form beliefs, choose among alternatives and change the options available to others. The institute assignments use fixed fictional AI personas. Ask Research Kingdom for an independent assessment by the Scientific Assessment, Economic Thought and Research Advancement institutes. [Economic interpretation](skills/econ-paper-review/references/economic-reasoning.md) · [Personnel registry](skills/econ-paper-review/references/personnel-registry.json) · [Three-institute workflow](https://github.com/CPYMSU/research-kingdom/blob/v1.6.0/skills/research-kingdom/references/three-institutes.md)
+
 Developed by Peiyuan Cai, an economics researcher at RUDN University. [Author and research](#author-and-research)
 
 | When to use it | What you receive |

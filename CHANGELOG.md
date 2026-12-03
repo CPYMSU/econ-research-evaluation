@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0, 2026-12-04
+
+- Align native and portable Agent assignments with the Research Kingdom V1.1 personnel registry while preserving technical names and historical replay.
+- Deepen joint economic interpretation through differences in beliefs, choices and outcomes, including feedback and indirect effects. Keep T01–T06 independent of the Chair's holistic taste score.
+- Route requested three-institute assessments through Research Kingdom v1.6.0. The plugin's academic scorer continues to use method edition 1.6.
+
 ## 1.7.5, 2026-12-03
 
 - Require a connected seven-sentence argument for new or revised core propositions in papers, dissertations and research syntheses. Review the economic substance, evidence and reasoning sentence by sentence, including the move from mechanism to deeper theory and from theory to practical judgment.

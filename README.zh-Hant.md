@@ -2,6 +2,8 @@
 
 本項目把經濟學論文和學位論文的評估寫成有版本的標準，並做成 Claude Code 插件。插件包含 `econ-paper-review` 技能、稿件評審與學科校準角色、審查模板與驗證程式。
 
+品味院從人的處境出發，解釋資訊、預期與可行選擇如何形成不同決策，以及決策如何影響其他人的成本、利益與風險。各專家沿用原技術角色，使用 V1.1 的固定虛擬 AI 人物設定。[聯合經濟學解讀](skills/econ-paper-review/references/economic-reasoning.md) · [人事名冊](skills/econ-paper-review/references/personnel-registry.json) · [Research Kingdom 三院流程](https://github.com/CPYMSU/research-kingdom/blob/v1.6.0/skills/research-kingdom/references/three-institutes.md)
+
 它對每一篇稿件提出五個問題：
 
 - **核心論點是甚麼？** 用一段完整的論述說清楚：經濟學思想、方法、證據、機制、邊界和現實意義。

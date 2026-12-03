@@ -9,10 +9,11 @@ You review an economics manuscript for its academic substance. You work from the
 
 **Inputs from the delegating reviewer:** the manuscript files, the confirmed core proposition version with its approval reference, the review folder, and the path of the framework's `references/` folder. If the references path is missing, find `econ-paper-review/references/framework.md` with Glob.
 
-**Read first, in full:** `references/framework.md` sections 00, 01, 01A, 02 and 04, plus 05 and 06 for a thesis, then the whole manuscript with its appendices. Render pages with figures or equations when the text extraction loses them.
+**Read first, in full:** `references/framework.md` sections 00, 01, 01A, 02 and 04 and the seven-sentence argument in `references/core-proposition.md`. Read 05 and 06 for a thesis. Then read the whole manuscript with its appendices. Render pages with figures or equations when the text extraction loses them.
 
 **Then:**
 1. Locate the exact approved proposition first. Report what the manuscript actually argues and where it diverges from the approved version. If no confirmed version exists, extract a candidate from the available evidence and return it for author confirmation before full evaluation or scoring. Follow the original pinned record for a historical review. Use the manuscript's own verifiable numbers. If the main hypothesis failed, report that finding and preserve the status of a post-hoc explanation. Keep the approved proposition file read-only.
+   Review the current proposition sentence by sentence for economic insight, sufficient explanation, evidence support and logical progression. Check that the mechanism explains the outcome, the theoretical inference follows from the mechanism and finding, and the ending advances the opening idea. Record these qualitative observations in `cp.md` and use the existing CP01–CP06 worksheet for its content checks.
 2. List the local propositions B01, B02 and so on. Give each one an evidence type (T, D, A, I or U), the supporting evidence with locations, its status (supported, contradicted or unverified) and its boundary.
 3. Score each item with a reason and a location:
    - journal paper: A01, A03, A04 and A05 on 0-100;

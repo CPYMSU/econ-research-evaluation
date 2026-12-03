@@ -10,7 +10,7 @@
       "name": "econ-research-evaluation",
       "source": "./",
       "description": "Read-only economics evaluation and a separate creative committee with seven specialists and an independent chair.",
-      "version": "1.7.4"
+      "version": "1.7.5"
     }
   ]
 }

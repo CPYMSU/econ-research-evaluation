@@ -9,7 +9,7 @@
 
 ## Exact proposition for author confirmation
 
-[State the economic claim, mechanism, decisive evidence, conditions and scope, and the economic judgment the result changes. Retain this wording with its version once approved.]
+[Write one connected argument in the seven-sentence sequence. Start with the economic idea and the real contrast, then state the question and approach, give the decisive finding and evidence, explain the actors' choices and interactions, derive a deeper theoretical insight, and end with the new economic judgment and its practical significance. Retain the exact wording with its version once approved.]
 
 ## Evidence and inference
 

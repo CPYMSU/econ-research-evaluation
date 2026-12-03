@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.5, 2026-12-03
+
+- Require a connected seven-sentence argument for new or revised core propositions in papers, dissertations and research syntheses. Review the economic substance, evidence and reasoning sentence by sentence, including the move from mechanism to deeper theory and from theory to practical judgment.
+- Apply the structure through the committee and reviewer roles. Preserve author approval, the number-free abstract convention and method edition 1.6.
+
 ## 1.7.4, 2026-12-03
 
 - Check cross-finding and cross-study syntheses in the chair's second turn. Trace how findings support a linked economic explanation and use a fresh passage-only reading when available to catch material gaps before drafting.

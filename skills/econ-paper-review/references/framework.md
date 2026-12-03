@@ -1,5 +1,7 @@
 # Economics Research Evaluation Framework (Method Edition)
 
+> Use this framework as evidence and interpretation guidance in current reviews. The weighted scoring rules are available for pinned method-edition replay. Current full scoring follows the [Three-Institute Review](three-institutes.md).
+
 Economics Research Evaluation Framework · Method edition 1.6 · MK V2.5
 
 Version date is 2026-12-03. License is CC BY 4.0.

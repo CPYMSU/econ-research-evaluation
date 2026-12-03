@@ -1,5 +1,7 @@
 # Language and economic argument diagnostics
 
+For current reviews, use L/Q/W to support independent qualitative judgments with source locations. The numerical worksheets below reproduce pinned method editions. Current full numerical decisions use the [Three-Institute Review](three-institutes.md).
+
 Method edition 1.6 treats L as an optional independent language score, Q as a record of problematic statements, and W as an examination of claim boundaries and preservation. Judge how passages advance the approved core proposition. Record the actual method and scope. Edition 1.5 keeps its six dimensions and earlier scoring units. Edition 1.4 keeps its seven dimensions. Earlier locked L/Q/W/FR gates and historical reader thresholds use their recorded editions.
 
 | L dimension | Relative weight |
@@ -17,6 +19,8 @@ Use Q to document a specific false, hollow, contradictory, unsupported, unnecess
 Record a style issue as an advisory observation when it materially increases reader effort or obscures meaning. Give the location and actual effect on reading. L01 and L07 carry scores only under the earlier editions where those dimensions apply.
 
 ## 語言及經濟論證診斷
+
+現行評審用 L/Q/W 提供有原文定位的獨立定性解讀。以下計分工作表供復現鎖定的歷史方法版。現行全文計分用[三院評估](three-institutes.md)。
 
 方法版 1.6 的 L 採可選診斷。將有定位和理由的 L02–L06 各維 0–100 分填入 `language_scores.csv`。五項俱全時，以加權和除以 75 得出總分，覆蓋率按同一基數換算。L04 按段落或論證單元評估它對已確認核心論點的貢獻，包括建立前提、闡明機制、提供證據與反證、界定主張或引導閱讀。使用可選的 `--unit-diagnostics` 時，在 `paragraphs.csv` 記錄單元、位置與 L04 的 0–4 分。無段落分數記為 NE。鎖定的 1.5、1.4 及更早評估依各自的維度、計分單元及權重重現。
 

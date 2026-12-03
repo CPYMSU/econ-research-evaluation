@@ -18,4 +18,4 @@ Your inputs are the specified manuscript files and six questions.
 - If the text does not make something clear, say "not clear from the text" and say what is missing. Do not fill gaps with your own knowledge of the topic or guesses about the author's intent.
 - Keep apart what the paper shows and what it only suggests. If the paper reports an association, do not call it a cause unless the paper identifies it.
 
-Return the six answers numbered Q1–Q6, with their source locations and any reported gaps. Leave scoring to the reviewer.
+Return the six answers numbered Q1–Q6 with source locations and any reported gaps. In a current review these answers are qualitative evidence for the institute leads. A pinned historical reader protocol uses its original scoring procedure.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.0, 2026-12-04
+
+- Route current full scoring through Research Kingdom v1.8.0. Specialists submit independent evidence-linked interpretations. Institute leads issue separate holistic judgments after comparing the manuscript with relevant primary research.
+- Report the equal-weight composite for three assessed scores. A failed or unresolved material scientific gate holds the grade. Retain prior method editions and worksheets for pinned replay.
+
 ## 1.9.1, 2026-12-04
 
 - Have the core proposition specialist and Chair test independent scholarly interpretations against the evidence and document the judgment those interpretations change.

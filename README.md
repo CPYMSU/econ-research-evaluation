@@ -8,7 +8,7 @@ A read-only review connects each finding to the relevant passage and evidence, t
 
 For editorial work, seven specialists read the draft independently. The coordinator saves the chair's manuscript-only first reading before sharing the specialists' findings. The author requirements liaison turns your feedback into actions with owners and checks in a versioned brief for you to confirm. The chair records how the committee handled your requirements, and an authorized revision produces a separate draft. [Author brief](skills/econ-paper-review/references/author-brief.md)
 
-The economics specialists examine how people form beliefs, choose among alternatives and change the options available to others. The institute assignments use fixed fictional AI personas. Ask Research Kingdom for an independent assessment by the Scientific Assessment, Economic Thought and Research Advancement institutes. [Economic interpretation](skills/econ-paper-review/references/economic-reasoning.md) · [Personnel registry](skills/econ-paper-review/references/personnel-registry.json) · [Three-institute workflow](https://github.com/CPYMSU/research-kingdom/blob/v1.6.0/skills/research-kingdom/references/three-institutes.md)
+The economics specialists examine how people form beliefs, choose among alternatives and change the options available to others. They submit independent interpretations with source locations. For a scored review, the three Research Kingdom institute leads read the manuscript independently, compare its contribution with relevant primary research, then give their separate holistic scores. The report shows those scores and their equally weighted mean when all three are assessed. A material scientific failure or hold leaves the grade open. [Economic interpretation](skills/econ-paper-review/references/economic-reasoning.md) · [Personnel registry](skills/econ-paper-review/references/personnel-registry.json) · [Three-institute workflow](skills/econ-paper-review/references/three-institutes.md)
 
 Developed by Peiyuan Cai, an economics researcher at RUDN University. [Author and research](#author-and-research)
 
@@ -16,7 +16,7 @@ Developed by Peiyuan Cai, an economics researcher at RUDN University. [Author an
 | --- | --- |
 | Check a causal claim in an empirical economics paper | The claim, its evidence type and the inference the design supports |
 | Compare your contribution with the closest literature | The closest work examined, what your paper adds, and the limits of the comparison |
-| Review a journal submission or doctoral thesis | The approved core proposition, evidence scope and consequential findings in `report.md`, with rubric scores when requested |
+| Review a journal submission or doctoral thesis | The approved core proposition, source-linked interpretations and consequential findings. Full scoring uses the three-institute workflow. |
 | Calibrate for a specialty or defence | A source-backed 0–5 discipline rubric and a separate checklist for the institution or venue |
 | Ask for a joint interpretation or authorize a revision | The chair's synthesis of specialist readings and a new draft when authorized |
 
@@ -34,8 +34,8 @@ It asks five questions of every manuscript:
 
 - **What is the core proposition?** One paragraph that runs from the idea through the method, evidence, mechanism and boundary to its value for the real economy.
 - **Is it valuable and new?**
-  - Six academic scores.
-  - Novelty is judged against the closest literature the reviewer actually read.
+  - Specialists explain the supported intellectual increment and its practical significance.
+  - The leads compare the work with its closest prior research and an exemplary original work from the field. Relevant Nobel research can illustrate how a high-quality contribution is developed and supported.
   - Figures are judged by looking at them.
 - **Is it sound?**
   - Five hard gates that no score can offset: integrity, theory, evidence match, compliance and verifiability.
@@ -55,7 +55,7 @@ For a review tailored to a discipline or venue, the report presents three indepe
 
 | Layer | What the report shows |
 | --- | --- |
-| Universal research rubric | Academic quality, with the existing weights and hard gates |
+| Universal research quality | Evidence-linked institute judgments and retained scientific gates |
 | Discipline-specific rubric | Fit against a versioned 0–5 scale calibrated on external work and approved by the council and owner |
 | Institution and venue profile | Readiness against the documented requirements of the thesis committee, journal or other venue |
 
@@ -66,13 +66,10 @@ Start with the calibration guide or inspect the World Economy pilot. The pilot i
 | Part | What | Scale |
 | --- | --- | --- |
 | CP01–CP06 | Core proposition: proposition, method, evidence, mechanism, boundary, value | sufficient / partial / missing |
-| A01–A06 | Journal paper: core idea 25, novelty 20, real-economy significance 20, empirical evidence 15, methods 10, visualisation 10 | 0–100 |
-| N01–N05 | Novelty against the closest literature | 0–100 |
-| V01–V05 | Figures: phenomenon, mechanism, statistical results, completeness of evidence, visual quality | 0–100 |
-| E01–E16, C1–C3 | Thesis: the whole work and three functional chapters | 0–5 |
+| A/N/V, D/E/C | Academic quality, novelty, displays and thesis review | Current qualitative references, weighted rubrics for pinned replay |
 | G1–G5 | Hard gates: integrity and data, theory, evidence match, compliance and independent contribution, verifiability | PASS / FAIL / UNKNOWN |
 | R0–R3 | Verification depth actually reached | — |
-| L02–L06 | Independent language and argument diagnosis | Optional 0–100 per dimension. L04 assesses paragraphs or argument units. |
+| L02–L06 | Independent language and argument diagnosis | Qualitative diagnosis. L04 assesses paragraphs or argument units. |
 | Q01–Q08, Q-T1–Q-T6 | Statement validity where assessed | Source-linked diagnosis |
 | FR-V1.0 and J1–J7 | Earlier final and qualitative review protocols | Replay by recorded edition |
 | Creative Committee | Whole-work interpretation and authorized writing | Seven specialists' findings and the chair's final qualitative judgment |
@@ -123,7 +120,7 @@ Ask in plain words, for example:
 
 You can also call the skill directly: `/econ-research-evaluation:econ-paper-review path/to/paper.pdf`.
 
-A full evaluation returns the versioned proposition, academic scores, evidence and substantive issues. A requested committee run records the seven specialist contributions and the separate chair's decision. For an authorized revision, the chair first records the review decisions in a standalone file. The writer follows the adopted and adapted items in a new manuscript version, with a verification result linked to each item's new location. The supplied worksheets support optional detailed language diagnosis. [Reviewer revision opinions](skills/econ-paper-review/references/revision-opinions.md)
+A full review returns the versioned proposition, evidence and substantive findings. Use [Research Kingdom v1.8.0](skills/econ-paper-review/references/three-institutes.md) for current full scoring. A creative committee run records the seven specialist contributions and the separate chair's decision. For an authorized revision, the chair records the review decisions in a standalone file. The writer follows the adopted and adapted items in a new manuscript version, with a verification result linked to each item's new location. [Reviewer revision opinions](skills/econ-paper-review/references/revision-opinions.md)
 
 ## Other AI tools
 
@@ -135,7 +132,7 @@ gh skill install CPYMSU/econ-research-evaluation econ-paper-review --agent codex
 
 You can also copy `skills/econ-paper-review` into the project’s `.agents/skills/` directory. With a full checkout, use `agents/` for separate manuscript review and calibration runs. The root `AGENTS.md` points to the rules.
 
-## The scorer
+## Historical scorer and discipline calibration
 
 ```
 python skills/econ-paper-review/scripts/score_review.py REVIEW_DIR --output score.json
@@ -143,7 +140,7 @@ python skills/econ-paper-review/scripts/self_test.py
 python skills/econ-paper-review/scripts/discipline_profile.py check PROFILE.json --approval APPROVAL.json
 ```
 
-Both scripts use the Python standard library. The universal scorer checks arithmetic and records scientific status. Add `--unit-diagnostics` for optional detailed language worksheets. The discipline checker verifies the profile and approval record and can compare the exact rubric used for two reviews. Reviewers record the rationale and evidence for each judgement.
+The worksheet scorer reproduces pinned weighted calculations and records scientific status. Add `--unit-diagnostics` for the applicable detailed language worksheets. The discipline checker verifies the profile and approval record and can compare the exact rubric used for two reviews. The [three-institute verifier](skills/econ-paper-review/references/three-institutes.md) handles current full numerical assessments.
 
 ## Repository layout
 
@@ -175,7 +172,7 @@ His research goal is to build a **mathematical bridge from micro to macro**. How
 - **Production and trade diversion.** A two-market model explains how a supplier can fill an additional export order by expanding output or redirecting existing sales. Spare capacity, supply elasticity, and the demand of other buyers determine the balance. [Market size and industrial significance](https://1economic.ru/lib/127433)
 - **Shock size and duration.** In a co-authored preprint, an event-window approach and a volatility model distinguish the size of market shocks from how long they last. [Differentiated crisis transmission in sanctioned markets](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5943490)
 
-Method edition 1.6 implements the current MK V2.5 language diagnostics. The MK V2.6 creative workflow adds an independent chair to the seven specialists. Replay pinned diagnostic scores using their recorded editions.
+Method edition 1.6 supplies the preserved MK V2.5 weighted worksheet and language diagnostics. The MK V2.6 creative workflow adds an independent chair to the seven specialists. Replay pinned diagnostic scores using their recorded editions.
 
 The Chinese original is `skills/econ-paper-review/references/zh-Hant/evaluation-framework.zh-Hant.md`. Where the English and the Chinese differ, the Chinese text governs.
 

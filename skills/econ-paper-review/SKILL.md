@@ -3,24 +3,25 @@ name: econ-paper-review
 description: Evaluate economics research in read-only mode or coordinate a creative committee using an approved proposition and versioned author guidance for interpretation and authorized writing.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "1.9.1"
+  version: "1.10.0"
   author: "Peiyuan Cai (CPYMSU)"
-  based-on: "MK V2.6 creative committee and MK V2.5 evaluation"
+  based-on: "MK V2.6 creative committee and Research Kingdom three-institute review"
 ---
 
 # Economics paper review
 
-Use method edition 1.6 for current work. Use the version and source recorded in a locked historical review to reproduce it. Read the appropriate framework in full, including sections hidden by tool truncation.
+Use the [Three-Institute workflow](references/three-institutes.md) for current full numerical assessment. For a locked historical review, use its recorded rule edition and source, including method edition 1.6 where applicable.
 
 Assign the technical Agents in the [V1.1 personnel registry](references/personnel-registry.json). Native and portable role instructions incorporate the applicable fictional AI persona, expertise and central question. Give each running Agent its permitted task mode and the exact locked sources. The calibration council's Claude alias serves discipline calibration. Reserve historical specialists for explicitly pinned reviews.
 
 | Request | Mode |
 | --- | --- |
-| Evaluate, score, track readiness, review a revised version, or extract the core proposition | Read-only evaluation (default) |
+| Evaluate, track readiness, review a revised version, or extract the core proposition | Read-only qualitative evaluation (default) |
 | Ask the committee to interpret or jointly review the manuscript | Creative Committee, joint interpretation |
 | Ask to draft, revise, or write the integrated result to a new version | Creative Committee, authorized new-version writing |
 | Establish or apply a subfield or venue profile | Read-only evaluation with discipline calibration |
-| Request an independent assessment by all three institutes | Coordinate through the [Research Kingdom joint workflow](https://github.com/CPYMSU/research-kingdom/blob/v1.6.0/skills/research-kingdom/references/three-institutes.md) |
+| Score a current full work or request all three institutes | [Three-Institute Review](references/three-institutes.md) |
+| Reproduce a locked review | Its original rubric, record and [historical replay](#historical-replay) |
 
 A request to evaluate a revised version applies to the named version and confers evaluation authority. A request to edit or write applies to the creative workflow. Start each mode only when the task calls for it. Stop after its requested deliverable.
 
@@ -32,13 +33,10 @@ Defensive prose is permanently prohibited in manuscript writing, revision and ev
 
 ## Read-only evaluation
 
-1. Identify the work, version, scope and actual evidence read. Record the manuscript path and SHA-256. Read the whole manuscript and necessary appendices for a full review. Render relevant figures, tables and formulas before judging them. Record unexamined evidence as NE or UNKNOWN. Keep the actual verification depth R0–R3.
-2. Identify the approved proposition version and record its file, hash and approval reference. If that version is missing or unclear, extract a candidate with the evidence, mechanism, actual scope and economic takeaway, and present it for author confirmation before a full evaluation. If the user requests only the core proposition, return it and any supported omissions. Report divergence between the manuscript, approved proposition and evidence without editing those records. Give scores only in a scoring task.
-3. Delegate on the [academic framework](references/framework.md). The core proposition reviewer assesses A, D, G and R. The novelty comparator examines the closest literature. The figure reviewer assesses the actual figures. For L/Q/W use the [diagnostic guide](references/language-diagnostics.md) and statement auditor if useful for the requested scope. Optional language scores cover L02–L06. Judge L04 on paragraphs or argument units. Record style observations only when they affect the reader. Use Q-T2 for material ambiguity that remains in context. A detailed audit or independent reader is optional. Give a reader a fresh context and retain the actual evidence if the user requests an independent reader.
-4. Report scores and evidence in [the evaluation report](templates/report.md). Identify where a claim, number or inference fails and its practical consequence. Separate established problems, open questions, and matters of judgment. Do not draft replacement passages, issue a fixed revision queue, launch the creative committee, or edit any manuscript or research artifact under evaluation authority.
-5. If a machine-readable review is useful, copy the relevant templates to a versioned review folder. The normal scorer uses `review.json`, `academic_scores.csv`, and optional `language_scores.csv`. Use `python scripts/score_review.py REVIEW_DIR` from the skill folder. Add `--unit-diagnostics` to examine optional detailed records. The tool reports scores and recorded scientific decisions. L/Q/W, older reader targets, and FR checks are diagnostic material and do not decide current manuscript readiness. Preserve substantive G1–G5 findings and unknowns.
-
-The discipline calibration procedure is in [discipline calibration](references/discipline-calibration.md). Record any approved discipline profile or verified venue requirement separately. Governance and submission records use their own evidence. A score does not grant publication or revision authority.
+1. Lock the manuscript and necessary appendices, permitted evidence and confirmed proposition. Record the source SHA-256 and scope. Follow a concrete result through its mechanism, its supported general meaning and the economic judgment it changes.
+2. Specialists read independently before sharing interpretations. Give the core proposition reviewer the evidence and argument, the novelty comparator the closest original research and the figure reviewer the actual displays. Use the [diagnostic guide](references/language-diagnostics.md) for located L/Q/W findings. Obtain a fresh manuscript-only reading when an independent view of the argument's intelligibility is needed. Preserve failed hypotheses, evidence boundaries and actual R0–R3 verification depth.
+3. Each specialist delivers a reasoned interpretation with source locations, alternatives or gaps and their consequences. Use CP, A, N, V, E and G/R as evidence references. The specialists' current deliverables are qualitative. Current full scoring follows the [Three-Institute workflow](references/three-institutes.md) and the three leads alone assign holistic scores. A specifically requested scoped lead judgment retains its assessed scope and leaves the composite open.
+4. Report findings in [the evaluation report](templates/report.md) under read-only authority. Keep [discipline calibration](references/discipline-calibration.md), venue requirements and governance eligibility separate. Reproduce pinned weighted scores with their original rubric and record.
 
 ## Creative Committee
 
@@ -66,4 +64,6 @@ When the user authorizes writing, the chair's integrated result can be written i
 
 ## Historical replay
 
-Method edition 1.3 and earlier recorded worksheets retain their original outputs, including version-specific L/Q/W, FR and reader checks where applicable. The [v1.4.0 release](https://github.com/CPYMSU/econ-research-evaluation/tree/v1.4.0) preserves its instructions. The `economic-judgment-committee` role and J-V1.1 guide are available for applicable historical work. Use the current committee and separate chair for new joint interpretation.
+Method edition 1.6 and other pinned weighted records retain their original outputs, including version-specific L/Q/W, FR and reader checks where applicable. The [v1.4.0 release](https://github.com/CPYMSU/econ-research-evaluation/tree/v1.4.0) preserves earlier instructions. The `economic-judgment-committee` role and J-V1.1 guide are available for applicable historical work. Use the current committee and separate chair for new joint interpretation.
+
+For a pinned worksheet of the corresponding edition, run `python scripts/score_review.py REVIEW_DIR` from this skill folder. Add `--unit-diagnostics` for applicable detailed records. Current three-institute scores use the companion verifier.

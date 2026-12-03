@@ -10,7 +10,9 @@ Record the standalone core proposition file, exact version, SHA-256 and author a
 
 ## Academic appraisal
 
-Record A/N/V or D/E/C as applicable, with score evidence, NE items, assessed weight, and provisional or total score. Provide the closest literature comparison when considering novelty. Report G1–G5 with specific evidence for PASS and FAIL and identify key UNKNOWN findings. Include verified discipline and venue requirements only as separate statements.
+Summarize each specialist's distinct interpretation and its key evidence, the smallest useful test of a competing account, and which judgment the findings change. Note where interpretation remains open. Report G1–G5 with specific evidence for PASS and FAIL and identify key UNKNOWN findings. Include verified discipline and venue requirements separately.
+
+For a current full scored assessment, use the sealed reports from the [Three-Institute workflow](../references/three-institutes.md). Record each lead's own judgment, score or state, relevant primary-paper comparisons and material disagreement. Show the equal-weight mean when all three scores are assessed, and the scientific status and grade decision alongside it. Reproduce a pinned weighted appraisal only with its original worksheet and edition.
 
 ## Language and argument diagnosis
 

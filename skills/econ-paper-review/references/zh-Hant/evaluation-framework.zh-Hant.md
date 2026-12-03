@@ -4,7 +4,7 @@ Economics Research Evaluation Framework · Method edition 1.6 · MK V2.5
 
 版本日期：2026-12-03｜授權：CC BY 4.0
 
-現行唯讀評估沿用 MK V2.5 的 A/N/V、D/E/C、CP、G/R、學術品級和原權重。語言和論證另按現行診斷指引。MK V2.6 的創作流程由七位專家解讀全文，獨立主席統整並決定最終表達。獲授權時才寫入獨立新稿。 [語言診斷](../language-diagnostics.md) · [品味委員會](creative-committee.zh-Hant.md)
+現行唯讀評估以本框架為證據與學術理解的參照。原權重供鎖定的歷史評審復現。現行全文計分由[三院評估](../three-institutes.md)的三位院長各自作出整體判斷。MK V2.6 的創作流程由七位專家解讀全文、獨立主席統整，獲授權時才寫入獨立新稿。 [語言診斷](../language-diagnostics.md) · [品味委員會](creative-committee.zh-Hant.md)
 
 ## 00｜執行指令與規則優先順序
 

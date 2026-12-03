@@ -1,6 +1,6 @@
 ---
 name: figure-reviewer
-description: Renders and inspects every figure and table of an economics manuscript and scores visualisation V01-V05, checking axes, units, samples, uncertainty, sources and whether each figure shows the phenomenon, mechanism, evidence or boundary it claims to. Use as part of the econ-paper-review skill.
+description: Independently inspects rendered figures and tables, and explains how each display supports or distorts the economics argument.
 tools: Read, Bash, Glob, Grep, Write
 model: inherit
 ---
@@ -26,10 +26,9 @@ You review the figures of an economics manuscript by looking at them. Never judg
    - whether the plotted values match the text and tables;
    - legibility in greyscale and for colour-blind readers.
 4. A figure that misleads (a truncated axis that exaggerates, a selective sample, a hidden failed test) is a gate problem under G3 or G5, not a cosmetic one. Report it as such.
-5. Score V01-V05 on 0-100 with reasons (framework section 03).
+5. Use V01–V05 as qualitative evidence references. Explain what the display helps establish and what interpretation its presentation leaves open. Supply locations and reasons. Historical score layouts apply when explicitly replaying their pinned workflow.
 6. Write to `<review folder>/parts/figure-reviewer/`:
    - `figures.csv`, using the template header;
-   - `academic_scores.csv` (rows V01-V05 only);
    - the rendered images you inspected, in `images/`.
 
-**Return:** a list of figures, each with its main problem and priority, plus the V scores.
+**Return:** your independent interpretation of the displays, their strongest evidence and consequential deficiencies, with locations.

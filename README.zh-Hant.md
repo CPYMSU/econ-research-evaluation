@@ -25,6 +25,8 @@
 
 每篇論文以獨立的核心論點文件保存作者核准的確切版本。現行全文評估和寫作由這份文件開始。論點如需更改，提出新版、證據和改動理由，取得作者明確核准後才採用。 [核心論點流程](skills/econ-paper-review/references/core-proposition.md)
 
+已授權改稿時，主席先建立具版本的評審修訂意見，逐項記錄採納決定、改法及核對方式。撰稿者依該版本修改，並在新稿逐項記錄落點和核對結果。 [評審修訂意見流程](skills/econ-paper-review/references/revision-opinions.md)
+
 摘要、核心論點與引言專家各自形成學術見解，選擇適合的語氣與論述方式。獨立初讀後，可選讀 MK 自有例子及諾獎相關核心論點，學習如何從定理或實證發現提出值得理解的經濟學思想。評估意見可供參考。 [各自的學術判斷與文字風格](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md#各自的學術判斷與文字風格)
 
 ## 三層評估

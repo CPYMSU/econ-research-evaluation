@@ -123,7 +123,7 @@ Ask in plain words, for example:
 
 You can also call the skill directly: `/econ-research-evaluation:econ-paper-review path/to/paper.pdf`.
 
-A full evaluation returns the versioned proposition, academic scores, evidence and substantive issues. A requested committee run records the seven specialist contributions and the separate chair's decision. An authorized writing task can then place the integrated result in a separate manuscript version. The supplied worksheets support optional detailed language diagnosis.
+A full evaluation returns the versioned proposition, academic scores, evidence and substantive issues. A requested committee run records the seven specialist contributions and the separate chair's decision. For an authorized revision, the chair first records the review decisions in a standalone file. The writer follows the adopted and adapted items in a new manuscript version, with a verification result linked to each item's new location. The supplied worksheets support optional detailed language diagnosis. [Reviewer revision opinions](skills/econ-paper-review/references/revision-opinions.md)
 
 ## Other AI tools
 

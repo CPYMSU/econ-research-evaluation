@@ -63,6 +63,12 @@ Check each YES against the locked manuscript. If the evidence cannot be located 
 
 ## 7. 最終稿件成果 · Final manuscript result
 
+For a revision of an existing manuscript, record the standalone reviewer revision-opinions file, version and SHA-256 retained before writing. Verify each adopted or adapted item against the new draft.
+
+| Opinion ID | Location in the new draft | Verification result or reason still open |
+| --- | --- | --- |
+| | | |
+
 Give the integrated expression ready for the requested manuscript scope, or identify what to keep and why. For an abstract, explain the core proposition, the direction and scope of the supported finding, and the economic judgment it changes. Present the result in words by default and give exact numbers in the body, tables or appendix. Record the claim, strongest evidence and scope that guide the rest of the paper. If the author is still reviewing the abstract wording, record what remains to be settled before revising other sections. When writing a new version has been separately authorized, record source and output versions and preserve the source.
 
 Check the report and manuscript-ready prose for detached caveats, especially in the abstract, proposition summary, chapter syntheses and conclusion. State supported findings and implications directly. Give a model implication with its assumptions and an empirical finding within its observed scope. Keep each essential qualification once beside the claim, method or evidence it affects. In the report, identify any consequential gap and the inference it leaves open. Cover other research limits in the methods or discussion.

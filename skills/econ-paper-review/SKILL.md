@@ -3,7 +3,7 @@ name: econ-paper-review
 description: Evaluate economics research in read-only mode or coordinate a creative committee using an approved proposition and versioned author guidance for interpretation and authorized writing.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "1.8.0"
+  version: "1.9.0"
   author: "Peiyuan Cai (CPYMSU)"
   based-on: "MK V2.6 creative committee and MK V2.5 evaluation"
 ---
@@ -60,7 +60,7 @@ When the Turn 2 interpretation synthesizes findings or studies, use the [chair's
 
 If the source-only first context or the two-turn handoff cannot be established, label the result provisional and state the limitation. For every T01–T06 YES, require the manuscript identifier and version, paragraph or sentence location, verbatim excerpt checked against the manuscript, and a reason. On reviewed text, an unsupported YES becomes NO and goes to the chair for targeted-revision triage. Reserve unassessed for material outside the reviewed scope or genuinely unavailable. Deliver the chair's eight-part conclusion, integrated manuscript result, and recommendation. The chair decides the academic response. [Chair's instructions](references/chair/AGENTS.md) · [Committee report](templates/committee-consensus.md)
 
-When the user authorizes writing, the chair's integrated result can be written once into a separate version using the `narrative-writer` role. Check the output against the authorized scope and the original evidence. Use authorial **we** in English drafts and revisions, including single-author abstracts, main text and appendices. Preserve quoted wording and attribution. Preserve original artifacts and actual authorship. Record the source and output versions. A later evaluation, submission, or research redesign is a separate task.
+When the user authorizes writing, the chair's integrated result can be written into a separate version using `narrative-writer` or a composing specialist on a host using the portable role guides. Before revising an existing manuscript, save the chair's evidence-linked decisions in a standalone, versioned [reviewer revision-opinions file](references/revision-opinions.md). Give the writer its exact version and hash, implement adopted and adapted items within scope, and verify each item in the new version. Check the output against the original evidence. Use authorial **we** in English drafts and revisions, including single-author abstracts, main text and appendices. Preserve quoted wording and attribution. Preserve original artifacts and actual authorship. Record the source and output versions. A later evaluation, submission, or research redesign is a separate task.
 
 ## Historical replay
 

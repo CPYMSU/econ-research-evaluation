@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0, 2026-12-04
+
+- Record the chair's review decisions in a standalone, versioned reviewer revision-opinions file before editing an existing manuscript. Bind the exact plan to the writing handoff and verify adopted and adapted items at their locations in the new draft.
+
 ## 1.8.0, 2026-12-04
 
 - Align native and portable Agent assignments with the Research Kingdom V1.1 personnel registry while preserving technical names and historical replay.

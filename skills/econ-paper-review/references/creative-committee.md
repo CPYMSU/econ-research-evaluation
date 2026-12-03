@@ -69,6 +69,8 @@ The chair may propose a reframe or narrower proposition when the evidence calls 
 
 Only an explicitly authorized writing or revision task can place the integrated result in a new version. Record the exact approved proposition version, file hash and approval reference separately from writing authorization. Keep the original manuscript, data, formulas, code, protocols, evaluation records, and submissions intact. Use authorial **we** in all English authorial prose, including single-author abstracts, body and appendices. Preserve quoted text and original attribution.
 
-Create a separately named version from the chair's integrated content and verify that passages, formulas, evidence, citations, tables and figures agree with the authorized scientific scope. Record source and output versions. The author grants the writing authority for the integrated result. End at the requested deliverable. Start a new review or submission only when separately requested.
+Before revising an existing manuscript, the chair settles each consequential review issue in the standalone [reviewer revision-opinions file](revision-opinions.md). Give the writer the locked file and its version and SHA-256. Carry out the adopted and adapted items within the existing authorization. Record each item's output location and verification result in the committee report. Send any material departure back to the chair and retain the previous opinions version if the decision changes.
+
+Create a separately named version from the chair's integrated content and verify that passages, formulas, evidence, citations, tables and figures agree with the authorized scientific scope. Record source and output versions. End at the requested deliverable. Start a new review or submission only when separately requested.
 
 The [portable role guides](../agents/) apply when the host cannot dispatch the plugin's native Agents. [繁體中文](zh-Hant/creative-committee.zh-Hant.md)

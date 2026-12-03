@@ -10,7 +10,7 @@ A manuscript studies a hiring subsidy using business records. Its Table 2 compar
 
 Recover the submitted argument from the manuscript. Compare the exact approved proposition after the independent interpretation when it exists. If the Results section conflates an observed difference with an effect, record the two group trends, the timing gap, the claim and the specific comparison that is missing. Link the gap to the scope of the supported proposition and the affected scientific gate.
 
-For an assigned drafting task, see the [complete seven-sentence proposition and notes](https://github.com/CPYMSU/research-kingdom/blob/v2.0.1/skills/research-kingdom/references/core-proposition-writing-example.md). Study the complete paragraph after recording your own evidential reasoning.
+For an assigned drafting task, see the [complete seven-sentence proposition and notes](https://github.com/CPYMSU/research-kingdom/blob/v2.0.2/skills/research-kingdom/references/core-proposition-writing-example.md). Study the complete paragraph after recording your own evidential reasoning.
 
 ### novelty-comparator
 

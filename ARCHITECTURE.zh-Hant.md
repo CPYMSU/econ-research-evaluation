@@ -124,7 +124,7 @@ flowchart TD
 | 入口 | 實際用途 |
 | --- | --- |
 | [技能入口](skills/econ-paper-review/SKILL.md)與[角色指令](agents/) | 由支援獨立工作階段的宿主依任務調度專家。Claude Code 可載入插件角色，完整評分需另使用 Research Kingdom 的可攜角色與驗證器。 |
-| [Research Kingdom 三院驗證程式](https://github.com/CPYMSU/research-kingdom/blob/v2.0.1/skills/research-kingdom/scripts/institute_review.py) | 準備評估計畫、封存各院報告、檢查記錄，再準備交換。 [可執行命令](https://github.com/CPYMSU/research-kingdom/blob/v2.0.1/skills/research-kingdom/references/three-institutes.md#record-and-verify-a-run) |
+| [Research Kingdom 三院驗證程式](https://github.com/CPYMSU/research-kingdom/blob/v2.0.2/skills/research-kingdom/scripts/institute_review.py) | 準備評估計畫、封存各院報告、檢查記錄，再準備交換。 [可執行命令](https://github.com/CPYMSU/research-kingdom/blob/v2.0.2/skills/research-kingdom/references/three-institutes.md#record-and-verify-a-run) |
 | [學科校準核對程式](skills/econ-paper-review/scripts/discipline_profile.py) | 檢查學科專項尺度及核准記錄，也可以比對兩次評審使用的尺度是否相同。 |
 | [歷史加權評分程式](skills/econ-paper-review/scripts/score_review.py) | 使用原評估記錄及原量表，重現指定版本的歷史加權結果。 |
 

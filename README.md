@@ -153,7 +153,7 @@ Ask in plain words, for example:
 
 You can also call the skill directly: `/econ-research-evaluation:econ-paper-review path/to/paper.pdf`.
 
-A full review returns the read-only reconstruction, proposition status, evidence, three original lead judgments, actual scope, execution and scientific status. Use [Research Kingdom v2.0.1](skills/econ-paper-review/references/three-institutes.md) for current full scoring. A creative committee run records the seven specialist contributions and the separate chair's decision. For an authorized revision, the chair records the review decisions in a standalone file. The writer follows the adopted and adapted items in a new manuscript version, with a verification result linked to each item's new location. [Reviewer revision opinions](skills/econ-paper-review/references/revision-opinions.md)
+A full review returns the read-only reconstruction, proposition status, evidence, three original lead judgments, actual scope, execution and scientific status. Use [Research Kingdom v2.0.2](skills/econ-paper-review/references/three-institutes.md) for current full scoring. A creative committee run records the seven specialist contributions and the separate chair's decision. For an authorized revision, the chair records the review decisions in a standalone file. The writer follows the adopted and adapted items in a new manuscript version, with a verification result linked to each item's new location. [Reviewer revision opinions](skills/econ-paper-review/references/revision-opinions.md)
 
 ## Other AI tools
 

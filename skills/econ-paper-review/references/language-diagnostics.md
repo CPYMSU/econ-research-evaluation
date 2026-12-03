@@ -16,7 +16,7 @@ Use source-linked 0–100 scores in `language_scores.csv` and identify the metho
 
 Use Q to document a specific false, hollow, contradictory, unsupported, unnecessary or unclear statement and its effect on understanding. Use Q-T2 when an ambiguity remains after reading the context and materially changes what the reader takes the claim to mean. Use W to record evidence overreach, omitted findings, missing context or an indispensable qualification. Useful definitions, transitions, examples, negative evidence and meaningful reiteration can help the reader. Material numerical, logical or inferential issues belong under G. Leave genuinely unknown science explicit. Report the finding and its location, scope and consequence.
 
-Record a style issue as an advisory observation when it materially increases reader effort or obscures meaning. Give the location and actual effect on reading. L01 and L07 carry scores only under the earlier editions where those dimensions apply.
+Record a style issue as an advisory observation when it materially increases reader effort or obscures meaning. Give the location and actual effect on reading. In the reviewed text, locate each identified instance of defensive prose and explain its effect on the claim or argument. Identify the evidence and explain the inference whenever the wording conceals a material boundary or competing explanation. Use the [paragraph check](creative-committee.md#direct-expression-and-evidence-limits) for separately authorized editing. L01 and L07 carry scores only under the earlier editions where those dimensions apply.
 
 ## 語言及經濟論證診斷
 

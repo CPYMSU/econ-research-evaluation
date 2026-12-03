@@ -3,7 +3,7 @@ name: econ-paper-review
 description: Evaluate an economics manuscript through the independent Three-Institute workflow or conduct a scoped review, scholarly interpretation, or author-authorized revision.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   author: "Peiyuan Cai (CPYMSU)"
   based-on: "MK V2.6 creative committee and Research Kingdom three-institute review"
 ---
@@ -30,7 +30,7 @@ For read-only evaluation or interpretation, record the [core proposition status]
 
 Use the [seven ordered moves](references/core-proposition.md#seven-sentence-argument) for new and revised propositions and full explanations. Use one sentence per move by default and follow any explicit author or venue format. Quote the exact approved wording when requested. For formal proposition writing, use the [complete examples and independent review handoff](references/core-proposition.md#formal-proposition-writing). Review each sentence's contribution and evidence. Trace the mechanism in step 5, the deeper inference it supports in step 6, and the judgment the reader gains in step 7.
 
-Defensive prose is permanently prohibited in manuscript writing, revision and evaluation reports. State each finding and its economic implication directly. Describe model implications with the assumptions that produce them and empirical findings within the scope of the evidence. In an abstract, core-proposition synthesis, chapter synthesis or conclusion, remove detached generic caveats. Give an essential qualification at the specific claim, method or evidence it changes. In reviews, identify consequential missing evidence and the inference it leaves unresolved. [Direct expression and evidence limits](references/creative-committee.md#direct-expression-and-evidence-limits)
+Apply zero tolerance for defensive prose in manuscript writing, revision and evaluation reports. In an authorized writing assignment, check every assigned paragraph and each edited join before handoff. Turn material conditions and plausible alternatives into supported reasoning at the claim they affect. Remove all remaining boilerplate disclaimers, blanket hedges, defensive contrasts and repetitive caveats. Keep uncertainty and contrary evidence that change the inference. In read-only review, report each identified issue with its location and effect on the argument. [Direct expression and evidence limits](references/creative-committee.md#direct-expression-and-evidence-limits)
 
 ## Scoped read-only evaluation
 
@@ -67,7 +67,7 @@ When the Turn 2 interpretation synthesizes findings or studies, use the [chair's
 
 If the source-only first context or the two-turn handoff cannot be established, label the result provisional and state the limitation. For every T01–T06 YES, require the manuscript identifier and version, paragraph or sentence location, verbatim excerpt checked against the manuscript, and a reason. On reviewed text, an unsupported YES becomes NO and goes to the chair for targeted-revision triage. Reserve unassessed for material outside the reviewed scope or genuinely unavailable. Deliver the chair's eight-part conclusion, integrated manuscript result, and recommendation. The chair decides the academic response. [Chair's instructions](references/chair/AGENTS.md) · [Committee report](templates/committee-consensus.md)
 
-When the user authorizes writing, the chair's integrated result can be written into a separate version using `narrative-writer` or a composing specialist on a host using the portable role guides. Before revising an existing manuscript, save the chair's evidence-linked decisions in a standalone, versioned [reviewer revision-opinions file](references/revision-opinions.md). Give the writer its exact version and hash, implement adopted and adapted items within scope, and verify each item in the new version. Check the output against the original evidence. Use authorial **we** in English drafts and revisions, including single-author abstracts, main text and appendices. Preserve quoted wording and attribution. Preserve original artifacts and actual authorship. Record the source and output versions. A later evaluation, submission, or research redesign is a separate task.
+When the user authorizes writing, the chair's integrated result can be written into a separate version using `narrative-writer` or a composing specialist on a host using the portable role guides. Before revising an existing manuscript, save the chair's evidence-linked decisions in a standalone, versioned [reviewer revision-opinions file](references/revision-opinions.md). Give the writer its exact version and hash, the assigned blocks and the [paragraph check](references/creative-committee.md#direct-expression-and-evidence-limits). Implement adopted and adapted items within scope. Verify each item against the original evidence and check the edited joins in the new version. Use authorial **we** in English drafts and revisions, including single-author abstracts, main text and appendices. Preserve quoted wording and attribution. Preserve original artifacts and actual authorship. Record the source and output versions. A later evaluation, submission, or research redesign is a separate task.
 
 ## Historical replay
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.2, 2026-12-04
+
+- Require a zero-tolerance paragraph check before authorized writing handoff and again after the chair integrates the draft.
+- Convert material qualifications into evidence-linked conditions and implications, and remove empty defensive wording from writing and review reports.
+- Pin current whole-manuscript review to Research Kingdom v2.0.2.
+
 ## 2.0.1, 2026-12-04
 
 - Use the shared Research Kingdom v2.0.1 route for current whole-manuscript reviews.

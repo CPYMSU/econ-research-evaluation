@@ -1,20 +1,22 @@
 # Economics Research Evaluation Framework
 
-**Which claims can your evidence support?**
+**What does your paper establish about the economy?**
 
-An agent skill for read-only evaluation of economics work and a separate creative committee with seven specialists and an independent chair. Both workflows assess claims against evidence and show how the research adds to existing knowledge.
+An agent skill for peer review and scholarly editing of economics papers and doctoral theses. A full review starts from the author's approved core proposition. Reviewers trace model results to the assumptions that produce them. For empirical results, they distinguish what the data show from what the research design can establish.
 
-An author requirements liaison prepares the versioned guidance for each committee run. The chair receives it after the manuscript-only first reading and records how the result addresses the author's requirements. [Author brief](skills/econ-paper-review/references/author-brief.md)
+A read-only review connects each finding to the relevant passage and evidence, then explains which conclusion it affects. The report records the manuscript version, rubric edition and exact proposition version, so you can compare reviews as the draft changes.
+
+For editorial work, seven specialists read the draft independently. The coordinator saves the chair's manuscript-only first reading before sharing the specialists' findings. The author requirements liaison turns your feedback into actions with owners and checks in a versioned brief for you to confirm. The chair records how the committee handled your requirements, and an authorized revision produces a separate draft. [Author brief](skills/econ-paper-review/references/author-brief.md)
 
 Developed by Peiyuan Cai, an economics researcher at RUDN University. [Author and research](#author-and-research)
 
-| When to use it | What the reviewer returns |
+| When to use it | What you receive |
 | --- | --- |
 | Check a causal claim in an empirical economics paper | The claim, its evidence type and the inference the design supports |
 | Compare your contribution with the closest literature | The closest work examined, what your paper adds, and the limits of the comparison |
-| Review a journal submission or thesis | A core proposition, rubric scores, evidence scope and the most consequential findings in `report.md` |
+| Review a journal submission or doctoral thesis | The approved core proposition, evidence scope and consequential findings in `report.md`, with rubric scores when requested |
 | Calibrate for a specialty or defence | A source-backed 0–5 discipline rubric and a separate checklist for the institution or venue |
-| Ask for a joint interpretation or authorized new version | A unified core proposition and the independent chair's integrated treatment |
+| Ask for a joint interpretation or authorize a revision | The chair's synthesis of specialist readings and a new draft when authorized |
 
 > Review the Results section of `paper.pdf`. Which claims imply causality, and what can the study design actually establish?
 

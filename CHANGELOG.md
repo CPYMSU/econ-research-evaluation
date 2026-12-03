@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1, 2026-12-04
+
+- Use the shared Research Kingdom v2.0.1 route for current whole-manuscript reviews.
+- Preserve seven ordered proposition moves with one sentence per move by default and follow explicit author and venue format requirements.
+- Align the complete worked-example handoff and check whether the evidence supports each inference about outcomes and feasible alternatives.
+
 ## 2.0.0, 2026-12-04
 
 - Align the Skill and Claude plugin release with Research Kingdom v2.0.0, including the three-institute verifier and core-proposition references.

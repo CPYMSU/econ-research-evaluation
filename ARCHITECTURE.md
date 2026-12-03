@@ -118,7 +118,7 @@ The common record lets the same finding travel from review to an editorial decis
 | Researcher asks for | Workflow and output |
 | --- | --- |
 | “Can my design support this causal claim?” | Use the [economics skill](skills/econ-paper-review/SKILL.md) for a scoped read-only assessment. Return the claim, source locations and the strongest inference the design supports. |
-| “Evaluate the entire paper.” | Use the [three-institute procedure](skills/econ-paper-review/references/three-institutes.md) with the installed Research Kingdom verifier or a verified v2.0.0 checkout. Return the three judgments, execution and scientific status, and the mean when three supported numeric assessments share one scope. |
+| “Evaluate the entire paper.” | Use the [three-institute procedure](skills/econ-paper-review/references/three-institutes.md) with the installed Research Kingdom verifier or a verified v2.0.1 checkout. Return the three judgments, execution and scientific status, and the mean when three supported numeric assessments share one scope. |
 | “Help us express the mechanism more clearly.” | Use the [Creative Committee](skills/econ-paper-review/references/creative-committee.md) to obtain an integrated interpretation. With author authorization and versioned decisions, issue a separate revised draft. |
 | “Review this thesis for a particular field or committee.” | Use [discipline calibration](skills/econ-paper-review/references/discipline-calibration.md) for field fit and separately record the venue requirements and readiness findings. |
 
@@ -135,7 +135,7 @@ A host needs separate fresh agent contexts to record genuinely independent readi
 | Entry point | Who uses it and what happens |
 | --- | --- |
 | [`econ-paper-review/SKILL.md`](skills/econ-paper-review/SKILL.md) and [`agents/`](agents/) | The host loads the skill and actually dispatches the applicable review, committee or calibration roles. |
-| [Research Kingdom `institute_review.py`](https://github.com/CPYMSU/research-kingdom/blob/v2.0.0/skills/research-kingdom/scripts/institute_review.py) | The coordinator plans, seals and checks the full assessment records and prepares an exchange when the participant records support it. [Example commands](https://github.com/CPYMSU/research-kingdom/blob/v2.0.0/skills/research-kingdom/references/three-institutes.md#record-and-verify-a-run) |
+| [Research Kingdom `institute_review.py`](https://github.com/CPYMSU/research-kingdom/blob/v2.0.1/skills/research-kingdom/scripts/institute_review.py) | The coordinator plans, seals and checks the full assessment records and prepares an exchange when the participant records support it. [Example commands](https://github.com/CPYMSU/research-kingdom/blob/v2.0.1/skills/research-kingdom/references/three-institutes.md#record-and-verify-a-run) |
 | [`discipline_profile.py`](skills/econ-paper-review/scripts/discipline_profile.py) | The coordinator checks a discipline profile and its approval, or compares the profile used in two reviews. |
 | [`score_review.py`](skills/econ-paper-review/scripts/score_review.py) | The coordinator reproduces a pinned historical weighted worksheet from its original rubric and recorded input. |
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.2, 2026-12-04
+
+- Add bilingual institutional and Agent organization diagrams. Show the three shared scoring leads, the native Claude Code review and calibration roles, and how the Creative Committee hands an authorized revision to the writer.
+
 ## 1.10.1, 2026-12-04
 
 - Add an architecture diagram to the project overview and publish detailed English and Traditional Chinese architecture guides. Document the economics roles, Research Kingdom integration, evidence and score handoffs, author authority, and the requirements for real independent Agent sessions.

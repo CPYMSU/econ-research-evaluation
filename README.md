@@ -4,7 +4,7 @@
 
 An agent skill for peer review and scholarly editing of economics papers and doctoral theses. It traces each result to the model assumptions or empirical design that support it, then asks how actors’ choices, constraints and interactions produce the outcome.
 
-[Architecture and design rationale](ARCHITECTURE.md) · [Install](#install-in-claude-code) · [Traditional Chinese](README.zh-Hant.md)
+[Architecture and design rationale](ARCHITECTURE.md) · [Institutes and Agents](#institutes-and-agents) · [Install](#install-in-claude-code) · [Traditional Chinese](README.zh-Hant.md)
 
 Developed by Peiyuan Cai, an economics researcher at RUDN University. [Author and research](#author-and-research)
 
@@ -23,6 +23,22 @@ flowchart TD
 ```
 
 A qualitative review can end with located findings. For a full score, the shared [Research Kingdom workflow](skills/econ-paper-review/references/three-institutes.md) records each lead’s independent judgment. For editorial work, the committee integrates specialist readings and the author’s requirements. Authorized revisions link the chair’s decisions to passages and checks in a separate draft. This lets an author see which inference changed and which evidence led to the change. [Architecture](ARCHITECTURE.md)
+
+## Institutes and Agents
+
+```mermaid
+flowchart TD
+    A["Author<br/>Approves the proposition and authorizes revisions"]
+    A --> P["Economics plugin"]
+    A --> R["Research Kingdom<br/>Shared full-work scoring"]
+    P --> Q["Qualitative review and field calibration"]
+    P --> T["Creative Committee<br/>Chair, seven experts and author liaison"]
+    R --> S["Scientific Assessment<br/>Edmund Lu"]
+    R --> U["Scholarly Taste<br/>Alexander Gu"]
+    R --> K["Research Advancement<br/>Benjamin Meng"]
+```
+
+The economics plugin provides the Claude Code roles for qualitative work and manuscript development. Each of the three Research Kingdom leads owns one holistic score in a full-work assessment. The names in the chart are fictional AI role identities. [Detailed Agent charts and permissions](ARCHITECTURE.md#institution-and-agent-structure)
 
 | When to use it | What you receive |
 | --- | --- |

@@ -10,6 +10,65 @@ An economics review should let the author retrace the path from an observation o
 
 **Research Kingdom supplies the shared full-scoring workflow.** The scientific assessment, scholarly taste and research advancement leads each make a whole-work judgment. The economics plugin retains its own qualitative review, calibration and creative committee workflows. A scoped review can finish when the question and its supporting evidence have been addressed. [Three-Institute Review for economics](skills/econ-paper-review/references/three-institutes.md) · [Research Kingdom architecture](https://github.com/CPYMSU/research-kingdom/blob/main/ARCHITECTURE.md)
 
+## Institution and Agent structure
+
+### Shared institutes for whole-work scoring
+
+```mermaid
+flowchart TD
+    C["One locked manuscript, approved proposition and evidence"]
+    C --> A["Scientific Assessment<br/>Edmund Lu · research_council"]
+    C --> T["Scholarly Taste<br/>Alexander Gu · research_creative_chair"]
+    C --> O["Research Advancement<br/>Benjamin Meng · research_quality_lead"]
+    A -->|"Sealed judgment"| R["Joint report<br/>Three judgments and scientific status"]
+    T -->|"Sealed judgment"| R
+    O -->|"Sealed judgment"| R
+```
+
+The arrows trace inputs and reports. The three institutes work independently on the same locked version. The coordinator withholds the approved proposition file and supporting evidence packet from each lead's first read, then records the handoff before scoring. Each lead scores within their own remit. The names denote fictional AI role identities. [Personnel registry](skills/econ-paper-review/references/personnel-registry.json) · [Scoring and dispatch rules](skills/econ-paper-review/references/three-institutes.md)
+
+### Native Claude Code review and calibration roles
+
+```mermaid
+flowchart TD
+    R["econ-paper-review"]
+    R --> Q["Scoped read-only review"]
+    Q --> E["Evidence and novelty<br/>core-proposition-reviewer · novelty-comparator"]
+    Q --> F["Displays and statements<br/>figure-reviewer · statement-auditor"]
+    Q --> G["Optional fresh reader<br/>independent-reader"]
+    R --> D["Discipline calibration"]
+    D --> P["research-discipline<br/>Proposes a field profile"]
+    P --> V["discipline-calibration-council<br/>Independently reviews the profile"]
+    V --> A["Owner decides whether to adopt the profile"]
+    R --> H["Pinned historical review"]
+    H --> J["economic-judgment-committee<br/>final-manuscript-reviewer"]
+```
+
+Select the reviewers appropriate to the evidence and scope. The calibration council's Claude alias serves the field-profile workflow. The separate `research_council` mandate serves full three-institute scoring. [Native Agent files](agents/) · [Role aliases and authority](skills/econ-paper-review/references/personnel-registry.json)
+
+### Native Creative Committee and revision roles
+
+```mermaid
+flowchart TD
+    M["Locked manuscript"]
+    M --> C["creative-chair<br/>Turn 1 with the manuscript alone"]
+    M --> S["Seven specialists read independently"]
+    S --> P["Proposition and exposition<br/>creative-core · creative-abstract · creative-introduction"]
+    S --> E["Mechanism and evidence<br/>creative-theory · creative-model · creative-data"]
+    S --> B["Implications<br/>creative-conclusion"]
+    A["Author"] --> L["author-requirements-liaison<br/>Versioned author brief"]
+    C --> H["Same creative-chair<br/>Turn 2 and integrated interpretation"]
+    P --> H
+    E --> H
+    B --> H
+    L --> H
+    A -->|"Separate writing authorization"| V["Authorized revision"]
+    H -->|"Versioned revision opinions"| V
+    V --> W["narrative-writer or composing specialist<br/>Separate new draft"]
+```
+
+The specialists and liaison hand their retained findings to the Chair after the independent first read. The Chair integrates the argument and records which revisions to pursue. The author decides the exact core proposition and whether to authorize the writing. [Committee roles and handoffs](skills/econ-paper-review/references/creative-committee.md) · [Revision records](skills/econ-paper-review/references/revision-opinions.md)
+
 ## Workflow and handoffs
 
 ```mermaid

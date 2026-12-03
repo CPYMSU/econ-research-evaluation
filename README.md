@@ -24,6 +24,8 @@ flowchart TD
 
 A qualitative review can end with located findings. For a full score, the shared [Research Kingdom workflow](skills/econ-paper-review/references/three-institutes.md) records each lead’s independent judgment. For editorial work, the committee integrates specialist readings and the author’s requirements. Authorized revisions link the chair’s decisions to passages and checks in a separate draft. This lets an author see which inference changed and which evidence led to the change. [Architecture](ARCHITECTURE.md)
 
+Read a score with its field, research design, claims and evidence requirements. Numerical comparisons require equivalent claims, review coverage and protocols. A theoretical proof can answer a mathematical proposition. A causal assertion requires evidence that identifies the effect. A separately scored peer benchmark is available by request when the required comparison records can be verified. [Score scope and optional benchmark](skills/econ-paper-review/references/three-institutes.md)
+
 ## Institutes and Agents
 
 ```mermaid
@@ -33,9 +35,9 @@ flowchart TD
     A --> R["Research Kingdom<br/>Shared full-work scoring"]
     P --> Q["Qualitative review and field calibration"]
     P --> T["Creative Committee<br/>Chair, seven experts and author liaison"]
-    R --> S["Scientific Assessment<br/>Edmund Lu"]
-    R --> U["Scholarly Taste<br/>Alexander Gu"]
-    R --> K["Research Advancement<br/>Benjamin Meng"]
+    R --> S["Scientific Assessment<br/>Prof. Dr. Edmund Lu"]
+    R --> U["Scholarly Taste<br/>Prof. Dr. Alexander Gu"]
+    R --> K["Research Advancement<br/>Prof. Dr. Benjamin Meng"]
 ```
 
 The economics plugin provides the Claude Code roles for qualitative work and manuscript development. Each of the three Research Kingdom leads owns one holistic score in a full-work assessment. The names in the chart are fictional AI role identities. [Detailed Agent charts and permissions](ARCHITECTURE.md#institution-and-agent-structure)
@@ -150,7 +152,7 @@ Ask in plain words, for example:
 
 You can also call the skill directly: `/econ-research-evaluation:econ-paper-review path/to/paper.pdf`.
 
-A full review returns the versioned proposition, evidence and substantive findings. Use [Research Kingdom v1.8.0](skills/econ-paper-review/references/three-institutes.md) for current full scoring. A creative committee run records the seven specialist contributions and the separate chair's decision. For an authorized revision, the chair records the review decisions in a standalone file. The writer follows the adopted and adapted items in a new manuscript version, with a verification result linked to each item's new location. [Reviewer revision opinions](skills/econ-paper-review/references/revision-opinions.md)
+A full review returns the versioned proposition, evidence and substantive findings. Use [Research Kingdom v1.9.0](skills/econ-paper-review/references/three-institutes.md) for current scoped full scoring. A creative committee run records the seven specialist contributions and the separate chair's decision. For an authorized revision, the chair records the review decisions in a standalone file. The writer follows the adopted and adapted items in a new manuscript version, with a verification result linked to each item's new location. [Reviewer revision opinions](skills/econ-paper-review/references/revision-opinions.md)
 
 ## Other AI tools
 

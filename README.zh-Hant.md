@@ -6,6 +6,8 @@
 
 品味院從人的處境出發，解釋資訊、預期與可行選擇如何形成不同決策，以及決策如何影響其他人的成本、利益與風險。各專家以原技術角色提交獨立解讀、證據位置與分歧。三位院長獨立初讀，聽取各自院內意見，對照最接近的原始研究和相關領域的優秀原作後各自給分。報告列出三個分數，三院均完成評估時才計等權平均。實質科學問題未通過或待查時暫緩定品。 [人事名冊](skills/econ-paper-review/references/personnel-registry.json) · [三院流程](skills/econ-paper-review/references/three-institutes.md)
 
+分數須附上專業領域、研究設計、主張及證據要求。只有評審規則、範圍和研究要求實質相當的作品，才適合比較數字。主張不可缺少的證據尚未核驗時，完整分數留空。想另外評一篇同類論文，可主動提出要求。 [分數的適用範圍](skills/econ-paper-review/references/zh-Hant/evaluation-framework.zh-Hant.md#現行三院分數的適用範圍)
+
 ## 機構與 Agent
 
 ```mermaid
@@ -15,9 +17,9 @@ flowchart TD
     A --> R["Research Kingdom<br/>共用的全文評分流程"]
     P --> Q["定性評審與學科校準"]
     P --> T["學術品味委員會<br/>主席、七位專家和作者聯絡官"]
-    R --> S["學術評估院<br/>陸衡"]
-    R --> U["學術品味院<br/>顧觀瀾"]
-    R --> K["科研成果院<br/>孟知衡"]
+    R --> S["學術評估院<br/>Prof. Dr. Edmund Lu"]
+    R --> U["學術品味院<br/>Prof. Dr. Alexander Gu"]
+    R --> K["科研成果院<br/>Prof. Dr. Benjamin Meng"]
 ```
 
 定性評審和稿件解讀可使用插件的 Claude Code 角色。完整評分由 Research Kingdom 三位院長各自出具一項整體分數。圖中姓名為虛擬 AI 角色。 [詳細 Agent 分工圖及權限](ARCHITECTURE.zh-Hant.md#機構與-agent-分工)

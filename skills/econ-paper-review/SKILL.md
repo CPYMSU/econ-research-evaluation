@@ -3,16 +3,16 @@ name: econ-paper-review
 description: Evaluate economics research in read-only mode or coordinate a creative committee using an approved proposition and versioned author guidance for interpretation and authorized writing.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "1.10.2"
+  version: "1.11.0"
   author: "Peiyuan Cai (CPYMSU)"
   based-on: "MK V2.6 creative committee and Research Kingdom three-institute review"
 ---
 
 # Economics paper review
 
-Use the [Three-Institute workflow](references/three-institutes.md) for current full numerical assessment. For a locked historical review, use its recorded rule edition and source, including method edition 1.6 where applicable.
+Use the [Three-Institute workflow](references/three-institutes.md) for current full numerical assessment. Establish the field, research design, claimed contribution and required evidence before assigning scores. Present scores within that comparison scope and add a separately scored benchmark only when the user requests one. For a locked historical review, use its recorded rule edition and source, including method edition 1.6 where applicable.
 
-Assign the technical Agents in the [V1.1 personnel registry](references/personnel-registry.json). Native and portable role instructions incorporate the applicable fictional AI persona, expertise and central question. Give each running Agent its permitted task mode and the exact locked sources. The calibration council's Claude alias serves discipline calibration. Reserve historical specialists for explicitly pinned reviews.
+Assign the technical Agents in the [V1.1 personnel registry](references/personnel-registry.json). Native and portable role instructions incorporate the applicable fictional AI persona, expertise and central question. Give each running Agent its permitted task mode and the exact locked sources. Each role links to a [worked example](references/role-examples.md) for use after its independent first-reading or interpretation requirement. The calibration council's Claude alias serves discipline calibration. Reserve historical specialists for explicitly pinned reviews.
 
 | Request | Mode |
 | --- | --- |
@@ -21,6 +21,7 @@ Assign the technical Agents in the [V1.1 personnel registry](references/personne
 | Ask to draft, revise, or write the integrated result to a new version | Creative Committee, authorized new-version writing |
 | Establish or apply a subfield or venue profile | Read-only evaluation with discipline calibration |
 | Score a current full work or request all three institutes | [Three-Institute Review](references/three-institutes.md) |
+| Request a scored comparison with a comparable paper | [Optional scored benchmark](references/three-institutes.md#optional-scored-benchmark) |
 | Reproduce a locked review | Its original rubric, record and [historical replay](#historical-replay) |
 
 A request to evaluate a revised version applies to the named version and confers evaluation authority. A request to edit or write applies to the creative workflow. Start each mode only when the task calls for it. Stop after its requested deliverable.
@@ -35,7 +36,7 @@ Defensive prose is permanently prohibited in manuscript writing, revision and ev
 
 1. Lock the manuscript and necessary appendices, permitted evidence and confirmed proposition. Record the source SHA-256 and scope. Follow a concrete result through its mechanism, its supported general meaning and the economic judgment it changes.
 2. Specialists read independently before sharing interpretations. Give the core proposition reviewer the evidence and argument, the novelty comparator the closest original research and the figure reviewer the actual displays. Use the [diagnostic guide](references/language-diagnostics.md) for located L/Q/W findings. Obtain a fresh manuscript-only reading when an independent view of the argument's intelligibility is needed. Preserve failed hypotheses, evidence boundaries and actual R0–R3 verification depth.
-3. Each specialist delivers a reasoned interpretation with source locations, alternatives or gaps and their consequences. Use CP, A, N, V, E and G/R as evidence references. The specialists' current deliverables are qualitative. Current full scoring follows the [Three-Institute workflow](references/three-institutes.md) and the three leads alone assign holistic scores. A specifically requested scoped lead judgment retains its assessed scope and leaves the composite open.
+3. Each specialist delivers a reasoned interpretation with source locations, alternatives or gaps and their consequences. Use CP, A, N, V, E and G/R as evidence references. Identify methods or checks irrelevant to the claim and evidence indispensable to it. A gap in indispensable evidence leaves full scoring open. The specialists' current deliverables are qualitative. Current full scoring follows the [Three-Institute workflow](references/three-institutes.md) and the three leads alone assign holistic scores. A specifically requested scoped lead judgment retains its assessed scope and leaves the composite open.
 4. Report findings in [the evaluation report](templates/report.md) under read-only authority. Keep [discipline calibration](references/discipline-calibration.md), venue requirements and governance eligibility separate. Reproduce pinned weighted scores with their original rubric and record.
 
 ## Creative Committee

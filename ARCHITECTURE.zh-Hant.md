@@ -10,6 +10,8 @@
 
 **Research Kingdom 提供完整數值評估的共同流程。** 學術評估院、學術品味院和科研成果院分別判斷證據、思想及表達、對既有知識的貢獻。經濟學插件自身可以完成定性評估、學科校準及委員會工作。要評估摘要能否傳達主要機制，或確認某一項結果能否支持因果主張，可以使用相應的定向流程。 [經濟學三院流程](skills/econ-paper-review/references/three-institutes.md) · [Research Kingdom 完整架構](https://github.com/CPYMSU/research-kingdom/blob/main/ARCHITECTURE.zh-Hant.md)
 
+完整分數綁定主張及研究設計。即使研究同一個市場，均衡命題的證明與政策效果的估計，也各有其必要證據。必要證據缺失時，保留有證據支撐的較窄判斷，完整分數留空。文獻通常用來核對已知結論及新貢獻。另找一篇同類論文做完整的數字對照，需使用者提出並確認兩篇的評審紀錄可比。 [分數的適用範圍](skills/econ-paper-review/references/zh-Hant/evaluation-framework.zh-Hant.md#現行三院分數的適用範圍)
+
 ## 機構與 Agent 分工
 
 ### 全文評分共用的三院
@@ -17,9 +19,9 @@
 ```mermaid
 flowchart TD
     C["同一版鎖定稿件、核准的核心論點與證據"]
-    C --> A["學術評估院<br/>陸衡 · research_council"]
-    C --> T["學術品味院<br/>顧觀瀾 · research_creative_chair"]
-    C --> O["科研成果院<br/>孟知衡 · research_quality_lead"]
+    C --> A["學術評估院<br/>Prof. Dr. Edmund Lu · research_council"]
+    C --> T["學術品味院<br/>Prof. Dr. Alexander Gu · research_creative_chair"]
+    C --> O["科研成果院<br/>Prof. Dr. Benjamin Meng · research_quality_lead"]
     A -->|"封存定論"| R["聯席報告<br/>三院判斷與科學狀態"]
     T -->|"封存定論"| R
     O -->|"封存定論"| R
@@ -33,15 +35,15 @@ flowchart TD
 flowchart TD
     R["econ-paper-review"]
     R --> Q["指定範圍的唯讀評審"]
-    Q --> E["證據與原創性<br/>core-proposition-reviewer · novelty-comparator"]
-    Q --> F["圖表與學術表述<br/>figure-reviewer · statement-auditor"]
-    Q --> G["按需安排獨立讀者<br/>independent-reader"]
+    Q --> E["證據與原創性<br/>Prof. Dr. Richard He · core-proposition-reviewer<br/>Prof. Dr. Julian Zhou · novelty-comparator"]
+    Q --> F["圖表與學術表述<br/>Dr. Clara Lin · figure-reviewer<br/>Dr. Eleanor Ye · statement-auditor"]
+    Q --> G["按需安排獨立讀者<br/>Dr. Sophie Tang · independent-reader"]
     R --> D["學科校準"]
-    D --> P["research-discipline<br/>起草學科尺度"]
-    P --> V["discipline-calibration-council<br/>獨立核查學科尺度"]
+    D --> P["Prof. Dr. Felix Han · research-discipline<br/>起草學科尺度"]
+    P --> V["Prof. Dr. Edmund Lu · discipline-calibration-council<br/>獨立核查學科尺度"]
     V --> A["擁有者決定是否採用"]
     R --> H["重現已鎖定的歷史評審"]
-    H --> J["economic-judgment-committee<br/>final-manuscript-reviewer"]
+    H --> J["Prof. Dr. Martin Wen · economic-judgment-committee<br/>Dr. Peter Cheng · final-manuscript-reviewer"]
 ```
 
 協調員按當前證據與範圍選擇適用角色。Claude 插件的校準議會別名用於審查學科尺度。完整三院評分使用另行分派的 `research_council` 院長職責。 [原生 Agent 定義](agents/) · [技術別名與權限](skills/econ-paper-review/references/personnel-registry.json)
@@ -51,20 +53,20 @@ flowchart TD
 ```mermaid
 flowchart TD
     M["鎖定稿件"]
-    M --> C["creative-chair<br/>第一輪只讀稿件"]
+    M --> C["Prof. Dr. Alexander Gu · creative-chair<br/>第一輪只讀稿件"]
     M --> S["七位專家各自解讀"]
-    S --> P["論點及表達<br/>creative-core · creative-abstract · creative-introduction"]
-    S --> E["機制與證據<br/>creative-theory · creative-model · creative-data"]
-    S --> B["推論與意義<br/>creative-conclusion"]
-    A["作者"] --> L["author-requirements-liaison<br/>版本化的作者指導文件"]
-    C --> H["同一位 creative-chair<br/>第二輪統整學術解讀"]
+    S --> P["論點及表達<br/>Prof. Dr. Theodore Xie · creative-core<br/>Prof. Dr. Elizabeth Song · creative-abstract<br/>Prof. Dr. Nicholas Xiao · creative-introduction"]
+    S --> E["機制與證據<br/>Prof. Dr. Leonard Liang · creative-theory<br/>Prof. Dr. Felix He · creative-model<br/>Dr. Daniel Fang · creative-data"]
+    S --> B["推論與意義<br/>Prof. Dr. Samuel Zhang · creative-conclusion"]
+    A["作者"] --> L["Dr. Vivian Bai · author-requirements-liaison<br/>版本化的作者指導文件"]
+    C --> H["同一位 Prof. Dr. Alexander Gu · creative-chair<br/>第二輪統整學術解讀"]
     P --> H
     E --> H
     B --> H
     L --> H
     A -->|"另行授權寫作"| V["經授權的修訂"]
     H -->|"版本化的評審修訂意見"| V
-    V --> W["narrative-writer 或適用的撰稿專家<br/>另存新稿"]
+    V --> W["Dr. Arthur Liu · narrative-writer 或適用的撰稿專家<br/>另存新稿"]
 ```
 
 專家及聯絡官的紀錄在主席完成獨立首讀後交接。主席統整論證並記錄建議採用的修改。作者確認核心論點的確切版本，並決定是否授權寫作。 [委員會繁中規則](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md) · [修訂記錄](skills/econ-paper-review/references/revision-opinions.md)
@@ -120,7 +122,7 @@ flowchart TD
 | 入口 | 實際用途 |
 | --- | --- |
 | [技能入口](skills/econ-paper-review/SKILL.md)與[角色指令](agents/) | 由支援獨立工作階段的宿主依任務調度專家。Claude Code 可載入插件角色，完整評分需另使用 Research Kingdom 的可攜角色與驗證器。 |
-| [Research Kingdom 三院驗證程式](https://github.com/CPYMSU/research-kingdom/blob/v1.8.0/skills/research-kingdom/scripts/institute_review.py) | 準備評估計畫、封存各院報告、檢查記錄，再準備交換。 [可執行命令](https://github.com/CPYMSU/research-kingdom/blob/v1.8.0/skills/research-kingdom/references/three-institutes.md#record-and-verify-a-run) |
+| [Research Kingdom 三院驗證程式](https://github.com/CPYMSU/research-kingdom/blob/v1.9.0/skills/research-kingdom/scripts/institute_review.py) | 準備評估計畫、封存各院報告、檢查記錄，再準備交換。 [可執行命令](https://github.com/CPYMSU/research-kingdom/blob/v1.9.0/skills/research-kingdom/references/three-institutes.md#record-and-verify-a-run) |
 | [學科校準核對程式](skills/econ-paper-review/scripts/discipline_profile.py) | 檢查學科專項尺度及核准記錄，也可以比對兩次評審使用的尺度是否相同。 |
 | [歷史加權評分程式](skills/econ-paper-review/scripts/score_review.py) | 使用原評估記錄及原量表，重現指定版本的歷史加權結果。 |
 

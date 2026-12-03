@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.0, 2026-12-04
+
+- Use Research Kingdom v1.9.0 for current full scoring. Bind scores to a comparison scope and require explicit findings on indispensable evidence.
+- Separate out-of-scope checks from missing evidence. Use matched primary comparators for full scoring and offer a separately scored peer benchmark only on request and with verified comparable reviews.
+- Use the canonical English names and academic titles of fictional AI personas in the institutional and Agent charts. Link each native and portable Agent to a task-specific worked example for use after any independent first reading.
+
 ## 1.10.2, 2026-12-04
 
 - Add bilingual institutional and Agent organization diagrams. Show the three shared scoring leads, the native Claude Code review and calibration roles, and how the Creative Committee hands an authorized revision to the writer.

@@ -17,9 +17,9 @@ An economics review should let the author retrace the path from an observation o
 ```mermaid
 flowchart TD
     C["One locked manuscript, approved proposition and evidence"]
-    C --> A["Scientific Assessment<br/>Edmund Lu · research_council"]
-    C --> T["Scholarly Taste<br/>Alexander Gu · research_creative_chair"]
-    C --> O["Research Advancement<br/>Benjamin Meng · research_quality_lead"]
+    C --> A["Scientific Assessment<br/>Prof. Dr. Edmund Lu · research_council"]
+    C --> T["Scholarly Taste<br/>Prof. Dr. Alexander Gu · research_creative_chair"]
+    C --> O["Research Advancement<br/>Prof. Dr. Benjamin Meng · research_quality_lead"]
     A -->|"Sealed judgment"| R["Joint report<br/>Three judgments and scientific status"]
     T -->|"Sealed judgment"| R
     O -->|"Sealed judgment"| R
@@ -33,15 +33,15 @@ The arrows trace inputs and reports. The three institutes work independently on 
 flowchart TD
     R["econ-paper-review"]
     R --> Q["Scoped read-only review"]
-    Q --> E["Evidence and novelty<br/>core-proposition-reviewer · novelty-comparator"]
-    Q --> F["Displays and statements<br/>figure-reviewer · statement-auditor"]
-    Q --> G["Optional fresh reader<br/>independent-reader"]
+    Q --> E["Evidence and novelty<br/>Prof. Dr. Richard He · core-proposition-reviewer<br/>Prof. Dr. Julian Zhou · novelty-comparator"]
+    Q --> F["Displays and statements<br/>Dr. Clara Lin · figure-reviewer<br/>Dr. Eleanor Ye · statement-auditor"]
+    Q --> G["Optional fresh reader<br/>Dr. Sophie Tang · independent-reader"]
     R --> D["Discipline calibration"]
-    D --> P["research-discipline<br/>Proposes a field profile"]
-    P --> V["discipline-calibration-council<br/>Independently reviews the profile"]
+    D --> P["Prof. Dr. Felix Han · research-discipline<br/>Proposes a field profile"]
+    P --> V["Prof. Dr. Edmund Lu · discipline-calibration-council<br/>Independently reviews the profile"]
     V --> A["Owner decides whether to adopt the profile"]
     R --> H["Pinned historical review"]
-    H --> J["economic-judgment-committee<br/>final-manuscript-reviewer"]
+    H --> J["Prof. Dr. Martin Wen · economic-judgment-committee<br/>Dr. Peter Cheng · final-manuscript-reviewer"]
 ```
 
 Select the reviewers appropriate to the evidence and scope. The calibration council's Claude alias serves the field-profile workflow. The separate `research_council` mandate serves full three-institute scoring. [Native Agent files](agents/) · [Role aliases and authority](skills/econ-paper-review/references/personnel-registry.json)
@@ -51,20 +51,20 @@ Select the reviewers appropriate to the evidence and scope. The calibration coun
 ```mermaid
 flowchart TD
     M["Locked manuscript"]
-    M --> C["creative-chair<br/>Turn 1 with the manuscript alone"]
+    M --> C["Prof. Dr. Alexander Gu · creative-chair<br/>Turn 1 with the manuscript alone"]
     M --> S["Seven specialists read independently"]
-    S --> P["Proposition and exposition<br/>creative-core · creative-abstract · creative-introduction"]
-    S --> E["Mechanism and evidence<br/>creative-theory · creative-model · creative-data"]
-    S --> B["Implications<br/>creative-conclusion"]
-    A["Author"] --> L["author-requirements-liaison<br/>Versioned author brief"]
-    C --> H["Same creative-chair<br/>Turn 2 and integrated interpretation"]
+    S --> P["Proposition and exposition<br/>Prof. Dr. Theodore Xie · creative-core<br/>Prof. Dr. Elizabeth Song · creative-abstract<br/>Prof. Dr. Nicholas Xiao · creative-introduction"]
+    S --> E["Mechanism and evidence<br/>Prof. Dr. Leonard Liang · creative-theory<br/>Prof. Dr. Felix He · creative-model<br/>Dr. Daniel Fang · creative-data"]
+    S --> B["Implications<br/>Prof. Dr. Samuel Zhang · creative-conclusion"]
+    A["Author"] --> L["Dr. Vivian Bai · author-requirements-liaison<br/>Versioned author brief"]
+    C --> H["Prof. Dr. Alexander Gu · same creative-chair<br/>Turn 2 and integrated interpretation"]
     P --> H
     E --> H
     B --> H
     L --> H
     A -->|"Separate writing authorization"| V["Authorized revision"]
     H -->|"Versioned revision opinions"| V
-    V --> W["narrative-writer or composing specialist<br/>Separate new draft"]
+    V --> W["Dr. Arthur Liu · narrative-writer or composing specialist<br/>Separate new draft"]
 ```
 
 The specialists and liaison hand their retained findings to the Chair after the independent first read. The Chair integrates the argument and records which revisions to pursue. The author decides the exact core proposition and whether to authorize the writing. [Committee roles and handoffs](skills/econ-paper-review/references/creative-committee.md) · [Revision records](skills/econ-paper-review/references/revision-opinions.md)
@@ -116,13 +116,15 @@ The common record lets the same finding travel from review to an editorial decis
 | Researcher asks for | Workflow and output |
 | --- | --- |
 | “Can my design support this causal claim?” | Use the [economics skill](skills/econ-paper-review/SKILL.md) for a scoped read-only assessment. Return the claim, source locations and the strongest inference the design supports. |
-| “Evaluate and score the entire paper.” | Use the [three-institute procedure](skills/econ-paper-review/references/three-institutes.md) with the installed Research Kingdom verifier or its pinned v1.8.0 checkout. Return the three judgments, verification status and the mean when all three are assessed. |
+| “Evaluate and score the entire paper.” | Use the [three-institute procedure](skills/econ-paper-review/references/three-institutes.md) with the installed Research Kingdom verifier or a verified v1.9.0 checkout. Return the three judgments, verification status and the mean when all three are assessed. |
 | “Help us express the mechanism more clearly.” | Use the [Creative Committee](skills/econ-paper-review/references/creative-committee.md) to obtain an integrated interpretation. With author authorization and versioned decisions, issue a separate revised draft. |
 | “Review this thesis for a particular field or committee.” | Use [discipline calibration](skills/econ-paper-review/references/discipline-calibration.md) for field fit and separately record the venue requirements and readiness findings. |
 
 For a fictional example, suppose Table 2 shows higher employment among businesses that received a subsidy and the Results section says that the subsidy increased employment. The methods reviewer examines who qualified and whether selection alone can explain the gap. The theory specialist asks why a recipient might hire in response, given financing constraints and expected demand. The originality reviewer traces the nearest prior result. Together these readings can establish a descriptive difference, motivate a conditional mechanism and point to the evidence needed for a policy effect. If the author requests a revision, the chair can record an adopted change for the Results sentence, retain Table 2 and put the hypothetical channel in the discussion. The writer verifies the exact sentence and evidence in the new draft. [Public review example](README.md#a-short-review-example)
 
-In a separate fictional scoring example, scores of 88, 94 and 83 yield 88.33. A material evidence concern classified as HOLD leaves 88.33 as a diagnostic mean and leaves the formal grade open. If one lead reports NE because a needed source is unavailable, the record retains both completed judgments and leaves the mean open. [Scoring and record states](skills/econ-paper-review/references/three-institutes.md)
+In a separate fictional scoring example, three assessed scores of 88, 94 and 83 yield 88.33 for the registered research design and claim scope. If evidence indispensable to the central claim is missing, Scientific Assessment can give a supported narrower provisional judgment or report NE. The full composite stays open. A separate material scientific HOLD can leave a diagnostic mean with the formal grade open when three final scores exist. [Scoring and record states](skills/econ-paper-review/references/three-institutes.md)
+
+Each report states which papers its scores can meaningfully be compared with. A proof of an equilibrium property and a policy-effect estimate call for different evidence, even when both address the same market. The ordinary review uses primary papers to understand what the current paper adds. A second complete review for direct numerical comparison is a separate, optional task and requires materially matched studies and compatible verified records. [Comparison basis and optional benchmark](skills/econ-paper-review/references/three-institutes.md#set-the-basis-for-comparison)
 
 ## Runtime and verification
 
@@ -131,7 +133,7 @@ A host needs separate fresh agent contexts to record genuinely independent readi
 | Entry point | Who uses it and what happens |
 | --- | --- |
 | [`econ-paper-review/SKILL.md`](skills/econ-paper-review/SKILL.md) and [`agents/`](agents/) | The host loads the skill and actually dispatches the applicable review, committee or calibration roles. |
-| [Research Kingdom `institute_review.py`](https://github.com/CPYMSU/research-kingdom/blob/v1.8.0/skills/research-kingdom/scripts/institute_review.py) | The coordinator plans, seals and checks the full assessment records and prepares an exchange when the participant records support it. [Example commands](https://github.com/CPYMSU/research-kingdom/blob/v1.8.0/skills/research-kingdom/references/three-institutes.md#record-and-verify-a-run) |
+| [Research Kingdom `institute_review.py`](https://github.com/CPYMSU/research-kingdom/blob/v1.9.0/skills/research-kingdom/scripts/institute_review.py) | The coordinator plans, seals and checks the full assessment records and prepares an exchange when the participant records support it. [Example commands](https://github.com/CPYMSU/research-kingdom/blob/v1.9.0/skills/research-kingdom/references/three-institutes.md#record-and-verify-a-run) |
 | [`discipline_profile.py`](skills/econ-paper-review/scripts/discipline_profile.py) | The coordinator checks a discipline profile and its approval, or compares the profile used in two reviews. |
 | [`score_review.py`](skills/econ-paper-review/scripts/score_review.py) | The coordinator reproduces a pinned historical weighted worksheet from its original rubric and recorded input. |
 

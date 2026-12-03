@@ -12,7 +12,13 @@ Record the standalone core proposition file, exact version, SHA-256 and author a
 
 Summarize each specialist's distinct interpretation and its key evidence, the smallest useful test of a competing account, and which judgment the findings change. Note where interpretation remains open. Report G1–G5 with specific evidence for PASS and FAIL and identify key UNKNOWN findings. Include verified discipline and venue requirements separately.
 
-For a current full scored assessment, use the sealed reports from the [Three-Institute workflow](../references/three-institutes.md). Record each lead's own judgment, score or state, relevant primary-paper comparisons and material disagreement. Show the equal-weight mean when all three scores are assessed, and the scientific status and grade decision alongside it. Reproduce a pinned weighted appraisal only with its original worksheet and edition.
+For a current full scored assessment, use the sealed reports from the [Three-Institute workflow](../references/three-institutes.md). Put the comparison scope beside the scores: field, research design, kind and scope of claim, indispensable evidence and review coverage. Identify the closest matched comparator and the exact aspect each partial comparator informs. Record each lead's judgment, score or state and material disagreement.
+
+| Claim and location | Required evidence | Status and location | Consequence for the judgment |
+| --- | --- | --- | --- |
+| [Exact claim] | [Indispensable check] | [SUPPORTED, MISSING, UNVERIFIED or CONTRADICTED] | [Which part of the claim stands or remains open] |
+
+Explain any materially irrelevant check separately. Show the equal-weight mean when all three scores are assessed under the common scope. Missing central evidence leaves the full score open. Report the scientific status and grade decision alongside the judgment. Show a second numeric benchmark only if requested and supported by comparable verified records. Reproduce a pinned appraisal under its original protocol and sources.
 
 ## Language and argument diagnosis
 

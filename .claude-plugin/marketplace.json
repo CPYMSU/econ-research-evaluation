@@ -4,13 +4,13 @@
     "name": "CPYMSU",
     "url": "https://github.com/CPYMSU"
   },
-  "description": "Economics research evaluation with a universal rubric, discipline calibration, reviewer agents, report templates and Python checks.",
+  "description": "The economics edition of Research Kingdom: a high bar for every paper, a gate on system thinking, benchmarks, reviewer agents and programs that check the record.",
   "plugins": [
     {
       "name": "econ-research-evaluation",
       "source": "./",
-      "description": "Read-only economics assessment and an independent committee for economic thought and scholarly taste.",
-      "version": "2.0.2"
+      "description": "Evaluate economics papers, theses and proposals against the greatest works of the field, filter out work that stops at its phenomenon, and trace every claim to its evidence. Carries Research Kingdom 3.6.0 with all its roles, so one installation is enough.",
+      "version": "3.6.0"
     }
   ]
 }

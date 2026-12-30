@@ -1,6 +1,6 @@
 # Economic Judgment & Scholarly Taste Committee (J-V1.1)
 
-> Historical method edition 1.3 reference. Apply its gates for locked reviews under that edition. Use the [current diagnostic guide](language-diagnostics.md) and the [seven-expert committee workflow](creative-committee.md) in present work.
+> Historical method edition 1.3 reference. Apply its gates for locked reviews under that edition. Use the [current diagnostic guide](language-diagnostics.md) and the [seven-expert committee workflow](../research-kingdom/references/creative-committee.md) in present work.
 
 Use this qualitative Committee function at the end of a complete economics paper, thesis or research proposal review. It asks what a reader with economics training learns, why the knowledge matters and how far the evidence can support it. Model complexity, number of checks, surprising results and venue prestige do not establish value.
 
@@ -15,7 +15,7 @@ For a proposal, record planned and observed evidence separately. Judge whether i
 
 ### Positive calibration after the initial reading
 
-Read the [calibration index](nobel-calibration.md) after the first judgement and core proposition are on record. Choose one to three cases that share an important economic question, mechanism or way of discriminating between explanations. Read the full entries and the relevant sources. If none fits, record the reason and use closer primary research.
+Read the [calibration index](../research-kingdom/references/nobel-calibration.md) after the first judgement and core proposition are on record. Choose one to three cases that share an important economic question, mechanism or way of discriminating between explanations. Read the full entries and the relevant sources. If none fits, record the reason and use closer primary research.
 
 For each reference, record its ID or citation, the shared reasoning, the manuscript's contribution at its own scope, the main difference or boundary, and the smallest useful recommendation. The recommendation can be to retain a strength, make a targeted revision or stop. Any proposed experiment or extension should identify the economic judgement it could change.
 

@@ -1,5 +1,28 @@
 # Changelog
 
+## 3.6.0, 2026-12-31
+
+The plugin takes the number of the Research Kingdom version that it carries.
+
+**A higher bar**
+
+- Ask of every work whether it ends at how an economy runs or at its own object. A work that describes a phenomenon and a remedy receives the verdict `PHENOMENON`, a Taste score below 50 and no formal grade, and the report opens with this finding.
+- Lock a benchmark of the greatest works of the field and of the strictest proof into every plan. When no preset fits, two agents build one alone and a third tries to bring every entry down. Until then every score stays provisional.
+- Count each score from twenty statements that need a quoted passage, let a second reader decide the same statements, and estimate the expected influence beside the score.
+- End the seven moves of the core proposition with what people now understand about how such markets run. Advice can stand beside this sentence and never in its place.
+
+**One source for every rule**
+
+- Carry an exact copy of the Research Kingdom Skill in `skills/econ-paper-review/research-kingdom`. The record `research-kingdom.json` holds its version, its commit and the SHA-256 of every file. A review needs no second installation.
+- Write 27 agents from the roles of that copy and from `references/economics-roles.md`, and add the four roles that exist only here. Twelve of them are new to this plugin, among them the leads of Scientific Assessment and Research Advancement. `scripts/shared_skill.py` takes the copy, writes the agents and checks both, and `self_test.py` runs the check.
+- Leave the user's notes out of every agent with `omitClaudeMd: true`.
+- Read the committee workflow, the instructions of the Chair, the author brief, economic reasoning, the Nobel cases, the personnel registry, the revision decisions and their four templates in the copy. The older pages of this repository on these subjects are gone. Release v2.0.2 keeps them.
+
+**Pages**
+
+- Rewrite the entry page, the assessment page, the core proposition, the role examples, the report template, both front pages and both architecture pages. Add a Chinese page on the standard, the benchmark and the scores.
+- Install with one line, `/plugin install econ-research-evaluation --marketplace CPYMSU/econ-research-evaluation`.
+
 ## 2.0.2, 2026-12-04
 
 - Require a zero-tolerance paragraph check before authorized writing handoff and again after the chair integrates the draft.

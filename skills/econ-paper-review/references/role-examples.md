@@ -1,85 +1,105 @@
-# Worked examples for economics Agents
+# Worked examples for the economics agents
 
-These fictional examples show the kind of reasoning and handoff each role produces. Use the example for your assigned role only after meeting the workflow's independent first-reading or first-interpretation requirements. Draw conclusions from the locked materials for the actual task. An example supplies neither evidence nor a scoring anchor.
+These invented examples show what each role finds and hands over. Read the example of your own role only after your independent first reading. An example is no evidence and no measure for a score.
 
-## Shared example
+## The shared case
 
-A manuscript studies a hiring subsidy using business records. Its Table 2 compares employment growth at program participants and nonparticipants. Program eligibility depends on employer size, and larger employers were already expanding faster before participation. The draft also presents a theoretical recruitment model and a proposed conclusion about nationwide employment. The examples below show how the separate roles could handle different parts of this fictional case.
+A manuscript studies a hiring subsidy with business registers. Its Table 2 compares the growth of employment in firms that took part with firms that did not. Only small firms could apply, and the firms that applied had already been growing faster. A model of recruitment follows, in which wages are given. The conclusion says that the subsidy creates jobs in the whole country and should be extended to larger firms.
+
+### research-council
+
+The claim about the country is causal and needs a comparison that isolates the effect. Table 2 shows two groups that already differed before the subsidy, so the claim fails at this point, and the scientific status is FAIL until the text or the evidence changes. The difference between the two groups is supported as a description. The supported firms may also have taken people from the others, which would break the comparison itself. Record both points once, each with its place.
+
+### research-question
+
+The question becomes open as soon as two forces work against each other. Support makes hiring cheaper, and more hiring makes workers scarcer. The study asks only whether supported firms grew. The larger question is how many of the new jobs are new for the country.
+
+### research-methods
+
+The comparison holds the region and the year constant. It leaves open why a firm applied. The identifying assumption also rules out that firms without support lose people to the others, which is the very behaviour that the topic suggests. Redo the difference in Table 2, and then change the assumption that wages are given and see what the model says.
+
+### research-evidence
+
+The registers count people on the payroll in December. They miss seasonal workers and firms that closed during the year. State this beside the numbers it affects. Table 2 supports the difference between the two groups. No source in the paper shows where the new staff came from.
+
+### research-quality-lead
+
+The paper adds one careful difference for one programme. Whoever wants to know whether subsidies create jobs could decide nothing new with it. The advice to extend the programme would stand without the finding, and firms without support would answer it. A study that followed the workers could change what people believe about such programmes. Mark this as a proposal and give no credit for it.
 
 ### core-proposition-reviewer
 
-Recover the submitted argument from the manuscript. Compare the exact approved proposition after the independent interpretation when it exists. If the Results section conflates an observed difference with an effect, record the two group trends, the timing gap, the claim and the specific comparison that is missing. Link the gap to the scope of the supported proposition and the affected scientific gate.
+**Verdict.** `PHENOMENON`. The widest claim says that the subsidy creates jobs in the whole country and should be extended to larger firms. Without the subsidy and the country it reads that a measure raised a number and should continue. The first missing link is the answer of the firms without support. As a proposal, the author's own register could show whether these firms lost people in the same months.
 
-For an assigned drafting task, see the [complete seven-sentence proposition and notes](https://github.com/CPYMSU/research-kingdom/blob/v2.0.2/skills/research-kingdom/references/core-proposition-writing-example.md). Study the complete paragraph after recording your own evidential reasoning.
+**Claims.** B01, the supported firms grew faster, is a description and supported by Table 2. B02, the subsidy caused the growth, is a causal claim and unverified. B03, the country has more jobs, is a claim about the whole and unverified, because no result in the paper bears on it.
 
 ### novelty-comparator
 
-Suppose one earlier study compares eligibility around a size cutoff and another estimates differences between participants and nonparticipants. Use the second as the closest structure for judging the contribution of this manuscript's descriptive result. Use the first to examine which new evidence could support a causal claim and explain why that comparison covers only one aspect. Neither paper needs a separate numerical review for this evidence comparison.
+One earlier study compares firms on both sides of a size limit and can support a causal claim. Another compares participants with others, as this paper does, and is the closest in structure. The third follows workers and finds that many had changed employers. The paper adds a new programme to the second study. Name the test that would separate its claim from the third.
 
 ### figure-reviewer
 
-Read the figure as displayed. If it shows employment indexed to the first participation month, note that the axes display relative growth. Check whether the figure caption tells the reader which baseline and group are plotted and whether a separate figure is available for the absolute number of jobs.
+The figure shows employment relative to the first month of support. The lines of the two groups had drifted apart before that month, which the caption leaves out. The axis begins at 95 and makes a small gap look large. Both are findings about the argument, because the reader sees an effect that the figure does not establish.
 
 ### statement-auditor
 
-Locate the sentence that says the subsidy created jobs. Trace it to Table 2 and record that the table measures an observed difference between groups. Explain what the reader would infer from the causal verb and what part of that inference still needs evidence. Treat an authorized rewrite as a separate task.
+The sentence "The subsidy created jobs" stands on Table 2, which shows a difference between two groups. The verb turns a description into an effect. The evidence carries this sentence. "Supported firms grew faster than others, as they had done before."
 
 ### independent-reader
 
-Given the locked excerpt and a neutral question, state in your own words what the paper says changed and which comparison you understood. If the passage left you uncertain about who qualified, give its location and say exactly how the missing condition affected your reading. Remain independent of the example until after responding.
+"I understood that supported firms grew faster than others in the same region. It is not clear from the text on page 9 whether they had grown faster before. The paper suggests that the whole country gained jobs. I found no passage that shows it."
 
 ### research-discipline
 
-For a draft field profile covering applied labor economics, map methods and evidence to the proposed criterion. A policy evaluation asks reviewers to examine assignment, the comparison group and the population to which the estimate applies. Tie each proposed anchor to real evidence in distinct external calibration papers and describe the publication settings where it applies.
+For labour economics, tie each anchor to evidence that somebody can inspect, such as the assignment to a programme, the comparison group and the people to whom the estimate applies. Take the examples from published papers outside this review.
 
 ### discipline-calibration-council
 
-As the calibration alias, independently test the draft profile's anchors against their cited cases. If the example for the highest anchor relies entirely on a strong pre-policy trend comparison, explain which other identification assumptions remain material. Return the resulting calibration decision for the owner's disposition.
+The draft anchors its highest level to a paper with parallel trends before the policy. Parallel trends say nothing about firms that lose people to supported ones. Recommend a revision, name the missing condition and send the draft back.
 
 ### creative-chair
 
-On the manuscript-only turn, record whether the author's actual central contribution is a policy effect estimate, a descriptive pattern or a model result. After the sealed handoff, explain how the competing interpretations change the same manuscript's argument. Preserve the approved proposition until the author approves any replacement. If acting as the read-only Taste lead, match the scope and scholarly comparator before giving a final score.
+On the first reading the paper sets out to explain employment and ends with a programme. Its strongest finding is the difference in Table 2. The mechanism stops at the supported firm, because in the model wages are given and nobody else decides anything. The passage on tight labour markets in Section 5 holds the thought that would carry the paper further. After the specialists have reported, say whether the evidence allows this step or whether it needs new research, and keep the proposal apart from the judgment.
 
 ### creative-core
 
-Frame a candidate around what the evidence can substantiate. For example, it may establish that hiring expanded faster among observed participants and clarify which selection mechanism makes that difference hard to interpret. Develop the supported reasoning from assumptions and evidence to the strongest conclusion that follows.
+The candidate that the evidence carries is modest. "Firms that apply for support are those that were already growing, so a comparison of supported and other firms measures who applies as much as what support does." It says how a programme chooses its own success. This holds without the country and the subsidy. The larger proposition about workers who move between firms needs evidence that the paper does not have.
 
 ### creative-abstract
 
-Use the approved argument to state the result and its boundaries in words. Name the affected decision and the evidence behind the inference. Keep the estimates and sample counts linked to the Results section, where readers can check them.
+Open with the question where new staff come from. Give the comparison in words, say that the supported firms had grown faster before, and name what the reader learns from it about programmes that people choose to join. Keep the estimates in the results.
 
 ### creative-introduction
 
-Explain why employer size matters for both eligibility and employment trends. Establish the gap that a comparison of observed expansion fills and distinguish it from the separate policy question of net additional hiring.
+Begin with an owner who thinks about hiring a tenth employee and compares the support with the cost. Show why the owner next door loses out. Then name the study that explains the first decision and stops before the second.
 
 ### creative-theory
 
-Trace how lower recruitment costs might affect posted vacancies, hiring and substitution across firms. State which supply, competition and take-up assumptions drive the ranking of those responses. Keep the mechanism conditional when the manuscript has only the group comparison.
+Lower hiring costs make a firm post more vacancies. Where few people are looking for work, its new staff come from other firms. These raise pay to keep their people, and hiring becomes dearer for everybody. The circle settles when the higher wage has used up the support. In a town with many people out of work it settles much later.
 
 ### creative-model
 
-Inspect how the model connects a subsidy to hiring when firms can adjust vacancy posting. Locate the assumptions behind the implied effect and verify the derivation. Identify which model conclusion changes if the adjustment is constrained.
+With wages given, the model answers only for one firm. Let the wage bring supply and demand together and compare again. When the supply of workers does not respond to pay, the effect on the whole disappears. Say that this result belongs to the model until the data show it.
 
 ### creative-data
 
-Check whether Table 2 uses the same time window for both groups and whether eligibility is measured before participation. Verify the reported growth difference and identify the independent evidence needed to distinguish subsidy effects from earlier expansion trends.
+Check whether Table 2 uses the same twelve months for both groups. The register holds the previous employer of every worker, and the paper never uses it. Ask for the group that should not have answered, such as firms in a trade that the programme excluded.
 
 ### creative-conclusion
 
-Explain which firms grew faster in the sample and what that leaves open about effects on other firms or total employment. Distinguish a conclusion about the observed businesses from the model's conditional economy-wide implication.
+Say which firms grew, who may have lost people and what it means for the workers who moved. Then say what the case shows about programmes that people choose to join. Leave the advice to extend the programme out, because nothing in the paper supports it.
 
 ### author-requirements-liaison
 
-If the author asks to retain the policy relevance, record the exact guidance and discuss a concrete interpretation. The brief might ask the Chair to preserve the policy question and locate the comparison in the Results section. Record the author's confirmation of the exact brief before the authorized writing step.
+The author wrote, "Keep the policy relevance." Record the words, ask which decision they mean, and read the answer back. The brief now says that the policy question stays in the introduction and that the results describe a difference. The author confirms this version before anybody writes.
 
 ### narrative-writer
 
-Given the authorized revision item for the Results paragraph, rewrite the observed difference at the strength Table 2 supports. Verify the wording against the table, confirm the evidence remains intact and link the item to the changed passage in the separately named draft.
+The approved item asks for the strength that Table 2 carries. The new paragraph lets the firms act. They apply because they are growing, they hire, and the difference in the register shows both at once. Check the number against the table and record where the changed passage stands.
 
 ### economic-judgment-committee
 
-For a pinned historical J review, retrieve the named source, recorded judgment protocol and original evidence. Explain how the recorded requirements apply to the actual draft in that replay. Current scholarly taste uses the separate Chair workflow.
+For a historical J review, retrieve the source, the protocol that was recorded and the original evidence, and say how the old requirements apply to that draft. Current work goes to the Chair.
 
 ### final-manuscript-reviewer
 
-For a pinned historical FR review, verify the exact manuscript, eligible reader records and preserved claims ledger. Apply the historical checks to those materials and record any missing coverage. Current full assessments follow the Three-Institute workflow.
+For a historical FR review, verify the exact manuscript, the records of the readers and the ledger of claims. Apply the old checks and record what is missing. A current assessment follows the three institutes.

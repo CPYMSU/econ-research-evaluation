@@ -2,6 +2,8 @@
 
 The three review layers answer different questions. Report universal academic quality under the main framework, discipline fit under a frozen 0–5 profile and institutional or venue readiness against applicable requirements. Each finding keeps its own scale and evidence. Field-specific criteria can clarify which evidence demonstrates fit. Universal method, evidence, integrity, L and Q requirements apply throughout.
 
+**A field needs a bar before it needs a rubric.** The [benchmark](../research-kingdom/references/benchmark.md) names the greatest works of the field and the proof that its strictest people demand, and it is locked before anybody scores. When neither `economics` nor another preset covers the work, [have agents build one](../research-kingdom/references/benchmark.md#build-one-when-none-fits). The profile on this page comes afterwards. It holds the rules of a degree, a school or a venue, and it can never lower the bar or lift the [standard on the system](../research-kingdom/references/system-thinking.md).
+
 ## Prepare the profile
 
 Create or revise a profile when asked to calibrate for a new economics field or when the approved profile does not cover the requested contribution. Run the discipline researcher and the council reviewer in independent sessions. The Claude Code agents are `econ-research-evaluation:research-discipline` and `econ-research-evaluation:discipline-calibration-council`. On another host use the work instructions in this guide. Retain each actual run identity, source locations and original replies. Keep the target manuscript's grade, preferred outcome and current scores out of the calibration handoff.

@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from score_review import ROOT, RULES, score_review  # noqa: E402
+import shared_skill  # noqa: E402
 
 
 def write_rows(p, rows):
@@ -475,6 +476,10 @@ def main():
     assert r["language"]["total"] is None and not r["structural_errors"]
     assert r["scientific_status"] == "UNKNOWN" and "text_acceptance" not in r
     print("PASS: blank current templates give no scores or scientific approval.")
+
+    differences = shared_skill.check()
+    assert not differences, "\n".join(differences)
+    print("PASS: the copy of Research Kingdom and the agents match their sources.")
 
 
 if __name__ == "__main__":

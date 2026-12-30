@@ -1,6 +1,6 @@
 # 14. Academic language and argument quality (L-V1.1)
 
-> Historical method edition 1.3 reference. Apply its gates for locked reviews under that edition. Use the [current diagnostic guide](language-diagnostics.md) and the [seven-expert committee workflow](creative-committee.md) in present work.
+> Historical method edition 1.3 reference. Apply its gates for locked reviews under that edition. Use the [current diagnostic guide](language-diagnostics.md) and the [seven-expert committee workflow](../research-kingdom/references/creative-committee.md) in present work.
 
 This audit covers journal and conference papers (A), theses (D), and their formal abstracts, defence scripts and necessary appendices. It addresses ambiguous meaning, excessive compression, gaps in reasoning, misrepresented evidence and empty statements. Judge the quality of the text and its argument. Style alone cannot reliably establish whether an author used AI. Leave detection scores out of editing decisions. Check publication ethics and tool-use disclosure under G1, G4 and the venue's rules. Preserve factual accuracy, numbers, citations and precision when editing.
 

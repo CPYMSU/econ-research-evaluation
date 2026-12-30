@@ -1,76 +1,72 @@
 ---
 name: econ-paper-review
-description: Evaluate an economics manuscript through the independent Three-Institute workflow or conduct a scoped review, scholarly interpretation, or author-authorized revision.
+description: Evaluate economics papers, theses and proposals against the greatest works of economics, filter out work that stops at its phenomenon, and trace every claim to its evidence. Also interpret a manuscript with a committee, reconstruct its core proposition, calibrate a specialty or venue, and draft or revise with the author's authority. Use for 經濟學論文評估、審稿、打分、核心論點、學術品味、學科校準、論文修訂.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "2.0.2"
+  version: "3.6.0"
   author: "Peiyuan Cai (CPYMSU)"
-  based-on: "MK V2.6 creative committee and Research Kingdom three-institute review"
+  based-on: "Research Kingdom 3.6.0"
 ---
 
 # Economics paper review
 
-Use the shared Research Kingdom [Three-Institute workflow /4](references/three-institutes.md) by default for a current whole-manuscript evaluation. Establish the field, research design, claimed contribution and required evidence before assigning scores. Present scores within that comparison scope and add a separately scored benchmark only when the user requests one. For a locked historical review, use its recorded rule edition and source, including method edition 1.6 where applicable.
+This is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom). The folder `research-kingdom` holds an exact copy of that Skill with its rules, programs and records, and [research-kingdom.json](research-kingdom.json) names its version and commit. **Read [its entry page](research-kingdom/SKILL.md) first and follow its order of work.** The pages in `references` say what economics adds. They may ask for more than the general rules and never for less.
 
-Assign the technical Agents in the [V1.1 personnel registry](references/personnel-registry.json). Native and portable role instructions incorporate the applicable fictional AI persona, expertise and central question. Give each running Agent its permitted task mode and the exact locked sources. Each role links to a [worked example](references/role-examples.md) for use after its independent first-reading or interpretation requirement. The calibration council's Claude alias serves discipline calibration. Reserve historical specialists for explicitly pinned reviews.
+## What economics asks first
 
-| Request | Mode |
+**What does this work teach about how an economy runs?** It may begin with one shop, one product or one rule, and its data and its mathematics may be as particular as they need to be. It has to end with the [system](research-kingdom/references/system-thinking.md) behind the case. That means it shows how separate decisions make a result that nobody chose, and how prices, expectations, habits or rules then change the next decisions.
+
+A careful estimate with policy advice is the commonest work that stops short of this. Its verdict is `PHENOMENON`, its Taste score stays below 50, and it receives no formal grade. A small topic is no fault. Akerlof wrote about used cars.
+
+**The bar is the best that economics has done.** The benchmark [economics](research-kingdom/references/benchmarks/economics.json) holds these works and the proof that the strictest economists ask for. A work from another field, or from a field that this list does not cover, first gets a [benchmark that agents build](research-kingdom/references/benchmark.md#build-one-when-none-fits) and that is just as high.
+
+## Choose the mode
+
+| Request | What to do |
 | --- | --- |
-| Evaluate or score an entire paper, thesis or revised manuscript, or request all three institutes | [Three-Institute Review](references/three-institutes.md), read-only (default) |
-| Ask for a particular section, question, institute or unscored assessment, or extract the core proposition | Scoped read-only evaluation |
-| Ask the committee to interpret a manuscript without edits | Read-only Scholarly Interpretation |
-| Ask the committee to draft or revise a separate manuscript version | Author-authorized Scholarly Composition |
-| Establish or apply a subfield or venue profile | Read-only evaluation with discipline calibration |
-| Request a scored comparison with a comparable paper | [Optional scored benchmark](references/three-institutes.md#optional-scored-benchmark) |
-| Reproduce a locked review | Its original rubric, record and [historical replay](#historical-replay) |
+| Evaluate or score a paper, a thesis or a revised version | [Three institutes](references/three-institutes.md), read-only. This is the default. |
+| Look at one section, claim, figure or institute, or give no scores | [Scoped review](#scoped-review), read-only |
+| Say what the core proposition is, or write one | [Seven moves for economics](references/core-proposition.md) |
+| Interpret a manuscript together | [Chair and seven specialists](research-kingdom/references/creative-committee.md), read-only |
+| Draft or revise | [Writing work](research-kingdom/references/writing-work.md), with the author's authority and an approved proposition |
+| Calibrate a specialty, a degree or a venue | [Discipline calibration](references/discipline-calibration.md) |
+| Reply to reviewers, check readiness, choose a journal, draw a mind map, or anything else | The matching route of the [entry page](research-kingdom/SKILL.md#choose-the-mode) |
+| Repeat a locked older review | [Historical replay](#historical-replay) |
 
-A request to evaluate a revised version applies to the named version and confers evaluation authority. A request to edit or write applies to the creative workflow. Start each mode only when the task calls for it. Stop after its requested deliverable.
+A request to evaluate gives no right to edit. A request to write starts the writing route and no other. Stop when the requested result is delivered.
 
-For read-only evaluation or interpretation, record the [core proposition status](references/core-proposition.md) as approved, candidate or absent. Reconstruct the submitted argument independently and compare it with the exact approved version when available in the later handoff. Label a deeper, evidence-supported interpretation separately from the author's approved proposition. For manuscript writing, require the exact approved proposition and separate writing authority. Retain each prior approved version and obtain explicit confirmation before adopting a proposed replacement. Every manuscript sentence advances, supports or delimits the adopted claim. Reproduce historical reviews from their pinned records.
+## Agents
 
-Use the [seven ordered moves](references/core-proposition.md#seven-sentence-argument) for new and revised propositions and full explanations. Use one sentence per move by default and follow any explicit author or venue format. Quote the exact approved wording when requested. For formal proposition writing, use the [complete examples and independent review handoff](references/core-proposition.md#formal-proposition-writing). Review each sentence's contribution and evidence. Trace the mechanism in step 5, the deeper inference it supports in step 6, and the judgment the reader gains in step 7.
+The plugin brings an agent for every role. In Claude Code its name begins with `econ-research-evaluation:`. [How to run them](research-kingdom/references/claude-code.md) and [which agent takes which role](references/three-institutes.md#the-agents) are described there. Each agent follows the full text of its role and the [economics part](references/economics-roles.md).
 
-Apply zero tolerance for defensive prose in manuscript writing, revision and evaluation reports. In an authorized writing assignment, check every assigned paragraph and each edited join before handoff. Turn material conditions and plausible alternatives into supported reasoning at the claim they affect. Remove all remaining boilerplate disclaimers, blanket hedges, defensive contrasts and repetitive caveats. Keep uncertainty and contrary evidence that change the inference. In read-only review, report each identified issue with its location and effect on the argument. [Direct expression and evidence limits](references/creative-committee.md#direct-expression-and-evidence-limits)
+With this Skill installed alone, write the agents once and again after every update.
 
-## Scoped read-only evaluation
+```sh
+python scripts/shared_skill.py agents ~/.claude/agents/econ-paper-review
+```
 
-Use the following steps for an explicitly scoped review. For a current whole-manuscript assessment, follow the full [Research Kingdom /4 dispatch and verification route](references/three-institutes.md#dispatch-and-retain-independent-work).
+Give each agent only the sources that its step allows. Tell the user how many agents you are going to start before you start them.
 
-1. Lock the manuscript version and authorized evidence. Record the work ID, requested scope, source SHA-256, comparison basis and proposition status. Follow a concrete result through its mechanism, its supported general meaning and the economic judgment it changes.
-2. Specialists read independently before sharing interpretations. Give the core proposition reviewer the evidence and argument, the novelty comparator the closest original research and the figure reviewer the actual displays. Use the [diagnostic guide](references/language-diagnostics.md) for located L/Q/W findings. Obtain a fresh manuscript-only reading when an independent view of the argument's intelligibility is needed. Preserve failed hypotheses, evidence boundaries and actual R0–R3 verification depth.
-3. Each specialist delivers a reasoned interpretation with source locations, alternatives or gaps and their consequences. Use CP, A, N, V, E and G/R as evidence references. Identify methods or checks irrelevant to the claim and evidence indispensable to it. A gap in indispensable evidence leaves full scoring open. The specialists' current deliverables are qualitative. Current full scoring follows the [Three-Institute workflow](references/three-institutes.md) and the three leads alone assign holistic scores. A specifically requested scoped lead judgment retains its assessed scope and leaves the composite open.
-4. Report findings in [the evaluation report](templates/report.md) under read-only authority. Keep [discipline calibration](references/discipline-calibration.md), venue requirements and governance eligibility separate. Reproduce pinned weighted scores with their original rubric and record.
+## Scoped review
 
-## Scholarly Interpretation
+1. **Lock** the version, its SHA-256, the scope and the evidence that may be used. Record the core proposition as approved, candidate or absent. None of these states changes a judgment.
+2. **Read first, share later.** Each specialist reads alone. `core-proposition-reviewer` reconstructs the argument and says where it ends, `novelty-comparator` finds the closest work, `figure-reviewer` looks at the rendered displays, and `statement-auditor` checks sentences with the [language diagnostics](references/language-diagnostics.md).
+3. **Every finding has a place, a reason and a consequence.** Name the evidence that the claim cannot do without. A method that the claim does not need earns nothing. Missing evidence for the central claim leaves a full score open.
+4. **Report** with the [template](templates/report.md). The first line says whether the work ends at its system or at its phenomenon. Specialists give no scores.
 
-The Taste institute's read-only path uses its Chair and seven scholars. The Chair first receives the locked manuscript and a neutral task in a fresh native session. After retaining that original reading, give the same run the specialists' independently retained interpretations, relevant evidence and proposition status. Develop the strongest grounded explanation and test what changes under its strongest rival. Explain actors, choices and feedback where they matter. Distinguish what the text communicates, what existing evidence can support and what would require new research. Apply the [Three-Institute workflow](references/three-institutes.md) when the Chair is assigning a Taste score. An applicable author request can inform interpretation after the initial reading. A composition brief and writing approval belong to the writing path.
+## Economics in every mode
 
-## Scholarly Composition
-
-For the authorized composition workflow, invoke `author-requirements-liaison` to prepare or verify the private [versioned author brief](references/author-brief.md). The liaison discusses new or materially changed guidance with affected specialists after their first readings and with the chair in Turn 2. Bring material feedback to the author and record explicit confirmation of the exact version before adoption for authorized writing. Reuse unchanged confirmed guidance after checking scope. Record the file, version, SHA-256, confirmation locator and liaison run. The chair records each applicable item's disposition in the committee report. The liaison checks the dispositions against the brief. Resolve applicable REQUIRED items before the affected writing.
-
-Before seeking author feedback, the liaison explains the committee's actual reasoning, proposed changes and consequential choices in plain language. Convert the feedback into scoped actions with owners and checks, preserve its exact source, and read back consequential interpretations before adopting the brief.
-
-For an existing draft, start the separate `creative-chair` in a fresh context with conversation inheritance disabled. Supply only the locked manuscript and the neutral first-reading task. Save the chair's exact first-reading response, run identity, and time before continuing. Give `creative-core`, `creative-abstract`, `creative-introduction`, `creative-theory`, `creative-model`, `creative-data`, and `creative-conclusion` the same draft, relevant evidence, and their roles. In Claude Code use the `econ-research-evaluation:` prefix. Have each specialist form and save their own reading before the core specialist shares the provisional common proposition. Record the actual contributions and run identities of the chair and seven specialists. For a new paper without a draft, interpret the underlying evidence and confirm the proposition before drafting. Record the actual inputs in place of a manuscript first reading. [Committee workflow](references/creative-committee.md) · [Traditional Chinese guide](references/zh-Hant/creative-committee.zh-Hant.md) · [Portable role guides](agents/)
-
-After each specialist records an independent reading, offer pertinent assessments. For formal proposition writing, supply the complete authorized MK example or shared Research Kingdom fallback, with a complete Nobel-related case when it clarifies a specific inferential move. Record what the example illustrates and use the current work's evidence for substantive claims. Specialists decide which arguments are sound and how best to express them. Keep their qualitative judgments independent of scores. Verify substantive objections against data, math, sources, protocol and ethics. When reframing a contradicted proposition, preserve negative results and keep the frozen protocol, recorded test specifications, and Confirmatory or Post-hoc status intact. Record unknown classifications as unknown. Any proposed new confirmatory work requires separate authorization and registration before execution. [Independent editorial judgment and example libraries](references/creative-committee.md#independent-editorial-judgment)
-
-In a second turn, continue the same chair run and provide the exact approved proposition or candidate, seven contributions, verified author brief, evidence ledger, and material disagreements. The chair leads the joint economic interpretation before specialists propose prose. Share the chair's synthesis with all seven. The specialists can offer different ways to express the same approved argument. Where evidence warrants a new or changed proposition, use the standalone file workflow and wait for author confirmation of the exact version. The abstract is the approved proposition in reader-ready form. Settle its claim, strongest evidence and scope before developing the body or conclusion. While the author is reviewing the abstract or after the author rejects it, resolve its wording first. Update the abstract first after a changed proposition receives approval. [Committee workflow](references/creative-committee.md)
-
-Ask the core specialist and Chair to build their own interpretation before revising prose. After the sealed handoff, capture in the existing joint report the strongest further inference or competing account they tested, the evidence that bears on it, and the judgment it changes. A comparison that confirms the original framing can show why that framing holds. Where evidence leaves a consequential distinction open, identify the smallest relevant check. Any proposal to change the approved proposition's scientific meaning follows its separate author-confirmation process.
-
-In the [joint economic interpretation](references/economic-reasoning.md), explain the decisions between the research conditions and the observed outcomes. Compare relevant differences in information, expectations and feasible alternatives. Trace how one person's choice alters another's costs, options or risks. Show which mechanisms the available evidence can distinguish and give conditional deductions their model assumptions.
-
-Carry the approved proposition's seven-part reasoning into the abstract. Follow the author's actual convention and applicable venue requirements for numbers. Use an exact number in the abstract when it is needed for the argument and those instructions permit it. For a number-free abstract, convey the finding and its scope in words and give exact quantities, dates and statistical detail in the body, tables or appendix. Explain the mechanism at the strength the evidence permits and close with the economic judgment the argument supports.
-
-When the Turn 2 interpretation synthesizes findings or studies, use the [chair's editorial check](references/chair/AGENTS.md#check-a-synthesis-across-findings-or-studies) before drafting manuscript prose and record the result in the committee report.
-
-If the source-only first context or the two-turn handoff cannot be established, label the result provisional and state the limitation. For every T01–T06 YES, require the manuscript identifier and version, paragraph or sentence location, verbatim excerpt checked against the manuscript, and a reason. On reviewed text, an unsupported YES becomes NO and goes to the chair for targeted-revision triage. Reserve unassessed for material outside the reviewed scope or genuinely unavailable. Deliver the chair's eight-part conclusion, integrated manuscript result, and recommendation. The chair decides the academic response. [Chair's instructions](references/chair/AGENTS.md) · [Committee report](templates/committee-consensus.md)
-
-When the user authorizes writing, the chair's integrated result can be written into a separate version using `narrative-writer` or a composing specialist on a host using the portable role guides. Before revising an existing manuscript, save the chair's evidence-linked decisions in a standalone, versioned [reviewer revision-opinions file](references/revision-opinions.md). Give the writer its exact version and hash, the assigned blocks and the [paragraph check](references/creative-committee.md#direct-expression-and-evidence-limits). Implement adopted and adapted items within scope. Verify each item against the original evidence and check the edited joins in the new version. Use authorial **we** in English drafts and revisions, including single-author abstracts, main text and appendices. Preserve quoted wording and attribution. Preserve original artifacts and actual authorship. Record the source and output versions. A later evaluation, submission, or research redesign is a separate task.
+- **Say what kind of claim it is:** theory, description, association, identified effect or unverified. The [table of claims](references/three-institutes.md#set-the-basis-for-comparison) shows what each kind needs.
+- **Trace the mechanism through people.** Who decides, what do they know and expect, what can they really choose, and how does their choice change what others can do? [Economic reasoning](research-kingdom/references/economic-reasoning.md)
+- **Follow the convention on numbers.** When the author wants an abstract without numbers, give the direction, the comparison and the scope in words and keep the quantities for the body.
+- **Never defend, always explain.** State a condition once beside the claim that it changes, and say what follows from it. Keep results that went the other way.
 
 ## Historical replay
 
-Method edition 1.6 and other pinned weighted records retain their original outputs, including version-specific L/Q/W, FR and reader checks where applicable. The [v1.4.0 release](https://github.com/CPYMSU/econ-research-evaluation/tree/v1.4.0) preserves earlier instructions. The `economic-judgment-committee` role and J-V1.1 guide are available for applicable historical work. Use the current committee and separate chair for new joint interpretation.
+Method edition 1.6 and earlier locked reviews keep their rules, weights and results. The [framework](references/framework.md) and the pages on [language](references/language-audit-L.md), [statements](references/statement-validity-Q.md) and [narrative](references/narrative-preservation-W.md) hold them, and the [v1.4.0 release](https://github.com/CPYMSU/econ-research-evaluation/tree/v1.4.0) preserves earlier instructions. `economic-judgment-committee` and `final-manuscript-reviewer` serve such reviews only.
 
-For a pinned worksheet of the corresponding edition, run `python scripts/score_review.py REVIEW_DIR --historical` from this skill folder. Add `--unit-diagnostics` for applicable detailed records. Current three-institute scores use the companion verifier.
+```sh
+python scripts/score_review.py REVIEW_DIR --historical
+```
+
+Add `--unit-diagnostics` for the detailed worksheets of the language edition. Never compare such a score with a current one.

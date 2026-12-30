@@ -2,6 +2,8 @@
 
 評審分別報告通用科研品質、學科契合度、機構與場景準備度。學科專項用獨立的 0–5 分尺度，機構要求逐項核對。通用的研究方法、證據、學術誠信、L 和 Q 門檻始終適用。學科映射只追溯證據，附加權重為零。 [英文實作指南](../discipline-calibration.md)
 
+**先有基準，再有評分表。** [學科基準](system-and-benchmark.zh-Hant.md#用什麼作基準)列出這個領域最偉大的作品，以及最嚴格的同行要求什麼證明，在評分之前就鎖定。現有基準都不適合時，先由 Agent 建立一份。本頁的評分表在這之後才制定，記錄學位、學院或期刊的要求。它不能降低基準，也不能放寬[系統標準](system-and-benchmark.zh-Hant.md)。
+
 ## 制定學科專項尺度
 
 需要建立或調整學科評分表時，分派獨立的學科研究 Agent，再交由另一個研究議會 Agent 複核。Claude Code 的角色分別為 `econ-research-evaluation:research-discipline` 和 `econ-research-evaluation:discipline-calibration-council`。保留各自實際執行的識別碼、原始答覆及來源位置。校準使用外部研究，避開目標稿件的既有分數、期望結果和排序。

@@ -1,29 +1,56 @@
-# Academic evaluation report
+# Assessment of [title]
 
-Work ID, source version and SHA-256, reviewer, date, rule edition, scope, and inaccessible material
+| Record | Value |
+| --- | --- |
+| Work, version and SHA-256 | |
+| Scope that was really read, and what was missing | |
+| Benchmark and its status | |
+| Research Kingdom version and commit | |
+| Agents and models | |
+| Date | |
 
-State supported findings and economic implications directly. Include a material qualification beside the claim, method or evidence it affects. For an important missing source or check, give the specific unverified link and the inference it leaves unresolved. Remove detached generic caveats from the report's syntheses and conclusion.
+## Where the work ends
 
-## Core proposition and evidence
+[`SYSTEM`, `HALF` or `PHENOMENON`. Quote the widest claim word for word with its place. Take the market, the product, the country and the policy out and say what a stranger still learns. For `HALF` and `PHENOMENON` name the first missing link, the passage that comes closest, and the sentence that the present results could already carry. Mark the sentence as a proposal. When an institute expects a great influence all the same, say so here.]
 
-Record the work, version and proposition status as approved, candidate or absent. Give the exact version, digest and approval reference when recorded. State the manuscript's economic proposition, the strongest interpretation the evidence supports and the consequence for the reader. Distinguish what the text communicates, what the existing evidence can support and what remains to be researched. Where the evidence warrants a new proposition, label it as an evaluation finding or separate candidate. Give substantive source locations and actual verification depth R0–R3.
+## What the work shows
 
-## Academic appraisal
+[Three to six sentences in plain words. What was known, what this work adds, how the mechanism runs from the decisions of people to the joint result and back, and what follows. Say which part is shown and which part the reviewer infers.]
 
-Summarize each specialist's distinct interpretation and its key evidence, the smallest useful test of a competing account, and which judgment the findings change. Note where interpretation remains open. Report G1–G5 with specific evidence for PASS and FAIL and identify key UNKNOWN findings. Include verified discipline and venue requirements separately.
+## The claims and what they need
 
-For a current full scored assessment, use the sealed reports from the [Three-Institute workflow](../references/three-institutes.md). Put the comparison scope beside the scores: field, research design, kind and scope of claim, indispensable evidence and review coverage. Identify the closest matched comparator and the exact aspect each partial comparator informs. Record each lead's judgment, score or state and material disagreement.
+| Claim and place | Kind (T, D, A, I or U) | What it needs | What is there | What follows for the claim |
+| --- | --- | --- | --- | --- |
+| | | | | |
 
-| Claim and location | Required evidence | Status and location | Consequence for the judgment |
-| --- | --- | --- | --- |
-| [Exact claim] | [Indispensable check] | [SUPPORTED, MISSING, UNVERIFIED or CONTRADICTED] | [Which part of the claim stands or remains open] |
+Science status [PASS, HOLD, FAIL or NOT ASSESSED, with the claim and the reason]. Verification depth [R0 to R3, with the results that were computed again].
 
-Report the requested scope and each lead’s actual assessed scope. Show the three original scores, applicable mean, actual execution and scientific status in separate fields. Three evidence-supported numbers on the same scope can yield a provisional mean if any judgment or the execution is provisional. A scientific HOLD or FAIL makes any eligible mean diagnostic. Withhold the formal grade for either case. A genuinely absent score or mismatched scope leaves the mean unavailable. A missing central requirement leaves a full-scope assessment open, so show a narrower mean only for explicitly matched and supported narrower assessments. Show a second numeric benchmark only if requested and supported by comparable records. Reproduce pinned appraisals under their original protocols and sources.
+## The closest work and the benchmark
 
-## Language and argument diagnosis
+[The closest earlier work, what it already explains, and the test that separates the two. Then the works of the benchmark that were read, and what they show about how far this one goes.]
 
-When useful, report the L method and scope, helpful passages, comprehension barriers, instances of unsupported or missing claims, and qualified findings. Include representative locations. Attach any optional detailed worksheets or independent-reader evidence. Record substantive scientific implications under the relevant G item. An assessment records the finding and its consequence for the reader.
+## The three judgments
 
-## Conclusion and status
+| Institute | Score or state | Later reviewer | What decided it | Expected influence |
+| --- | --- | --- | --- | --- |
+| Scientific Assessment | | | | |
+| Economic Thought & Scholarly Taste | | | | |
+| Research Advancement | | | | |
 
-Record scientific issues or open evidence questions separately from language, grade, governance and actual submission status. Retain original evidence and manuscript. Any later creative work starts as a separate assignment.
+Execution [status]. Mean [the number with its status `UNAVAILABLE`, `DIAGNOSTIC`, `FILTERED`, `PROVISIONAL` or `READY`, and why]. Capacity score [the six rows, when the assessment was complete].
+
+[Say where the leads or the later reviewers disagreed and what the disagreement is about.]
+
+## For the future and the world
+
+[What people can now understand, decide or do that they could not before, in words that would be false for another paper.]
+
+## What would raise the work most
+
+1. [The change that matters most, the place, the reason, and what it would change in the judgment. Say whether it needs new wording, new analysis or new evidence.]
+
+## Language, figures and rules of the venue
+
+[Only findings that change what a reader understands, each with its place. Requirements of a journal or a university stand apart from the scientific judgment.]
+
+These judgments come from AI reviewers who follow published rules. They decide neither publication nor a degree. The author decides what to do with them.

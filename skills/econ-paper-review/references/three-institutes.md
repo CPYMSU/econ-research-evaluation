@@ -1,47 +1,81 @@
-# Three-Institute Review for economics
+# Assess an economics work
 
-A request to evaluate an entire paper, thesis or revised manuscript defaults to the [current Research Kingdom Three-Institute Review](https://github.com/CPYMSU/research-kingdom/blob/v2.0.2/skills/research-kingdom/references/three-institutes.md). A specifically requested single-institute, unscored or focused review keeps that narrower scope. This repository supplies the economics methods and roles. Research Kingdom v2.0.2 is the source for the current /4 workflow and verifier. Retain the actual Skill version and path, repository commit if available, role definitions and workspace overrides used for the run. Keep the manuscript and assessment artifacts in the authorized workspace. [繁體中文評估指引](zh-Hant/evaluation-framework.zh-Hant.md#現行三院分數的適用範圍)
+A request to evaluate a whole paper, thesis or revision uses the [Three Institutes Charter](../research-kingdom/references/three-institutes.md) of Research Kingdom. Each lead counts one score from 0 to 100 with the [institute scores](../research-kingdom/references/institute-scores.md) and estimates the [expected influence](../research-kingdom/references/expected-influence.md). This page says what economics adds. [中文說明](zh-Hant/system-and-benchmark.zh-Hant.md)
+
+## The first line of every report
+
+**Does the work end with how an economy runs, or with its own object?** Copy its widest claim, take the market, the product, the country and the policy out, and read what is left. [The decisive test](../research-kingdom/references/system-thinking.md#the-decisive-test-take-the-object-out)
+
+| The work ends with | Without the object | Verdict |
+| --- | --- | --- |
+| "The subsidy raised employment by two percent and should be extended." | A measure raised a number and should continue. | `PHENOMENON` |
+| "Firms hired workers whom their rivals then lacked, the rivals raised wages, and the subsidy ended as higher pay for the same people." | Help for some is taken from the others, whose answer uses it up. | `SYSTEM`, if the work shows both steps |
+
+These sentences are invented. A `PHENOMENON` can be careful, useful and worth publishing. It is filtered out all the same, with a Taste score below 50 and no formal grade. Tell the author which link is missing and which sentence the present results could already carry.
+
+## The bar
+
+Lock the benchmark `economics` into the plan. It names the works that a new one stands beside and the demands of the strictest economists on proof.
+
+```sh
+python research-kingdom/scripts/benchmark.py show economics
+```
+
+Economic history, law, engineering or medicine may enter an economics journal, and still another field decides what counts as proof there. When the list does not cover the work, have agents [build a benchmark](../research-kingdom/references/benchmark.md#build-one-when-none-fits) first. Without one every score stays provisional.
 
 ## Set the basis for comparison
 
-Before scoring, record the field, the research design, the nature and scope of the main claim, the evidence it indispensably requires, and the review scope. Choose these from the actual research question and claimed contribution. The absence of an evidence source does not change the kind of claim the manuscript makes.
+Record the field, the design, the kind and the scope of the main claim, the evidence that it cannot do without, and the scope of the review. Take these from the actual question of the work. A source that is missing does not change the kind of claim that the text makes.
 
-| Claim under review | What the review should check |
+| Claim | What it needs |
 | --- | --- |
-| Theoretical result under stated assumptions | Trace the proposition to its assumptions, definitions and proof. Locate counterexamples and the conditions under which the result changes. Regression falls outside this claim unless the paper also makes an empirical claim. |
-| Descriptive or associational result | Check what the sources measure, the sample and units, uncertainty and whether the claimed pattern is reproducible on the available evidence. |
-| Empirical causal or policy effect | Check that the empirical comparison and identification assumptions can isolate the stated effect. An association by itself leaves this evidence requirement unmet. |
-| Simulation or numerical implication | Verify the setup, inputs, reproducibility and the boundary of the inference. Real-world performance requires validation adequate to that additional claim. |
+| A theorem under stated assumptions | The path from the assumptions to the result, a search for counterexamples and the conditions under which the result changes. A regression is outside this claim. |
+| A description or an association | What the sources measure, the sample, the units, the uncertainty, and whether the pattern can be found again in the same evidence |
+| A causal effect or the effect of a policy | A comparison and identifying assumptions that isolate the effect. An association by itself leaves this requirement unmet. |
+| A result of a simulation | Setup, inputs and a run that others can repeat. A statement about the real world needs its own validation. |
 
-Name a materially irrelevant method or check as out of scope when it might otherwise confuse the reader. It earns no credit and moves no weight to other items. A missing or unverified requirement for the central claim leaves a full-scope assessment open. A supported narrower result may receive a scoped provisional score. For an average, all three actual assessed scopes must match each other. Record when only a narrower scope supports the number. Use NE where the available support is inadequate even for that judgment.
+A method that the claim does not need is out of scope. It earns nothing and moves no weight elsewhere. If evidence is missing that the central claim cannot do without, the full score stays open and a narrower one may be given for its own scope. Compare two numbers only when the questions, the kinds of claim, the burden of proof, the coverage, the benchmark and the scoring rules match.
 
-The published number is a holistic judgment **within the stated field, design, claim and evidence scope**. Compare two numbers only when the questions and kinds of claim are materially comparable, their designs carry equivalent evidentiary requirements, and their review coverage and scoring protocols match. Share qualitative differences across unmatched studies. A topic label or shared 0–100 scale supplies insufficient grounds for a ranking.
+## The agents
 
-## Dispatch and retain independent work
+The records use the names of the roles. The agents carry the same names with hyphens. Some keep the name under which this plugin first published them.
 
-For a current whole-manuscript assessment, use Research Kingdom's `institute_review.py first-read-card` and `prepare-turn-2` under /4. Use scoped specialist dispatch for a narrower request. Replay pinned reviews with the recorded protocol and version.
+| Role in the records | Agent |
+| --- | --- |
+| `research_council`, `research_question`, `research_methods`, `research_evidence`, `research_publication`, `research_discipline`, `research_journal_strategy` and all `research_quality_…` | the same with hyphens, such as `research-council` and `research-quality-lead` |
+| `research_creative_chair`, `research_creative_core` and the other six of the committee | `creative-chair`, `creative-core` and so on |
+| `research_originality` | `novelty-comparator` |
+| `research_visuals` | `figure-reviewer` |
+| `research_language` | `statement-auditor` |
+| `research_reader` | `independent-reader` |
+| `research_author_liaison` | `author-requirements-liaison` |
+| `research_writer` | `narrative-writer` |
 
-1. Lock the work ID, manuscript version and hash, requested scope, comparison basis and common evidence. Record core proposition status as approved, candidate or absent. Read-only assessment can proceed in any state. Approval status alone has no effect on a score or the availability of a score. Recover the manuscript's actual argument and the strongest interpretation its evidence can support. Compare these with the exact approved proposition after the independent reading when one exists. Report a new interpretation independently of the author's writing decision.
-2. Use the host's native Agent tool to start separate sessions for Prof. Dr. Edmund Lu (Scientific Assessment), Prof. Dr. Alexander Gu (Economic Thought and Scholarly Taste) and Prof. Dr. Benjamin Meng (Research Advancement). Give each lead the same manuscript-only first-reading input and neutral assignment, with its role identity and relevant discipline. Keep companion evidence, author expectations and proposition files, reviews, other readings, draft scores and examples out of the first input. Save the exact input, returned run ID, time and original reply.
-3. Dispatch the applicable specialists. Ask each to retain an independent interpretation of the concrete evidence and the hypothesis, explanation or inference it supports. Give the seven Taste specialists the same locked manuscript and applicable evidence. Preserve each actual reply and its source locations. The specialists own their academic judgments and give no current scores. Keep source permissions and cross-institute independence.
-4. Use the shared [Research Kingdom handoff and verification commands](https://github.com/CPYMSU/research-kingdom/blob/v2.0.2/skills/research-kingdom/references/three-institutes.md#record-and-verify-a-run) to bind the original first reply, shared evidence and institute-specific original specialist records. Continue the same lead run. Retain material disagreement and test the strongest alternative using the findings, the actors' decisions, model assumptions, counterevidence and the conditions under which the inference changes. Trace the result to a scholarly judgment about what the paper establishes and why it matters. The report records the result of that reasoning in the lead's own words. Validation checks the records. Judges are responsible for how they reasoned and the host establishes what was actually shared.
-5. Compare the closest materially matched primary work and a relevant field-leading original study. Locate and explain their research questions, findings, evidence, mechanisms and scope of inference. State where the manuscript changes the existing understanding. Nobel-related examples can help locate the original work. For each comparison record the portion actually read, relevant original location, fit as `MATCHED` or `PARTIAL` and why. A matched closest reference is required for an assessed number. If the match or key evidence remains open, use a supported scoped provisional judgment or NE. [Nobel case index](nobel-calibration.md)
-6. Each lead issues a substantive conclusion and one holistic 0–100 score or NE. Scientific Assessment records `evidence_checks` for each registered requirement with `id`, `status`, `location` and `reason`. Use `SUPPORTED`, `MISSING`, `UNVERIFIED` or `CONTRADICTED`. Missing or unverified indispensable evidence calls for an appropriate scientific HOLD or FAIL and keeps the full-scope academic score open. A supported narrower assessment keeps its own scope and provisional state. Contradiction requires FAIL. Preserve sealed judgments before any exchange. Use the [report template](../templates/report.md) for the submitted manuscript, not the score sheets of a historical method edition.
+`core-proposition-reviewer` reconstructs the argument of an economics manuscript and is the best first specialist for Scientific Assessment. `discipline-calibration-council` checks rubrics and can serve as the challenger of a new benchmark.
 
-## Taste interpretation and composition
+## Run the assessment
 
-Read-only Scholarly Interpretation uses the Taste Chair and seven specialists. Study how the conditions, information and feasible choices explain different outcomes. Test whether multiple mechanisms can operate together, what the evidence can distinguish and what would change the conclusion. Establish separately what the current text communicates, what the existing evidence supports but the text leaves implicit, and what would require further research. A deeper supported interpretation is a scholarly finding. A prospective mechanism has its own research status and adds no credit to the submitted work. Relevant author guidance may be shared later without making an adopted writing brief a scoring requirement.
+Work in a private folder. The commands are those of the [charter](../research-kingdom/references/three-institutes.md#record-and-verify-a-run), and the programs lie in this Skill.
 
-Scholarly Composition uses the author-confirmed proposition, applicable confirmed author brief and separate writing authorization. The Chair retains independent judgment while integrating the specialists' positions and directing the writing. [Composition workflow](creative-committee.md)
+```sh
+python research-kingdom/scripts/institute_review.py plan --work-id PAPER --source manuscript.md --version v3 --scope "Full manuscript" --comparison-basis basis.json --benchmark economics --out joint.json
+python research-kingdom/scripts/institute_review.py first-read-card joint.json academic --out academic.card.json
+```
 
-## Present the score, scope and execution separately
+1. Start `research-council`, `creative-chair` and `research-quality-lead` in fresh contexts, each with the manuscript, a neutral task and nothing else. Save every reply word for word before you go on.
+2. Start the specialists. They work alone and give no scores.
+3. Seal the first reading and go on with the same lead. It now receives its specialists' replies, the evidence, the state of the proposition and the benchmark.
+4. Each lead reads the closest primary work and works of the benchmark, does a piece of the work itself and decides its twenty statements with quoted passages. Give a second reader, if possible on another AI model, the same statements.
+5. Seal the three judgments before anybody exchanges them, then check them together and write the [report](../templates/report.md).
 
-Display each lead's original number or NE, the requested and actual assessed scopes, material disagreements, execution state and scientific status. Three supported numeric assessments of the same scope can yield an equal-weight mean even if a judgment or the execution is provisional. Label this mean provisional and withhold formal grade. A scientific HOLD or FAIL makes an eligible mean diagnostic and withholds formal grade. A missing lead, NE, or mismatched assessed scopes leaves the mean unavailable. Three complete, independently supported judgments on an eligible common scope can qualify for formal grading under the current Research Kingdom rules. Keep the exact original ratings when the institutes confer.
+A complete assessment of an economics paper also records the [capacity score](../research-kingdom/references/comprehensive-research-score.md). `research-council` owns CR03 and CR04, `creative-chair` CR01 and CR06, and `research-quality-lead` CR02 and CR05.
 
-Record **single-model role perspectives**, **partial review** or **unverified isolation** when those describe the work performed. Use names and titles as fictional role identifiers. Report separately which original readings are available. Running the same model in genuinely separate contexts can preserve contextual independence without claiming statistical independence. Never invent run IDs, completed readings or references. A justified provisional mean from role perspectives represents only those perspectives.
+If the host cannot open separate contexts, call the result a set of role perspectives of one model. Never invent a run, a reading or a reference.
 
-## Optional scored benchmark
+## Read the results together
 
-The closest and exemplary works normally inform the judgment through their evidence. Run a second numerical review only when the user asks to score a comparable paper. Check the primary paper's field, question, research design, evidence requirements and full-text availability. Compare complete, verified reviews on a compatible scope and rule edition. Disclose the actual proposition status for both works. In the absence of adequate peer evidence or a comparable assessment, describe the narrower evidence comparison or report a supported, explicitly scoped provisional result.
+Show the verdict on the system, the benchmark, the three scores, the scope that each lead really examined, the execution and the scientific status. The mean needs three numbers for the same scope. It is provisional while a judgment or the execution is provisional, and it is diagnostic when the science is on HOLD or FAIL. A `PHENOMENON` gives the mean the status `FILTERED`. The three numbers stay visible, and the opening of the report also says when an institute expects a great influence all the same.
 
-Reproduce /1 weighted, /2 holistic and Research Kingdom v1.9.0 /3 assessments under their own recorded rules and sources. Manuscript changes, governance and appointments retain their separate authority.
+## A second paper beside this one
+
+The closest work and the works of the benchmark inform the judgment through what they show. Score a second paper only when the user asks for it, and then under the same plan, the same benchmark and the same rules.

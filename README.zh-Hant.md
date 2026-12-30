@@ -1,121 +1,125 @@
 # 經濟學研究評估體系
 
-本項目把經濟學論文和學位論文的評估寫成有版本的標準，並做成 Claude Code 插件。插件包含 `econ-paper-review` 技能、稿件評審與學科校準角色、審查模板與驗證程式。
+**您的論文讓人對經濟怎樣運行多懂了什麼？**
 
-全文評估預設採用 Research Kingdom 的三院唯讀流程。評審從鎖定稿件與證據重建核心論點，可登記為已核准、候選或缺失。局部評審交付附有證據定位的定性報告。創作另依作者已核准的核心論點進行。獲作者授權後，委員會把採納的修訂意見逐項連到新稿的位置與核對結果。作者因此能追查哪一個推論改變了，以及依據是什麼。 [架構圖、執行順序與設計理由](ARCHITECTURE.zh-Hant.md) · [English](ARCHITECTURE.md)
+這個 Claude Code 插件評估經濟學論文、學位論文和研究計劃。它把每一篇作品與經濟學最偉大的作品放在一起，過濾掉停在現象上的論文，並把每一項主張追查到證據。它也可以召集委員會解讀稿件，幫助作者修改。
 
-品味院從人的處境出發，解釋資訊、預期與可行選擇如何形成不同決策，以及決策如何影響其他人的成本、利益與風險。各專家以原技術角色提交獨立解讀、證據位置與分歧。三位院長獨立初讀，聽取各自院內意見，對照最接近的原始研究和相關領域的優秀原作後各自給分。報告分別列出三個分數、評估範圍、執行情況和科學狀態。三個同範圍、有據的數字可計等權平均，包括明示的暫評。實質科學問題未通過、待查或評價暫定時不授正式品級。 [人事名冊](skills/econ-paper-review/references/personnel-registry.json) · [三院流程](skills/econ-paper-review/references/three-institutes.md)
+它是 [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 3.6.0 的經濟學版，自帶那套 Skill 的完整副本，所以只需要安裝一次。
 
-分數須附上專業領域、研究設計、主張及證據要求。只有評審規則、範圍和研究要求實質相當的作品，才適合比較數字。主張不可缺少的證據尚未核驗時，完整分數留空。想另外評一篇同類論文，可主動提出要求。 [分數的適用範圍](skills/econ-paper-review/references/zh-Hant/evaluation-framework.zh-Hant.md#現行三院分數的適用範圍)
+[安裝](#安裝) · [架構說明](ARCHITECTURE.zh-Hant.md) · [English](README.md) · [更新記錄](CHANGELOG.md)
 
-## 機構與 Agent
+作者是俄羅斯人民友誼大學（RUDN）的經濟學研究者 Peiyuan Cai。[作者與研究](#作者與研究)
+
+## 從現象到系統
+
+研究可以從一家商店、一種產品或一條規則開始，數據和數學也可以很具體。它最後要說清楚背後的系統怎樣運行：許多人各自的決定怎樣形成誰也沒有打算造成的結果，價格、預期、習慣或規則又怎樣改變他們接下來的決定。
+
+決定性的檢驗，是把研究對象從最寬的那句主張裡拿掉。下面的句子是虛構的。
+
+| 論文的最後一句 | 拿掉研究對象之後 | 判定 |
+| --- | --- | --- |
+| 「補貼使就業增加了百分之二，應當繼續實行。」 | 某項措施提高了某個數字，應當繼續。 | `PHENOMENON` |
+| 「得到補貼的企業招走了同行的工人，同行只好提高工資，最後補貼變成了同一批人的加薪。」 | 給一部分人的幫助取自其他人，其他人的應對又把它抵消掉。 | 兩步都有證據時是 `SYSTEM` |
+
+判為 `PHENOMENON` 的論文可以做得很仔細，也可以有用，值得發表。它仍然會被過濾掉：學術品味低於 50 分，不給正式等級，報告第一句就說明這一點。作者會知道缺少哪一個環節，以及現有結果已經可以支持哪一句話。[標準、基準與分數](skills/econ-paper-review/references/zh-Hant/system-and-benchmark.zh-Hant.md)
+
+## 評分之前，基準已經定好
+
+[經濟學基準](skills/econ-paper-review/research-kingdom/references/benchmarks/economics.json)列出改變了經濟學認識或做法的作品，也列出最嚴格的經濟學者要求什麼證明。評審開始前，它就鎖進計畫，之後誰都不能改動。
+
+**沒有合適的基準時，先由 Agent 建立一份。** 兩位建立者各自查找，互不知道對方的結果，也不知道要評的是哪一篇論文。每個來源都要打開核對，再由第三位 Agent 想辦法推翻每一條，經得起的才留下。基準完成之前，所有分數都只算暫評。[怎樣建立基準](skills/econ-paper-review/references/zh-Hant/system-and-benchmark.zh-Hant.md#用什麼作基準)
+
+## 三個院，三個問題
 
 ```mermaid
 flowchart TD
-    A["作者<br/>確認核心論點與授權修訂"]
-    A --> P["經濟學插件"]
-    A --> R["Research Kingdom<br/>共用的全文評分流程"]
-    P --> Q["定性評審與學科校準"]
-    P --> T["學術品味委員會<br/>主席與七位專家<br/>作者聯絡官協助授權創作"]
-    R --> S["學術評估院<br/>Prof. Dr. Edmund Lu"]
-    R --> U["學術品味院<br/>Prof. Dr. Alexander Gu"]
-    R --> K["科研成果院<br/>Prof. Dr. Benjamin Meng"]
+    A["鎖定的稿件和鎖定的基準"]
+    A --> S["科學評估院<br/>仔細的讀者有多大把握相信主張是真的？"]
+    A --> T["經濟思想與學術品味院<br/>讀者是不是更明白世界怎樣運行？"]
+    A --> R["科研成果院<br/>現在知道或做到了什麼以前沒有的？"]
+    S --> J["報告，第一句說明論文有沒有走到系統"]
+    T --> J
+    R --> J
 ```
 
-定性評審和稿件解讀可使用插件的 Claude Code 角色。完整評分由 Research Kingdom 三位院長各自出具一項整體分數。圖中姓名為虛擬 AI 角色。 [詳細 Agent 分工圖及權限](ARCHITECTURE.zh-Hant.md#機構與-agent-分工)
+沒有人直接選一個分數。每位院長判斷二十個關於論文的陳述，成立就必須引用原文證明。幾乎每篇論文都做得到的值 2 分，很少作品做得到的值 8 分，所以分數可以從 0 分散到 100 分。另一位讀者獨立判斷同一批陳述。除了分數，每個院還要估計，十年後這篇論文會超過 100 篇同類論文中的幾篇。[分數怎樣得來](skills/econ-paper-review/references/zh-Hant/system-and-benchmark.zh-Hant.md#分數怎樣得來)
 
-它對每一篇稿件提出五個問題：
-
-- **核心論點是甚麼？** 用一段完整的論述說清楚：經濟學思想、方法、證據、機制、邊界和現實意義。
-- **研究有沒有價值？有沒有新意？**
-  - 從具體證據推導論文增加了什麼知識、在哪些條件下成立，以及它改變哪個判斷。
-  - 院長對照最接近的原始文獻及相關領域的優秀研究。適合的諾獎相關原作可供比較思想深度及論證方式。
-  - 圖表要實際看過才評。
-- **研究是否可靠？**
-  - 有五道硬性門檻：誠信與資料、理論正確、證據匹配、合規與獨立貢獻、可核驗。任何高分都不能抵銷門檻缺陷。
-  - 須寫明實際達到的查核深度。
-- **讀者能否看懂？** 按需求進行整體、抽樣或逐句診斷，可另行安排獨立讀者。
-- **讀者能否從文字掌握可靠的主張？** 記錄誤導、語意障礙、證據越界和有據內容的遺漏。
-
-評估模式唯讀，交付有據學術評價。品味委員會由七位專家協作解讀全文，再由獨立主席統整。獲授權時才將主席的整合成果寫入新版本。L、Q、W 用於診斷，科學要求依 G 和實際證據判斷。 [語言診斷](skills/econ-paper-review/references/language-diagnostics.md) · [品味委員會](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md)
-
-主席先在全新工作階段只讀鎖定稿件。協調者原樣保存初讀後，才在同一次執行中提交七方意見。主席先帶領聯合解讀，再開始撰寫。摘要就是核心論點面向讀者的表達，交代證據改變了甚麼經濟判斷以及為甚麼。六項指標的每個肯定判定都須附確切稿件版本、段落或句子位置及逐字核對的原文。重新立論保留凍結協議、檢驗規格及原確認性或事後探索性標籤。 [主席定論](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md#主席的完整定論)
-
-創作由作者需求對接 Agent 整理並核對版本化指導文件，主席在第二輪讀取並記錄如何處理各項要求。唯讀學術解讀可在獨立閱讀後使用適用的作者背景。未形成寫作指導文件時，仍可完成獨立評估。 [作者指導文件](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md#作者指導文件)
-
-每篇論文由獨立核心論點文件保存作者核准的確切版本。全文評估先獨立重建稿件的主張，然後比較核准版本。唯讀解讀可以交付證據支持的新觀點。要將它採為論文的正式核心論點，須提出確切文字和證據並取得作者核准。 [核心論點流程](skills/econ-paper-review/references/core-proposition.md)
-
-已授權改稿時，主席先建立具版本的評審修訂意見，逐項記錄採納決定、改法及核對方式。撰稿者依該版本修改，並在新稿逐項記錄落點和核對結果。 [評審修訂意見流程](skills/econ-paper-review/references/revision-opinions.md)
-
-摘要、核心論點與引言專家各自形成學術見解，選擇適合的語氣與論述方式。獨立初讀和學術抽象後，正式撰寫核心論點時讀一份完整、獲授權的 MK 範例，以及一份完整、適用的諾獎相關論點。無獲授權的 MK 範例時，用公開虛構的完整範例。評估意見可供參考。 [各自的學術判斷與文字風格](skills/econ-paper-review/references/zh-Hant/creative-committee.zh-Hant.md#各自的學術判斷與文字風格)
-
-## 三層評估
-
-| 層級 | 報告內容 |
-| --- | --- |
-| 通用科研評估 | 三院獨立定論及實質科學門檻 |
-| 學科專項尺度 | 經外部案例校準並由議會與用戶核准的 0–5 分學科契合度 |
-| 機構及評審場景 | 按學位委員會、期刊等具體要求逐項核查準備度 |
-
-首個草案涵蓋俄羅斯 5.2.5 世界經濟學的國際貿易研究，另附 RUDN 評審場景資料。每一層的依據和結果獨立記錄。[學科校準指引](skills/econ-paper-review/references/zh-Hant/discipline-calibration.zh-Hant.md) · [5.2.5 草案](skills/econ-paper-review/references/profiles/world-economy-5.2.5.md)
-
-## 審查內容
-
-| 部分 | 內容 | 尺度 |
-| --- | --- | --- |
-| CP01–CP06 | 核心論點：立論、方法、證據、機制、邊界、價值 | 充分／部分／缺失 |
-| A/N/V、D/E/C | 學術品質、知識增量、圖表及學位論文評估 | 現行作為定性參照，原權重供歷史評審復現 |
-| G1–G5 | 硬性門檻 | PASS／FAIL／UNKNOWN |
-| R0–R3 | 實際查核深度 | — |
-| L02–L06 | 獨立語言與論證品質診斷 | 定性診斷。L04 按段落或論證單元評估。 |
-| Q01–Q08、Q-T1–Q-T6 | 學術表述有效性 | 有據診斷 |
-| FR-V1.0、J1–J7 | 歷史方法的全文及質性評審 | 依版本重現 |
-| 品味委員會 | 七位專家聯合解讀，獨立主席統整 | 定性判斷 |
-| W | 有據主張、適用條件和證據的保全 | 有據診斷 |
-
-每一項主張都標明證據類型：
-- T：理論；
-- D：描述；
-- A：統計關聯；
-- I：已識別的因果效應；
-- U：尚未驗證。
-
-## 安裝與使用
+## 安裝
 
 在 Claude Code 對話中輸入：
 
-```
-/plugin marketplace add CPYMSU/econ-research-evaluation
-/plugin install econ-research-evaluation@econ-research-evaluation
+```text
+/plugin install econ-research-evaluation --marketplace CPYMSU/econ-research-evaluation
 ```
 
-之後可以直接說：
-- 「按期刊論文評估 paper.docx，交付唯讀報告。」
-- 「召集七位專家解讀 paper.docx，交付共同見解。」
-- 「將已確認的委員會成果另存為授權的新稿。」
-- 「thesis.pdf 的核心論點是甚麼？」；
-- 「逐句審查 draft.md 的引言」。
-- 「為國際貿易博士論文建立學科專項評分草案，並單獨列出答辯委員會的正式要求」。
+或者在終端機執行：
+
+```sh
+claude plugin install econ-research-evaluation --marketplace CPYMSU/econ-research-evaluation
+```
+
+**只安裝 Skill。** 把 `skills/econ-paper-review` 複製到 `~/.claude/skills` 或專案的 `.claude/skills`，再寫入一次 Agent，以後每次更新也要重寫。
+
+```sh
+python scripts/shared_skill.py agents ~/.claude/agents/econ-paper-review
+```
+
+**其他工具。** 使用 Codex 時，把同一個資料夾複製到專案的 `.agents/skills`，或者用 GitHub CLI 安裝。
+
+```sh
+gh skill install CPYMSU/econ-research-evaluation econ-paper-review --agent codex
+```
+
+## 使用
+
+直接說要做什麼。
+
+- 「評估 paper.docx，先告訴我它有沒有走到系統，還是停在現象上。」
+- 「結果一節裡哪些主張是因果主張？研究設計能證明什麼？」
+- 「thesis.pdf 的核心論點是什麼？」
+- 「請主席和七位專家一起解讀這篇稿件。」
+- 「這篇論文研究灌溉法。先為這個領域建立基準，再評估它。」
+- 「為國際貿易博士論文建立學科評分表，並單獨列出答辯委員會的要求。」
 
 也可以直接調用技能：`/econ-research-evaluation:econ-paper-review 路徑`。
 
-其他工具（例如 OpenAI Codex）的用法：
-- 把 `skills/econ-paper-review` 複製到 `.agents/skills/`；
-- 或讓代理先讀根目錄的 `AGENTS.md`。
+評估只讀不改，不會動稿件，也不會開始修訂。完整評估至少使用六個 Agent，開始之前會先告訴您數量。
 
-## 現況與限制
+## 您會收到什麼
 
-- 權重和門檻是作者自己的內部標準，尚未經大量稿件校準。
-- 這套體系不是任何大學、學位委員會或期刊的官方制度。
-- AI 審查會出錯。每一項評分都是附理由的審查判斷，使用者須核對理由。
-- 學位論文類最初為世界經濟專業的博士論文制定，用於其他學科或院校時須另行校準。
+| 要求 | 結果 |
+| --- | --- |
+| 評估一篇論文 | [報告](skills/econ-paper-review/templates/report.md)：有沒有走到系統、各項主張和證據、三個分數和理由、預期影響力，以及最能提升這篇論文的改動 |
+| 檢查一項主張或一節 | 有位置、有理由的意見，並說明它對主張意味著什麼 |
+| 找出或撰寫核心論點 | [七步](skills/econ-paper-review/references/core-proposition.md)連成的一個論證，只有作者可以核准 |
+| 解讀稿件 | 主席的定論和七位專家的解讀 |
+| 修訂 | 作者核准論點和改動之後，另存一份新稿 |
 
-## 來源與授權
+## 檢查什麼
 
-公開方法版 1.6 採用現行 MK V2.5 語言診斷。MK V2.6 的創作流程由七位專家協作，再由獨立主席決定學術表達。鎖定的診斷分數按原版本重現。
+- **每項主張屬於哪一種。** T 是理論，D 是描述，A 是統計關聯，I 是已識別的因果效應，U 是尚未驗證。關聯不會因為說法改變就成為原因。
+- **機制。** 誰在作決定，知道什麼，想要什麼，真正能選什麼，別人又怎樣應對？
+- **證據。** 五道門檻檢查誠信與資料、理論、主張與證據是否相符、合規，以及別人能否核驗。門檻不通過，分數再高也不能抵消。報告會寫明實際查到多深，從 R0 到 R3。
+- **最接近的前人研究。** 把最接近的結果墊在論文下面，剩下的才是新意。
+- **文字。** 說得比證據多或少的句子，以及讓讀者看不懂的段落。
 
-中文原文見 `skills/econ-paper-review/references/zh-Hant/evaluation-framework.zh-Hant.md`；英文與中文不一致時，以中文為準。
+沒有看到或沒有驗證的，一律保持未定，不當作零分，也不當作通過。
 
-授權：
-- 程式、模板及 JSON 檔案採用 MIT 授權；
-- 規則文字及說明文件採用 CC BY 4.0，引用時請註明「CPYMSU, Economics Research Evaluation Framework」。
+## 目前的狀態與限制
+
+- 這套標準是作者自己定的，比大多數期刊的實際做法更嚴，不是任何大學、學位委員會或期刊的官方標準。
+- 兩個 Claude 模型對十一篇已發表或虛構的作品作了同樣的系統判定，對品味的陳述有 95% 判得一樣，對其他陳述有 92% 判得一樣。其他公司的模型還沒有測試過。
+- AI 評審會出錯。接受一項判斷之前，請先看它引用的原文和理由。
+- 舊版的加權分數留在自己的尺度上，可以[按原規則重現](skills/econ-paper-review/SKILL.md#historical-replay)，不能與現在的分數比較。舊版規則的中文正本是[評估框架](skills/econ-paper-review/references/zh-Hant/evaluation-framework.zh-Hant.md)，中英文不一致時以中文為準。
+
+## 作者與研究
+
+**Peiyuan Cai** 是本項目的作者和維護者，學術單位是俄羅斯人民友誼大學經濟系經濟與數學建模教研室。[RUDN 教研室資料](https://eng.rudn.ru/science/conferences/international-competition-of-student-project-management-quotskyrocket-projectquot) · [期刊記錄中的單位](https://1economic.ru/lib/127434)
+
+作者的研究目標是建立**從微觀到宏觀的數學橋樑**：企業關於價格、生產和貿易夥伴的決定，怎樣加總成通脹、產業產出和貿易的變化？
+
+## 授權
+
+- 程式、模板和 JSON 檔案採用 MIT 授權，見 [LICENSE](LICENSE)。
+- 規則文字和說明文件採用 CC BY 4.0，見 [LICENSE-docs.md](LICENSE-docs.md)。引用時請註明「CPYMSU, Economics Research Evaluation Framework」。
+- Research Kingdom 副本採用 MIT 授權，見[它的授權文件](skills/econ-paper-review/research-kingdom/LICENSE)。

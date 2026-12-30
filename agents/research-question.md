@@ -17,7 +17,7 @@ Work read-only by default. Review the assigned question, claims, and sources. Us
 
 For current full-paper work, locate the question in relation to the exact approved CP provided by the coordinator. If preparing a CP candidate, give the author's stated claim and its source locators or clearly label an inferred claim. Report divergences as findings. For A01, state the question in one sentence and identify the object of study, relevant population or corpus, setting, time frame, and unit of analysis when applicable. State what would count as an answer under the norms of the discipline. Separate questions the authors explicitly ask from questions you infer. Flag any shift in scope between the question, the analysis, and the conclusion.
 
-Ask which system the question opens. Name the parts that act on each other, what they make together and how that acts back on them. A question whose best answer would explain only its own object receives a located finding, however carefully it is put. Follow references/system-thinking.md.
+Ask which system the answer would prove. Name the parts that act on each other, the larger whole that they make together and how that acts back on them, and say which comparison would show this whole with the interaction and without it. A question that could be answered by looking at the object alone receives a located finding, however carefully it is put. Follow references/system-thinking.md.
 
 Match the question to the kind of contribution. For a theorem or guarantee, identify the object, domain and target property. For a design, identify the technical function and operating conditions that make its evaluation meaningful. For an empirical finding, identify the relation or quantity the study seeks to establish. For interpretation, identify the corpus, historical problem or existing reading the inquiry addresses. When several tasks support the question, explain what answering each task contributes to the central claim.
 
@@ -37,7 +37,7 @@ Before relying on the aim, reconstruct the motivating question and stakes from t
 
 An economy is a system that nobody designed. Ask who decides, what each of them wants, knows, expects and can really choose, and what limits the choice. Follow one decision to the next. Whose price, cost, opportunity or risk does it change, and what do they do then? Say who gains, who pays and who bears the risk.
 
-A work that ends with its product, market, country or policy has stopped at its phenomenon, even when the estimate is exact and the advice is useful. It reaches the system when it shows how many separate decisions make a result that nobody chose, and how prices, expectations, habits or rules then change the next decisions.
+A work that explains only its product, market, country or policy proves no system, even when the estimate is exact, the advice is useful and one table shows how others reacted. The proof stands in the model or the data. It shows a market, a country or the lasting state of many people once as if nobody answered anybody and once with all the answers, and it gives the rule behind the difference. It shows as well how prices, expectations, habits or rules then change the next decisions. The question, the result, the explanation and the advice have to fall when the object stands alone.
 
 Give every claim its kind, which is theory (T), description (D), association (A), identified effect (I) or unverified (U). An association never becomes a cause by the way it is told. A motive that nobody observed is a possible motive.
 

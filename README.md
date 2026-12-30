@@ -2,9 +2,9 @@
 
 **What does your paper teach about how an economy runs?**
 
-This plugin for Claude Code evaluates economics papers, theses and proposals. It holds each work against the greatest works of economics, filters out work that stops at its phenomenon, and traces every claim to its evidence. It can also interpret a manuscript with a committee and help the author to revise it.
+This plugin for Claude Code evaluates economics papers, theses and proposals. It holds each work against the greatest works of economics, filters out work that proves no system, and traces every claim to its evidence. It can also interpret a manuscript with a committee and help the author to revise it.
 
-It is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 3.6.0 and carries an exact copy of that Skill, so one installation is enough.
+It is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 3.7.0 and carries an exact copy of that Skill, so one installation is enough.
 
 [Install](#install) · [Architecture](ARCHITECTURE.md) · [繁體中文](README.zh-Hant.md) · [Changes](CHANGELOG.md)
 
@@ -12,16 +12,18 @@ Developed by Peiyuan Cai, an economics researcher at RUDN University. [Author an
 
 ## From the phenomenon to the system
 
-A study may begin with one shop, one product or one rule. Its data and its mathematics may be as particular as they need to be. It has to end with how the system behind the case runs. That means it shows how separate decisions make a result that nobody chose, and how prices, expectations, habits or rules then change the next decisions.
+A study may begin with one shop, one product or one rule. Its data and its mathematics may be as particular as they need to be. It has to prove the system behind the case. The analysis shows what separate decisions do to a whole on which many people depend, such as a market, a country or the lasting state in which they live, and how prices, expectations, habits or rules then change the next decisions. The question, the main result, the explanation and the advice all rest on this proof. A result that touches a system on the way does not count, and neither does a wise last sentence.
 
-The decisive test takes the object out of the widest claim. These sentences are invented.
+Two tests decide. Let the object stand alone, and the argument has to fall. Take the object out of the widest claim, and the sentence still has to teach a stranger something.
 
-| The paper ends with | Without the object | Verdict |
-| --- | --- | --- |
-| "The subsidy raised employment by two percent and should be extended." | A measure raised a number and should continue. | `PHENOMENON` |
-| "Firms hired workers whom their rivals then lacked, the rivals raised wages, and the subsidy ended as higher pay for the same people." | Help for some is taken from the others, whose answer uses it up. | `SYSTEM`, if the paper shows both steps |
+| The paper says | When its object stands alone | Without its object | Verdict |
+| --- | --- | --- | --- |
+| "The subsidy raised employment by two percent and should be extended." | The question, the result and the advice still stand, because nobody asked what the other firms did. | A measure raised a number and should continue. | `PHENOMENON` |
+| "It is not their intrinsic characteristics that trap people in poverty but their circumstances." | If what people own had no influence on the work that they can do, there would be no trap to find and no reason to give once and enough. | What holds people where they are lies in what surrounds them and not in what they are. | `SYSTEM` |
 
-A `PHENOMENON` can be careful, useful and worth publishing. It is filtered out all the same. Its score for scholarly taste stays below 50, it receives no formal grade, and the first line of the report says so. The author learns which link is missing and which sentence the present results could already carry. [The standard](skills/econ-paper-review/research-kingdom/references/system-thinking.md)
+The first sentence is of a common kind and belongs to no particular paper. The second comes from [*Why Do People Stay Poor?*](https://doi.org/10.1093/qje/qjab045) by Balboni, Bandiera, Burgess, Ghatak and Heil, which begins with the gift of a cow. [Real papers](skills/econ-paper-review/research-kingdom/references/system-papers.md) show how such a proof is done.
+
+A `PHENOMENON` can be careful, useful and worth publishing. It is filtered out all the same. The sum of its points for scholarly taste is divided by two, it receives no formal grade, and the first line of the report says so. The author learns which proof is missing, how the argument would have to be rebuilt and which real paper shows how it can be done. [The standard](skills/econ-paper-review/research-kingdom/references/system-thinking.md)
 
 ## A bar that stands before anybody scores
 
@@ -74,7 +76,7 @@ gh skill install CPYMSU/econ-research-evaluation econ-paper-review --agent codex
 
 Ask in plain words.
 
-- "Evaluate paper.docx and tell me first whether it ends at a system or at its phenomenon."
+- "Evaluate paper.docx and tell me first whether it proves a system or explains its object only."
 - "Which claims in the results section are causal, and what can the design establish?"
 - "What is the core proposition of thesis.pdf?"
 - "Let the Chair and the seven specialists interpret this manuscript."
@@ -126,7 +128,7 @@ skills/econ-paper-review/
 ## Status and limits
 
 - The standard is the author's own. It is stricter than the practice of most journals and is not the official standard of any university, committee or journal.
-- Two Claude models gave the same verdict on the system for eleven published or invented works. They agreed on 95 percent of the statements on taste and on 92 percent of the others. Models of other companies have not been tested.
+- Two Claude models read nineteen works alone and filtered out the same seven. They agreed on 94 percent of the statements on taste and on 92 percent of the others. Models of other companies have not been tested.
 - AI reviewers make mistakes. Read the quoted passage and the reason before you accept a judgment.
 - Weighted scores of earlier editions stay on their own scale and can be [replayed](skills/econ-paper-review/SKILL.md#historical-replay). They cannot be compared with current ones.
 

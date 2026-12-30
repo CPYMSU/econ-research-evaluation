@@ -4,7 +4,7 @@ This repository is the economics edition of [Research Kingdom](https://github.co
 
 ## When you use it
 
-- **Ask first whether the work ends at a system.** Take the object out of its widest claim and read what is left. A work that stops at its phenomenon is filtered out, however careful it is. [Standard](skills/econ-paper-review/research-kingdom/references/system-thinking.md)
+- **Ask first whether the work proves a system.** Let its object stand alone and see whether the question, the main result, the explanation and the advice still stand. Then take the object out of the widest claim and read what is left. A work that explains its object only, or touches a system on the way, is filtered out, however careful it is. [Standard](skills/econ-paper-review/research-kingdom/references/system-thinking.md)
 - **Never score without a benchmark.** Lock `economics` into the plan. When it does not cover the work, have agents [build one](skills/econ-paper-review/research-kingdom/references/benchmark.md#build-one-when-none-fits) first.
 - **Evaluation is read-only.** Revision and writing need a separate request, the author's approval of the exact proposition and a new file. The three institute leads alone give scores.
 - **Keep readings independent.** Each agent gets the manuscript and its own question. Record what really ran, and leave open what nobody has verified.

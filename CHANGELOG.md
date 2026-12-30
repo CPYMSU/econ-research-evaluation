@@ -1,5 +1,24 @@
 # Changelog
 
+## 3.7.0, 2026-12-31
+
+**The system has to be proven**
+
+- Give the verdict `SYSTEM` only to a work whose analysis proves the system and whose question, main result, explanation and conclusion all rest on this proof. A result that touches a system on the way and a wise last sentence count for nothing.
+- Ask what separate decisions do to a whole on which many people depend or in which they live. The work shows this whole with the interaction and without it, gives the rule behind the difference, and proves how the whole changes what people do next.
+- Decide with two tests. Let the object stand alone, and the argument has to fall. Take the object out of the widest claim, and a stranger still has to learn from it.
+- Divide the Taste sum of a `PHENOMENON` by two. In 3.6.0 it was capped at 48, so Taste scores of the two versions cannot be compared.
+- Tell the author which proof is missing, how the argument would have to be rebuilt and which real paper gives such a proof on which page. Never offer a closing sentence as the way out.
+
+**Real papers as examples**
+
+- Replace the invented positive examples. The core proposition now follows *Why Do People Stay Poor?* by Balboni and others (2022) through the seven moves, with the pages on which each step is proven. Weak examples stay invented and say so.
+- Carry `system-papers.md` of Research Kingdom. It follows seven subjects through real papers, names the place of every link and shows how to find such a paper in another field.
+
+**Copy**
+
+- Take Research Kingdom 3.7.0 into `skills/econ-paper-review/research-kingdom` and write all agents again.
+
 ## 3.6.0, 2026-12-31
 
 The plugin takes the number of the Research Kingdom version that it carries.

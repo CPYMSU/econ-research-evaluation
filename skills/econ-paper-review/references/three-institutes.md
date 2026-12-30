@@ -4,14 +4,14 @@ A request to evaluate a whole paper, thesis or revision uses the [Three Institut
 
 ## The first line of every report
 
-**Does the work end with how an economy runs, or with its own object?** Copy its widest claim, take the market, the product, the country and the policy out, and read what is left. [The decisive test](../research-kingdom/references/system-thinking.md#the-decisive-test-take-the-object-out)
+**Does the work prove how an economy runs, or does it explain its own object?** Let the object stand alone, so that it changes nothing for the others and they change nothing for it, and see whether the argument falls. Then copy its widest claim, take the market, the product, the country and the policy out, and read what is left. [The two decisive tests](../research-kingdom/references/system-thinking.md#two-decisive-tests)
 
-| The work ends with | Without the object | Verdict |
-| --- | --- | --- |
-| "The subsidy raised employment by two percent and should be extended." | A measure raised a number and should continue. | `PHENOMENON` |
-| "Firms hired workers whom their rivals then lacked, the rivals raised wages, and the subsidy ended as higher pay for the same people." | Help for some is taken from the others, whose answer uses it up. | `SYSTEM`, if the work shows both steps |
+| The work says | When its object stands alone | Without its object | Verdict |
+| --- | --- | --- | --- |
+| "The subsidy raised employment by two percent and should be extended." | The question, the result and the advice still stand, because nobody asked what the other firms did. | A measure raised a number and should continue. | `PHENOMENON` |
+| "It is not their intrinsic characteristics that trap people in poverty but their circumstances." ([Balboni and others, 2022](../research-kingdom/references/system-papers.md#from-a-television-to-poverty)) | If what people own had no influence on the work that they can do, there would be no trap to find and no reason to give once and enough. | What holds people where they are lies in what surrounds them and not in what they are. | `SYSTEM` |
 
-These sentences are invented. A `PHENOMENON` can be careful, useful and worth publishing. It is filtered out all the same, with a Taste score below 50 and no formal grade. Tell the author which link is missing and which sentence the present results could already carry.
+The first sentence is of a common kind and belongs to no particular paper. The second comes from a real one, and its evidence carries it. A `PHENOMENON` can be careful, useful and worth publishing. It is filtered out all the same. The sum of its points for Taste is divided by two, and it receives no formal grade. Tell the author what still stands, which proof is missing, how the argument would have to be rebuilt and which real paper shows how it can be done. Never offer a closing sentence as the way out.
 
 ## The bar
 

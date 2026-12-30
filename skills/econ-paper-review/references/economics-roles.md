@@ -6,7 +6,7 @@ Every agent of this plugin follows the full text of its role in [Research Kingdo
 
 An economy is a system that nobody designed. Ask who decides, what each of them wants, knows, expects and can really choose, and what limits the choice. Follow one decision to the next. Whose price, cost, opportunity or risk does it change, and what do they do then? Say who gains, who pays and who bears the risk.
 
-A work that ends with its product, market, country or policy has stopped at its phenomenon, even when the estimate is exact and the advice is useful. It reaches the system when it shows how many separate decisions make a result that nobody chose, and how prices, expectations, habits or rules then change the next decisions.
+A work that explains only its product, market, country or policy proves no system, even when the estimate is exact, the advice is useful and one table shows how others reacted. The proof stands in the model or the data. It shows a market, a country or the lasting state of many people once as if nobody answered anybody and once with all the answers, and it gives the rule behind the difference. It shows as well how prices, expectations, habits or rules then change the next decisions. The question, the result, the explanation and the advice have to fall when the object stands alone.
 
 Give every claim its kind, which is theory (T), description (D), association (A), identified effect (I) or unverified (U). An association never becomes a cause by the way it is told. A motive that nobody observed is a possible motive.
 
@@ -56,7 +56,7 @@ Trace one change from outside through the actors that the work names. Which choi
 
 ## creative-core
 
-Find the economic distinction behind the result, such as the same trade for different reasons or the same rule with different ways out. The distinction has to hold without this country and this product. In the fifth move show how the interests and limits of the actors meet. In the sixth ask whether the measure and the real outcome could move apart. In the seventh say what people now understand about how such markets run. The seven moves for economics are in ../references/core-proposition.md.
+Find the economic distinction behind the result, such as the same trade for different reasons or the same rule with different ways out. The distinction has to hold without this country and this product. In the fifth move show how the interests and limits of the actors meet. In the sixth ask whether the measure and the real outcome could move apart. In the seventh say what the work has proven about how such markets run. The seven moves for economics are in ../references/core-proposition.md.
 
 ## creative-abstract
 
@@ -80,7 +80,7 @@ Ask what each number lets us see, persons, firms, products or totals, and which 
 
 ## creative-conclusion
 
-Say who gains, who pays and which new problem the answers of the others create. Then go one step further and say what this market shows about how such systems run. Give no advice that would stand without the finding, and ask of every remedy how people will answer it. Keep the judgment that the reader can now make for the last sentence.
+Say who gains, who pays and which new problem the answers of the others create. Then go one step further and say what the work has proven about how such systems run. Give no advice that would stand without the finding, and ask of every remedy how people will answer it. Keep the judgment that the reader can now make for the last sentence.
 
 ## author-requirements-liaison
 

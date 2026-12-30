@@ -9,9 +9,9 @@
 | Agents and models | |
 | Date | |
 
-## Where the work ends
+## Does the work prove a system?
 
-[`SYSTEM`, `HALF` or `PHENOMENON`. Quote the widest claim word for word with its place. Take the market, the product, the country and the policy out and say what a stranger still learns. For `HALF` and `PHENOMENON` name the first missing link, the passage that comes closest, and the sentence that the present results could already carry. Mark the sentence as a proposal. When an institute expects a great influence all the same, say so here.]
+[`SYSTEM`, `HALF` or `PHENOMENON`. Say for the question, the main result, the explanation and the conclusion, each with its place, whether it falls or stands when the object stands alone. Quote the widest claim word for word. Take the market, the product, the country and the policy out and say what a stranger still learns. For `HALF` and `PHENOMENON` say where the work touches the system, which proof its analysis lacks, how the argument would have to be rebuilt, and which real paper gives such a proof on which page. Mark proposals as such. When an institute expects a great influence all the same, say so here.]
 
 ## What the work shows
 

@@ -29,14 +29,14 @@ flowchart TD
     S --> D["Each lead decides twenty statements with quoted passages"]
     D --> R["A second reader decides the same statements"]
     R --> E["Sealed judgments are opened together"]
-    E --> V{"Does the work end at the system?"}
+    E --> V{"Does the work prove a system?"}
     V -->|yes| G["Report with scores, influence and grade"]
-    V -->|no| H["Report opens with PHENOMENON<br/>Taste below 50, no formal grade"]
+    V -->|no| H["Report opens with PHENOMENON<br/>Taste divided by two, no formal grade"]
 ```
 
 | Decision | The mistake that it prevents |
 | --- | --- |
-| **The question about the system comes first and has a gate of its own.** | Coupled equations, many variables and a title with the word mechanism look like deep research. Added up with everything else, they hid that a paper ended with advice about its own object. |
+| **The question about the system comes first and has a gate of its own.** | Coupled equations, many variables and a title with the word mechanism look like deep research. Added up with everything else, they hid that the whole argument of a paper would stand if its object were alone in the world. |
 | **The benchmark is locked before the first reading.** | A reviewer without a fixed bar compares a paper with what usually crosses the desk and finds it good. |
 | **Agents build the missing benchmark without knowing the paper.** | A bar that is chosen beside the paper tends to fit the paper. |
 | **The first reading sees nothing but the manuscript.** | Whoever has read a verdict looks for reasons to share it. |
@@ -88,7 +88,7 @@ A proposition belongs to the author. The committee can propose a stronger one an
 | "Help us to express the mechanism." | The committee interprets the work. With the author's approval a new version follows. |
 | "Review this thesis for my committee." | [Discipline calibration](skills/econ-paper-review/references/discipline-calibration.md) keeps the rules of the field and the requirements of the institution apart from the scientific judgment. |
 
-**An invented case.** A paper compares firms that received a hiring subsidy with firms that did not, and it advises to extend the programme. The methods specialist finds that the supported firms had been growing faster before. The theory specialist asks where the new staff came from. The novelty specialist finds a study that followed workers from one employer to the next. The Chair takes the subsidy and the country out of the last sentence, and nothing remains that a stranger learns. The report opens with `PHENOMENON`. It tells the author that the answer of the other firms is missing and that the register in their own data already contains the previous employer of every worker.
+**An invented case.** A paper compares firms that received a hiring subsidy with firms that did not, and it advises to extend the programme. The methods specialist finds that the supported firms had been growing faster before. The theory specialist asks where the new staff came from. The novelty specialist finds a study that followed workers from one employer to the next. The Chair lets the supported firm stand alone and finds that the question, the result and the advice still stand. Without the subsidy and the country nothing remains of the last sentence that a stranger could learn from. The report opens with `PHENOMENON`. It tells the author that the answer of the other firms is missing and that the register in their own data already contains the previous employer of every worker.
 
 ## Runtime and verification
 

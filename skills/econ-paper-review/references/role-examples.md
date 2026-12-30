@@ -1,6 +1,6 @@
 # Worked examples for the economics agents
 
-These invented examples show what each role finds and hands over. Read the example of your own role only after your independent first reading. An example is no evidence and no measure for a score.
+These invented examples show what each role finds and hands over. Read the example of your own role only after your independent first reading. An example is no evidence and no measure for a score. The shared case explains its object only. A real paper that proves a system stands beside the [seven moves](core-proposition.md#a-real-example).
 
 ## The shared case
 
@@ -28,7 +28,7 @@ The paper adds one careful difference for one programme. Whoever wants to know w
 
 ### core-proposition-reviewer
 
-**Verdict.** `PHENOMENON`. The widest claim says that the subsidy creates jobs in the whole country and should be extended to larger firms. Without the subsidy and the country it reads that a measure raised a number and should continue. The first missing link is the answer of the firms without support. As a proposal, the author's own register could show whether these firms lost people in the same months.
+**Verdict.** `PHENOMENON`. Let the supported firm stand alone, so that nothing it does changes anything for the others. The question, the result, the explanation and the advice all still stand. The widest claim says that the subsidy creates jobs in the whole country and should be extended to larger firms. Without the subsidy and the country it reads that a measure raised a number and should continue. The analysis lacks the whole region with the answers of the firms without support and without them. As a proposal, the author's own register could show whether these firms lost people in the same months, and the question would then be how many jobs are left for the region.
 
 **Claims.** B01, the supported firms grew faster, is a description and supported by Table 2. B02, the subsidy caused the growth, is a causal claim and unverified. B03, the country has more jobs, is a claim about the whole and unverified, because no result in the paper bears on it.
 

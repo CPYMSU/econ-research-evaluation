@@ -1,11 +1,11 @@
 ---
 name: econ-paper-review
-description: Evaluate economics papers, theses and proposals against the greatest works of economics, filter out work that stops at its phenomenon, and trace every claim to its evidence. Also interpret a manuscript with a committee, reconstruct its core proposition, calibrate a specialty or venue, and draft or revise with the author's authority. Use for 經濟學論文評估、審稿、打分、核心論點、學術品味、學科校準、論文修訂.
+description: Evaluate economics papers, theses and proposals against the greatest works of economics, filter out work that proves no system, and trace every claim to its evidence. Also interpret a manuscript with a committee, reconstruct its core proposition, calibrate a specialty or venue, and draft or revise with the author's authority. Use for 經濟學論文評估、審稿、打分、核心論點、學術品味、學科校準、論文修訂.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "3.6.0"
+  version: "3.7.0"
   author: "Peiyuan Cai (CPYMSU)"
-  based-on: "Research Kingdom 3.6.0"
+  based-on: "Research Kingdom 3.7.0"
 ---
 
 # Economics paper review
@@ -14,9 +14,9 @@ This is the economics edition of [Research Kingdom](https://github.com/CPYMSU/re
 
 ## What economics asks first
 
-**What does this work teach about how an economy runs?** It may begin with one shop, one product or one rule, and its data and its mathematics may be as particular as they need to be. It has to end with the [system](research-kingdom/references/system-thinking.md) behind the case. That means it shows how separate decisions make a result that nobody chose, and how prices, expectations, habits or rules then change the next decisions.
+**What does this work teach about how an economy runs?** It may begin with one shop, one product or one rule, and its data and its mathematics may be as particular as they need to be. It has to prove the [system](research-kingdom/references/system-thinking.md) behind the case, in its analysis and in every step of its argument. The proof shows what separate decisions do to a whole on which many people depend, and how prices, expectations, habits or rules then change the next decisions. [Real papers](research-kingdom/references/system-papers.md) show how it is done.
 
-A careful estimate with policy advice is the commonest work that stops short of this. Its verdict is `PHENOMENON`, its Taste score stays below 50, and it receives no formal grade. A small topic is no fault. Akerlof wrote about used cars.
+A careful estimate with policy advice is the commonest work that stops short of this. Its verdict is `PHENOMENON`, its Taste sum is divided by two, and it receives no formal grade. A table that touches the system on the way changes nothing, and neither does a wise last sentence. A small topic is no fault. Akerlof wrote about used cars.
 
 **The bar is the best that economics has done.** The benchmark [economics](research-kingdom/references/benchmarks/economics.json) holds these works and the proof that the strictest economists ask for. A work from another field, or from a field that this list does not cover, first gets a [benchmark that agents build](research-kingdom/references/benchmark.md#build-one-when-none-fits) and that is just as high.
 
@@ -50,9 +50,9 @@ Give each agent only the sources that its step allows. Tell the user how many ag
 ## Scoped review
 
 1. **Lock** the version, its SHA-256, the scope and the evidence that may be used. Record the core proposition as approved, candidate or absent. None of these states changes a judgment.
-2. **Read first, share later.** Each specialist reads alone. `core-proposition-reviewer` reconstructs the argument and says where it ends, `novelty-comparator` finds the closest work, `figure-reviewer` looks at the rendered displays, and `statement-auditor` checks sentences with the [language diagnostics](references/language-diagnostics.md).
+2. **Read first, share later.** Each specialist reads alone. `core-proposition-reviewer` reconstructs the argument and says whether it proves a system, `novelty-comparator` finds the closest work, `figure-reviewer` looks at the rendered displays, and `statement-auditor` checks sentences with the [language diagnostics](references/language-diagnostics.md).
 3. **Every finding has a place, a reason and a consequence.** Name the evidence that the claim cannot do without. A method that the claim does not need earns nothing. Missing evidence for the central claim leaves a full score open.
-4. **Report** with the [template](templates/report.md). The first line says whether the work ends at its system or at its phenomenon. Specialists give no scores.
+4. **Report** with the [template](templates/report.md). The first line says whether the work proves a system or explains its object only. Specialists give no scores.
 
 ## Economics in every mode
 

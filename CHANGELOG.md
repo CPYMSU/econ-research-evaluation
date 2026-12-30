@@ -13,7 +13,7 @@ The plugin takes the number of the Research Kingdom version that it carries.
 
 **One source for every rule**
 
-- Carry an exact copy of the Research Kingdom Skill in `skills/econ-paper-review/research-kingdom`. The record `research-kingdom.json` holds its version, its commit and the SHA-256 of every file. A review needs no second installation.
+- Carry an exact copy of the Research Kingdom Skill in `skills/econ-paper-review/research-kingdom`. The record `research-kingdom.json` holds its version, its commit and the SHA-256 of every file. A review needs no second installation. The entry page of the copy is called `ENTRY.md`, so the folder remains one Skill for every tool.
 - Write 27 agents from the roles of that copy and from `references/economics-roles.md`, and add the four roles that exist only here. Twelve of them are new to this plugin, among them the leads of Scientific Assessment and Research Advancement. `scripts/shared_skill.py` takes the copy, writes the agents and checks both, and `self_test.py` runs the check.
 - Leave the user's notes out of every agent with `omitClaudeMd: true`.
 - Read the committee workflow, the instructions of the Chair, the author brief, economic reasoning, the Nobel cases, the personnel registry, the revision decisions and their four templates in the copy. The older pages of this repository on these subjects are gone. Release v2.0.2 keeps them.

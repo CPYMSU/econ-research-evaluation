@@ -34,6 +34,9 @@ class Shipped(unittest.TestCase):
             self.assertEqual(version, json.loads((plugin / "marketplace.json").read_text(encoding="utf-8"))["plugins"][0]["version"])
             self.assertIn(f'version: "{version}"', entry)
 
+    def test_the_folder_is_one_skill(self):
+        self.assertEqual([path.relative_to(shared.ROOT).as_posix() for path in shared.ROOT.rglob("SKILL.md")], ["SKILL.md"])
+
     def test_every_agent_is_complete_and_its_paths_exist(self):
         own = {path.name for path in (shared.ROOT / "agents").glob("*.md")}
         files = shared.agents()
@@ -71,6 +74,7 @@ class Moves(unittest.TestCase):
         (self.plugin / ".claude-plugin" / "plugin.json").write_text("{}", encoding="utf-8")
         self.source = self.folder / "source"
         shutil.copytree(shared.COPY, self.source / "skills" / "research-kingdom", ignore=quiet)
+        (self.source / "skills" / "research-kingdom" / shared.ENTRY).rename(self.source / "skills" / "research-kingdom" / "SKILL.md")
         git(self.folder, "init", "-q", str(self.source))
         git(self.source, "add", "-A")
         git(self.source, "commit", "-q", "-m", "first")

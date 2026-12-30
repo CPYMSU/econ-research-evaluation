@@ -1,6 +1,6 @@
 # 經濟學論文怎樣評估
 
-這一頁用中文說明現行評估的標準、基準和分數，對應英文頁 [Assess an economics work](../three-institutes.md)。完整規則在本 Skill 所帶的 [Research Kingdom 副本](../../research-kingdom/SKILL.md)裡。
+這一頁用中文說明現行評估的標準、基準和分數，對應英文頁 [Assess an economics work](../three-institutes.md)。完整規則在本 Skill 所帶的 [Research Kingdom 副本](../../research-kingdom/ENTRY.md)裡。
 
 ## 第一個問題
 

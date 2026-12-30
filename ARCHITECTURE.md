@@ -8,12 +8,12 @@ A review should let the author walk back from every judgment to the passage that
 
 | Layer | What it holds | Where |
 | --- | --- | --- |
-| **Research Kingdom** | The rules, programs and records that serve every field. These are the standard on the system, the benchmarks, the three institutes, the scores, the committee, the replies to reviewers and the revision. | [`research-kingdom/`](skills/econ-paper-review/research-kingdom/SKILL.md), an exact copy |
+| **Research Kingdom** | The rules, programs and records that serve every field. These are the standard on the system, the benchmarks, the three institutes, the scores, the committee, the replies to reviewers and the revision. | [`research-kingdom/`](skills/econ-paper-review/research-kingdom/ENTRY.md), an exact copy |
 | **Economics** | What an economist has to ask in addition. This is the seven moves of the core proposition, the table of claims, an economics part for every role, the calibration of a specialty and the earlier editions of this framework. | [`references/`](skills/econ-paper-review/references/three-institutes.md) |
 
 The economics layer may ask for more than the general one and never for less. Both layers travel in one folder, so a review needs no second installation and no network.
 
-**The copy cannot drift.** [`research-kingdom.json`](skills/econ-paper-review/research-kingdom.json) records the version, the commit and the SHA-256 of all its files. [`shared_skill.py`](skills/econ-paper-review/scripts/shared_skill.py) takes a new copy only from a commit, never from unfinished work, and its check stops as soon as one file differs. The same program joins each role of Research Kingdom with its [economics part](skills/econ-paper-review/references/economics-roles.md) and writes the agents, so nobody maintains a role in two places.
+**The copy cannot drift.** [`research-kingdom.json`](skills/econ-paper-review/research-kingdom.json) records the version, the commit and the SHA-256 of all its files. [`shared_skill.py`](skills/econ-paper-review/scripts/shared_skill.py) takes a new copy only from a commit, never from unfinished work, and its check stops as soon as one file differs. The same program joins each role of Research Kingdom with its [economics part](skills/econ-paper-review/references/economics-roles.md) and writes the agents, so nobody maintains a role in two places. The entry page of the copy is called `ENTRY.md`. A Skill folder may hold only one `SKILL.md`, and Codex would otherwise list Research Kingdom twice.
 
 ## How a full assessment runs
 

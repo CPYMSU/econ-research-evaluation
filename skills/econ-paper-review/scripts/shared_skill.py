@@ -23,6 +23,7 @@ RECORD = ROOT / "research-kingdom.json"
 ECONOMICS = ROOT / "references" / "economics-roles.md"
 EXAMPLES = ROOT / "references" / "role-examples.md"
 SOURCE = "skills/research-kingdom"
+ENTRY = "ENTRY.md"  # the SKILL.md of the copy, because a Skill folder may hold only one file of that name
 HOME = "https://github.com/CPYMSU/research-kingdom"
 START = ("Paths that begin with references/, assets/ or scripts/ lie in the folder research-kingdom of the econ-paper-review Skill. "
          "The pages on economics lie beside it in ../references/. The assignment names the folder. Otherwise it is "
@@ -51,7 +52,8 @@ def take(repository, commit="HEAD"):
     commit = git("rev-parse", "--verify", f"{commit}^{{commit}}").decode().strip()
     with tarfile.open(fileobj=io.BytesIO(git("archive", "--format=tar", f"{commit}:{SOURCE}"))) as archive:
         files = {member.name: archive.extractfile(member).read() for member in archive if member.isfile()}
-    version = re.search(r'^  version: "([0-9.]+)"$', files["SKILL.md"].decode("utf-8").replace("\r\n", "\n"), re.M)[1]
+    files[ENTRY] = files.pop("SKILL.md")
+    version = re.search(r'^  version: "([0-9.]+)"$', files[ENTRY].decode("utf-8").replace("\r\n", "\n"), re.M)[1]
     old = present()
     foreign = sorted(old.keys() - record()["files"].keys())
     if foreign:
@@ -63,7 +65,8 @@ def take(repository, commit="HEAD"):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
     RECORD.write_text(json.dumps({
-        "about": "The folder research-kingdom is an exact copy. scripts/shared_skill.py writes and checks it. Never edit it by hand.",
+        "about": f"The folder research-kingdom is an exact copy. Its entry page SKILL.md is called {ENTRY} here. "
+                 "scripts/shared_skill.py writes and checks the copy. Never edit it by hand.",
         "repository": HOME, "version": version, "commit": commit,
         "files": {name: digest(files[name]) for name in sorted(files)}}, indent=1) + "\n", encoding="utf-8", newline="\n")
 

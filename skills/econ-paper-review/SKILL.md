@@ -10,7 +10,7 @@ metadata:
 
 # Economics paper review
 
-This is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom). The folder `research-kingdom` holds an exact copy of that Skill with its rules, programs and records, and [research-kingdom.json](research-kingdom.json) names its version and commit. **Read [its entry page](research-kingdom/SKILL.md) first and follow its order of work.** The pages in `references` say what economics adds. They may ask for more than the general rules and never for less.
+This is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom). The folder `research-kingdom` holds an exact copy of that Skill with its rules, programs and records, and [research-kingdom.json](research-kingdom.json) names its version and commit. **Read [its entry page](research-kingdom/ENTRY.md) first and follow its order of work.** The pages in `references` say what economics adds. They may ask for more than the general rules and never for less.
 
 ## What economics asks first
 
@@ -30,7 +30,7 @@ A careful estimate with policy advice is the commonest work that stops short of 
 | Interpret a manuscript together | [Chair and seven specialists](research-kingdom/references/creative-committee.md), read-only |
 | Draft or revise | [Writing work](research-kingdom/references/writing-work.md), with the author's authority and an approved proposition |
 | Calibrate a specialty, a degree or a venue | [Discipline calibration](references/discipline-calibration.md) |
-| Reply to reviewers, check readiness, choose a journal, draw a mind map, or anything else | The matching route of the [entry page](research-kingdom/SKILL.md#choose-the-mode) |
+| Reply to reviewers, check readiness, choose a journal, draw a mind map, or anything else | The matching route of the [entry page](research-kingdom/ENTRY.md#choose-the-mode) |
 | Repeat a locked older review | [Historical replay](#historical-replay) |
 
 A request to evaluate gives no right to edit. A request to write starts the writing route and no other. Stop when the requested result is delivered.

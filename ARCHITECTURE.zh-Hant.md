@@ -8,12 +8,12 @@
 
 | 層 | 內容 | 位置 |
 | --- | --- | --- |
-| **Research Kingdom** | 適用於所有學科的規則、程式和記錄，包括系統標準、基準、三院、分數、委員會、回覆審稿人和修訂 | [`research-kingdom/`](skills/econ-paper-review/research-kingdom/SKILL.md)，完整副本 |
+| **Research Kingdom** | 適用於所有學科的規則、程式和記錄，包括系統標準、基準、三院、分數、委員會、回覆審稿人和修訂 | [`research-kingdom/`](skills/econ-paper-review/research-kingdom/ENTRY.md)，完整副本 |
 | **經濟學** | 經濟學者還要多問的問題，包括核心論點的七步、主張類型表、每個角色的經濟學要求、專業校準，以及本框架的舊版 | [`references/`](skills/econ-paper-review/references/three-institutes.md) |
 
 經濟學這一層可以要求得更多，不能要求得更少。兩層放在同一個資料夾裡，所以評審不需要另外安裝，也不需要連網。
 
-**副本不會走樣。** [`research-kingdom.json`](skills/econ-paper-review/research-kingdom.json) 記錄版本、提交編號和每個文件的 SHA-256。[`shared_skill.py`](skills/econ-paper-review/scripts/shared_skill.py) 只從已提交的版本取副本，不會取走還沒完成的改動，有一個文件不同就會停下來。同一支程式把 Research Kingdom 的每個角色與它的[經濟學要求](skills/econ-paper-review/references/economics-roles.md)合在一起，寫成 Agent 文件，所以沒有任何角色需要在兩個地方維護。
+**副本不會走樣。** [`research-kingdom.json`](skills/econ-paper-review/research-kingdom.json) 記錄版本、提交編號和每個文件的 SHA-256。[`shared_skill.py`](skills/econ-paper-review/scripts/shared_skill.py) 只從已提交的版本取副本，不會取走還沒完成的改動，有一個文件不同就會停下來。同一支程式把 Research Kingdom 的每個角色與它的[經濟學要求](skills/econ-paper-review/references/economics-roles.md)合在一起，寫成 Agent 文件，所以沒有任何角色需要在兩個地方維護。副本的入口頁叫做 `ENTRY.md`，因為一個 Skill 文件夾只能有一個 `SKILL.md`，否則 Codex 會把 Research Kingdom 列出兩次。
 
 ## 完整評估怎樣進行
 

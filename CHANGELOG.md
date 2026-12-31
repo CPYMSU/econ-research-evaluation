@@ -1,5 +1,23 @@
 # Changelog
 
+## 4.8.0, 2026-12-31
+
+**Readers forget the cases and keep the understanding**
+
+- Cover all places, firms, years and figures and read what is left. When a paper, thesis or book then teaches nothing, or only what its readers expected, two editors can reject it on the new ground `REMAINS`.
+- Carry out seven audits in every reading of the Taste desk: the theory without its cases, the task of each case, the system, the feedback, the joins between chapters, the gain in knowledge, and the openings and endings. The report shows them in one table.
+- Name the claim that the work puts first before any question is answered.
+- Let the theory lead and the example serve. A new page shows how, and `read_theory.py` shows any text without its cases or by its openings and endings alone.
+
+**The Taste desk reads a thesis or a book as one work**
+
+- Ask what each chapter carries, whether the joins are derived and what only the whole proves. A stack of separate studies is rejected on the ground `COLLECTION`. Each study may still go to the desk alone.
+- Compare long works with an atlas of dissertations and books by laureates, and with joins quoted in the words of laureates and their students.
+
+**Copy**
+
+- Take Research Kingdom 4.8.0 into `skills/econ-paper-review/research-kingdom` and write all agents again. Records of the Taste desk from 4.5.0 count as papers without the audits. The score policy has not changed.
+
 ## 4.5.0, 2026-12-31
 
 **Several studies become one thesis or one book**

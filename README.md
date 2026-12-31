@@ -4,7 +4,7 @@
 
 This plugin for Claude Code evaluates economics papers, theses and proposals. It holds each work against the greatest works of economics, filters out work that proves no system, and traces every claim to its evidence. It can also interpret a manuscript with a committee and help the author to revise it.
 
-It is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 4.5.0 and carries an exact copy of that Skill, so one installation is enough.
+It is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 4.8.0 and carries an exact copy of that Skill, so one installation is enough.
 
 [Install](#install) · [Architecture](ARCHITECTURE.md) · [繁體中文](README.zh-Hant.md) · [Changes](CHANGELOG.md)
 
@@ -27,9 +27,15 @@ A `PHENOMENON` can be careful, useful and worth publishing. It is filtered out a
 
 ## First an editor asks whether it is worth reading
 
-The editor writes the idea of the paper in one sentence without a country, a firm or a number, follows the argument step by step, and lays it beside [more than fifty core ideas](skills/econ-paper-review/research-kingdom/references/core-ideas.json) of economics and complex systems. A paper that only reports a phenomenon, whose steps do not fit, or that never asks who judged and chose, has a Taste score of 0 and gets no review. A rejection takes two editors who read alone, and it quotes the exact place where the argument stops. [The Taste desk](skills/econ-paper-review/research-kingdom/references/taste-desk.md)
+The editor writes the idea of the paper in one sentence without a country, a firm or a number, follows the argument step by step, and lays it beside [more than fifty core ideas](skills/econ-paper-review/research-kingdom/references/core-ideas.json) of economics and complex systems. A paper that only reports a phenomenon, whose steps do not fit, that never asks who judged and chose, or that teaches nothing once its cases are forgotten, has a Taste score of 0 and gets no review. A rejection takes two editors who read alone, and it quotes the exact place where the argument stops. [The Taste desk](skills/econ-paper-review/research-kingdom/references/taste-desk.md)
 
 The editor answers [eight questions](skills/econ-paper-review/research-kingdom/references/taste-desk.md#the-eight-questions). Is there a real phenomenon, and where did it come from? Who decided, what did they know, and why did they choose as they did? How did their choices change the system, and how did the outcome change their next judgment? Do real data support this, and does it teach a general rule? **What the author did not study earns nothing, even when every reviewer can easily imagine it.**
+
+## What remains when the cases are forgotten?
+
+**A good work in economics lets its readers forget which cases it used and still remember how it taught them to understand the world.** Every paper, thesis and book has to do this. The editor covers all countries, firms, years and figures and reads what is left. When this is nothing, or only what a trained economist expected before, the author has to build the argument again.
+
+This is the first of [seven audits](skills/econ-paper-review/research-kingdom/references/taste-desk.md#the-seven-audits). The others ask what each case is there for, how separate choices make the whole, how the whole changes the next choices, whether each chapter carries a later one, what only the whole work teaches, and whether the openings and endings alone tell the theory. In good writing [the theory leads and the example serves](skills/econ-paper-review/research-kingdom/references/theory-leads.md).
 
 ## How far does the paper go, and why does it stop there?
 
@@ -52,6 +58,8 @@ Each editor and each of the three institutes also gives an [opinion and advice o
 Papers that are bound together one after another remain separate papers. The [long form](skills/econ-paper-review/research-kingdom/references/long-form.md) starts from the economy that they describe. It draws the whole system first and puts each study on the arrow that it carries, so that everybody sees which research is still missing.
 
 Then every join is derived. The earlier finding leaves two explanations open, one question tells them apart, and the next study decides. Its answer changes how the earlier finding is read. At the end stands a proposition that no single study proves. **Someone who knows every paper must still learn something from the thesis.** Keynes's *General Theory* shows how a book states its own joins.
+
+The Taste desk reads a thesis or a book as one work. It asks what each chapter carries, whether the joins are derived, and what only the whole proves. A stack of separate studies is no thesis, although each of them may be a good paper. Two pages show how laureates and their students did it: a [narrative atlas](skills/econ-paper-review/research-kingdom/references/narrative-atlas.md) of dissertations and books, and [joins in their authors' own words](skills/econ-paper-review/research-kingdom/references/author-joins.md).
 
 A program compares every quotation with its source and writes a report. The report names the step to close first, what falls when a finding falls, and which sentences of the manuscript have to change. It cannot judge whether a step is true. That remains for the review.
 
@@ -179,6 +187,6 @@ His research goal is to build a **mathematical bridge from micro to macro**. How
 
 ## Citation
 
-Cai, Peiyuan (CPYMSU). (2026). *Economics Research Evaluation Framework*, version 4.5.0.
+Cai, Peiyuan (CPYMSU). (2026). *Economics Research Evaluation Framework*, version 4.8.0.
 
 https://github.com/CPYMSU/econ-research-evaluation

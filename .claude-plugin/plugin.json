@@ -1,7 +1,7 @@
 {
   "name": "econ-research-evaluation",
-  "version": "4.5.0",
-  "description": "Evaluate economics papers, theses and proposals against the greatest works of the field, filter out work that proves no system, and trace every claim to its evidence. Carries Research Kingdom 4.5.0 with all its roles, so one installation is enough.",
+  "version": "4.8.0",
+  "description": "Evaluate economics papers, theses and proposals against the greatest works of the field, filter out work that proves no system, and trace every claim to its evidence. Carries Research Kingdom 4.8.0 with all its roles, so one installation is enough.",
   "author": {
     "name": "Peiyuan Cai",
     "url": "https://github.com/CPYMSU"

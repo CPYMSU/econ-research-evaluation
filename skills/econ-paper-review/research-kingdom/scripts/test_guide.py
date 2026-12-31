@@ -22,7 +22,9 @@ class GuideTests(unittest.TestCase):
         self.assertEqual(set(tasks), {"thesis", "monograph", "argument", "claim", "reply", "revision", "writing", "assessment", "readiness",
                          "language", "english", "fields", "journal", "quality", "study", "hosting", "public-reviews",
                          "mechanism", "mind-map", "explore", "figures", "compute"})
-        self.assertEqual(tasks["reply"][1], ["references/reviewer-responses.md"])
+        for form in ("thesis", "monograph"):
+            self.assertIn("references/narrative-benchmarks.md", tasks[form][1])
+        self.assertEqual(tasks["reply"][1], ["references/reviewer-responses.md", "https://github.com/CPYMSU/research-kingdom/tree/main/skills/reviewer-acceptance"])
         self.assertIn("references/revision-scope.md", tasks["revision"][1])
         for name, (summary, paths) in tasks.items():
             self.assertTrue(paths, name)

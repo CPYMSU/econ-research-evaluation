@@ -4,7 +4,7 @@
 
 這個 Claude Code 插件評估經濟學論文、學位論文和研究計劃。它把每一篇作品與經濟學最偉大的作品放在一起，過濾掉沒有證明系統的論文，並把每一項主張追查到證據。它也可以召集委員會解讀稿件，幫助作者修改。
 
-它是 [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 4.5.0 的經濟學版，自帶那套 Skill 的完整副本，所以只需要安裝一次。
+它是 [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 4.8.0 的經濟學版，自帶那套 Skill 的完整副本，所以只需要安裝一次。
 
 [安裝](#安裝) · [架構說明](ARCHITECTURE.zh-Hant.md) · [English](README.md) · [更新記錄](CHANGELOG.md)
 
@@ -27,9 +27,15 @@
 
 ## 評審之前，先問值不值得看
 
-編輯先把論文的想法寫成一句不帶國名、公司名和數字的話，逐步檢查論證，再與經濟學和複雜系統的[五十多個核心觀點](skills/econ-paper-review/research-kingdom/references/core-ideas.json)對照。只說現象、前後步驟接不上，或從不追問誰作了判斷和選擇的論文，品味院直接給 0 分，不再評審。退稿須由兩位編輯各自獨立得出同一理由，並引用原文指出論證斷在哪裡。[初審規則](skills/econ-paper-review/references/zh-Hant/system-and-benchmark.zh-Hant.md#評審之前先問值不值得看)
+編輯先把論文的想法寫成一句不帶國名、公司名和數字的話，逐步檢查論證，再與經濟學和複雜系統的[五十多個核心觀點](skills/econ-paper-review/research-kingdom/references/core-ideas.json)對照。只說現象、前後步驟接不上、從不追問誰作了判斷和選擇，或者忘記案例之後什麼也沒教會讀者的論文，品味院直接給 0 分，不再評審。退稿須由兩位編輯各自獨立得出同一理由，並引用原文指出論證斷在哪裡。[初審規則](skills/econ-paper-review/references/zh-Hant/system-and-benchmark.zh-Hant.md#評審之前先問值不值得看)
 
 編輯要回答八個問題：有沒有真實的現象，它從哪裡來；是誰作的決定，他們當時知道什麼，為什麼這樣選擇；這些選擇怎樣改變系統，結果又怎樣影響後來的判斷；有沒有真實數據支持，能不能得出一般規律。**作者沒有研究的內容，即使評審能夠輕易想像出來，也不給分。**
+
+## 忘記案例之後，還留下什麼
+
+**一部好的經濟學著作，應當讓讀者在忘記作者使用了哪些案例之後，仍然記得作者教會了他怎樣理解這個世界。** 論文、學位論文和著作都必須做到。編輯會遮住所有國名、企業、年份和數字，只讀剩下的文字。如果什麼也沒有留下，或者只剩受過訓練的經濟學者早已料到的道理，作者就需要重新構建立論。
+
+這是[七項審查](skills/econ-paper-review/references/zh-Hant/system-and-benchmark.zh-Hant.md#七項審查)中的第一項。其餘六項會問：每個案例為什麼而來，各自的選擇怎樣形成整體，整體又怎樣改變後來的選擇，每一章是否支撐後面的推論，整部作品教會了讀者什麼單項研究沒有的東西，以及單讀開頭和結尾能不能重建理論。寫作時應當[理論帶路，例子服務](skills/econ-paper-review/research-kingdom/references/theory-leads.md)。
 
 ## 論文走到了哪一層，又為什麼停在那裡
 
@@ -58,6 +64,8 @@
 幾篇論文一篇接一篇放在一起，仍然只是幾篇論文。[學位論文與著作模式](skills/econ-paper-review/references/zh-Hant/system-and-benchmark.zh-Hant.md#學位論文與學術著作)從它們共同描述的經濟開始：先畫出整個系統，再把每項研究放到它所支撐的箭頭上，還缺哪些研究就一目了然。
 
 接著逐一推導每次連接。前一項發現留下兩種都說得通的解釋，用一個問題把它們分開，再由後一項研究作出判斷；它的答案又改變讀者對前一項發現的理解。最後要得到一個任何單篇都沒有證明的命題。**讀過每一篇論文的人，也必須從學位論文裡學到新的東西。** Keynes 的《通論》示範了一本書怎樣交代自己的連接。
+
+編輯會把學位論文或著作當成一部作品來讀：每一章支撐什麼，章與章之間是不是推導出來的，哪些認識只有整體才能證明。把幾項獨立研究放在一起，還不是一部學位論文，雖然其中每一項都可能是好論文。諾貝爾獎得主和他們的學生怎樣寫，可以看[學位論文與著作的敘事基準庫](skills/econ-paper-review/research-kingdom/references/narrative-atlas.md)和[作者自己寫下的銜接句](skills/econ-paper-review/research-kingdom/references/author-joins.md)。
 
 程式會把每段引文與原文核對，並寫出報告：最先要補哪一步，某項發現被推翻時哪些結論隨之失效，書稿裡哪些句子必須修改。每一步是否為真，程式判斷不了，仍由評審判斷。
 

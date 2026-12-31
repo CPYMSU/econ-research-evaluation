@@ -4,7 +4,7 @@
 
 這個 Claude Code 插件評估經濟學論文、學位論文和研究計劃。它把每一篇作品與經濟學最偉大的作品放在一起，過濾掉沒有證明系統的論文，並把每一項主張追查到證據。它也可以召集委員會解讀稿件，幫助作者修改。
 
-它是 [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 4.4.0 的經濟學版，自帶那套 Skill 的完整副本，所以只需要安裝一次。
+它是 [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 4.5.0 的經濟學版，自帶那套 Skill 的完整副本，所以只需要安裝一次。
 
 [安裝](#安裝) · [架構說明](ARCHITECTURE.zh-Hant.md) · [English](README.md) · [更新記錄](CHANGELOG.md)
 
@@ -53,6 +53,14 @@
 
 每位編輯和三個學院還要給出自己的審閱意見和獨立的修改建議，並且在看到別人的意見之前就寫好。每條建議都指明原文位置、理由、怎樣修改，以及做到什麼程度才算完成。各份意見並排交給作者，不合併。被編輯退稿的論文不進入學院，作者收到的是報告和兩位編輯的建議。
 
+## 怎樣把幾篇論文寫成一部作品
+
+幾篇論文一篇接一篇放在一起，仍然只是幾篇論文。[學位論文與著作模式](skills/econ-paper-review/references/zh-Hant/system-and-benchmark.zh-Hant.md#學位論文與學術著作)從它們共同描述的經濟開始：先畫出整個系統，再把每項研究放到它所支撐的箭頭上，還缺哪些研究就一目了然。
+
+接著逐一推導每次連接。前一項發現留下兩種都說得通的解釋，用一個問題把它們分開，再由後一項研究作出判斷；它的答案又改變讀者對前一項發現的理解。最後要得到一個任何單篇都沒有證明的命題。**讀過每一篇論文的人，也必須從學位論文裡學到新的東西。** Keynes 的《通論》示範了一本書怎樣交代自己的連接。
+
+程式會把每段引文與原文核對，並寫出報告：最先要補哪一步，某項發現被推翻時哪些結論隨之失效，書稿裡哪些句子必須修改。每一步是否為真，程式判斷不了，仍由評審判斷。
+
 ## 評分之前，基準已經定好
 
 [經濟學基準](skills/econ-paper-review/research-kingdom/references/benchmarks/economics.json)列出改變了經濟學認識或做法的作品，也列出最嚴格的經濟學者要求什麼證明。評審開始前，它就鎖進計畫，之後誰都不能改動。
@@ -88,7 +96,7 @@ flowchart TD
 claude plugin install econ-research-evaluation --marketplace CPYMSU/econ-research-evaluation
 ```
 
-**只安裝 Skill。** 把 `skills/econ-paper-review` 複製到 `~/.claude/skills` 或專案的 `.claude/skills`，再寫入一次 Agent，以後每次更新也要重寫。
+**只安裝 Skill。** 把 `skills/econ-paper-review` 複製到 `~/.claude/skills` 或專案的 `.claude/skills`，然後在複製好的 `econ-paper-review` 資料夾裡執行下面的命令，寫入一次 Agent。以後每次更新也要重寫。
 
 ```sh
 python scripts/shared_skill.py agents ~/.claude/agents/econ-paper-review

@@ -1,5 +1,20 @@
 # Changelog
 
+## 4.5.0, 2026-12-31
+
+**Several studies become one thesis or one book**
+
+- Draw the system before the chapters and put every study on the arrow that it carries. An arrow without a study is research that is still missing.
+- Derive every join from two explanations that the earlier finding leaves open, the question that tells them apart and the passage of the next study that decides.
+- Look in four places for a proposition that only the whole can prove, and try to break it in five ways.
+- Keep exploratory findings and failed predictions out of the premises. Count two studies of the same event as one witness.
+- Let two fresh readers test the joins and the order.
+- `long_form.py` compares every quotation with its source and writes a report in English or in Traditional Chinese. The report names the step to close first and the sentences of the manuscript that have to change.
+
+**Copy**
+
+- Take Research Kingdom 4.5.0 into `skills/econ-paper-review/research-kingdom` and write all agents again. A review of a collection of papers now also checks every join and the proposition of the whole. The rules for a single paper and the score policy have not changed, and earlier records stay valid.
+
 ## 4.4.0, 2026-12-31
 
 **Every reader gives an opinion and advice**

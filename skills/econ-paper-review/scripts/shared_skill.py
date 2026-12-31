@@ -145,6 +145,9 @@ def main():
     tasks.add_parser("agents", help="write the agents").add_argument("folder", type=Path, nargs="?", default=PLUGIN / "agents")
     tasks.add_parser("check", help="compare the copy and the agents with their sources")
     args = parser.parse_args()
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     try:
         if args.task == "take":
             take(args.repository, args.commit)

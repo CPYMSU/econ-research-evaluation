@@ -4,7 +4,7 @@
 
 This plugin for Claude Code evaluates economics papers, theses and proposals. It holds each work against the greatest works of economics, filters out work that proves no system, and traces every claim to its evidence. It can also interpret a manuscript with a committee and help the author to revise it.
 
-It is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 4.4.0 and carries an exact copy of that Skill, so one installation is enough.
+It is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 4.5.0 and carries an exact copy of that Skill, so one installation is enough.
 
 [Install](#install) · [Architecture](ARCHITECTURE.md) · [繁體中文](README.zh-Hant.md) · [Changes](CHANGELOG.md)
 
@@ -47,6 +47,14 @@ A verdict or a number alone teaches the author nothing. The editor therefore alw
 
 Each editor and each of the three institutes also gives an [opinion and advice of its own](skills/econ-paper-review/research-kingdom/references/independent-opinions.md), written before it sees the others. Every piece of advice names the passage, the reason, the change and the sign that it has been done. The opinions stand side by side and are never merged. A paper that the editors reject does not reach the institutes, and its author receives the report with the advice of both editors.
 
+## From several papers to one thesis or book
+
+Papers that are bound together one after another remain separate papers. The [long form](skills/econ-paper-review/research-kingdom/references/long-form.md) starts from the economy that they describe. It draws the whole system first and puts each study on the arrow that it carries, so that everybody sees which research is still missing.
+
+Then every join is derived. The earlier finding leaves two explanations open, one question tells them apart, and the next study decides. Its answer changes how the earlier finding is read. At the end stands a proposition that no single study proves. **Someone who knows every paper must still learn something from the thesis.** Keynes's *General Theory* shows how a book states its own joins.
+
+A program compares every quotation with its source and writes a report. The report names the step to close first, what falls when a finding falls, and which sentences of the manuscript have to change. It cannot judge whether a step is true. That remains for the review.
+
 ## A bar that stands before anybody scores
 
 The [benchmark of economics](skills/econ-paper-review/research-kingdom/references/benchmarks/economics.json) names works that changed what economists know or do, and the proof that the strictest of them demand. It is locked into the plan of a review, so nobody can move the bar afterwards.
@@ -82,7 +90,7 @@ From a shell:
 claude plugin install econ-research-evaluation --marketplace CPYMSU/econ-research-evaluation
 ```
 
-**The Skill alone.** Copy `skills/econ-paper-review` into `~/.claude/skills` or a project's `.claude/skills`. Then write its agents once, and again after every update.
+**The Skill alone.** Copy `skills/econ-paper-review` into `~/.claude/skills` or a project's `.claude/skills`. Then run this command in the copied folder `econ-paper-review` to write its agents, once now and again after every update.
 
 ```sh
 python scripts/shared_skill.py agents ~/.claude/agents/econ-paper-review
@@ -171,6 +179,6 @@ His research goal is to build a **mathematical bridge from micro to macro**. How
 
 ## Citation
 
-Cai, Peiyuan (CPYMSU). (2026). *Economics Research Evaluation Framework*, version 4.4.0.
+Cai, Peiyuan (CPYMSU). (2026). *Economics Research Evaluation Framework*, version 4.5.0.
 
 https://github.com/CPYMSU/econ-research-evaluation

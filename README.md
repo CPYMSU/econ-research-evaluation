@@ -4,7 +4,7 @@
 
 This plugin for Claude Code evaluates economics papers, theses and proposals. It holds each work against the greatest works of economics, filters out work that proves no system, and traces every claim to its evidence. It can also interpret a manuscript with a committee and help the author to revise it.
 
-It is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 3.8.0 and carries an exact copy of that Skill, so one installation is enough.
+It is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 3.9.1 and carries an exact copy of that Skill, so one installation is enough.
 
 [Install](#install) · [Architecture](ARCHITECTURE.md) · [繁體中文](README.zh-Hant.md) · [Changes](CHANGELOG.md)
 
@@ -24,6 +24,10 @@ Two tests decide. Let the object stand alone, and the argument has to fall. Take
 The first sentence is of a common kind and belongs to no particular paper. The second comes from [*Why Do People Stay Poor?*](https://doi.org/10.1093/qje/qjab045) by Balboni, Bandiera, Burgess, Ghatak and Heil, which begins with the gift of a cow. [Real papers](skills/econ-paper-review/research-kingdom/references/system-papers.md) show how such a proof is done.
 
 A `PHENOMENON` can be careful, useful and worth publishing. It is filtered out all the same. The sum of its points for scholarly taste is divided by two, it receives no formal grade, and the first line of the report says so. The author learns which proof is missing, how the argument would have to be rebuilt and which real paper shows how it can be done. [The standard](skills/econ-paper-review/research-kingdom/references/system-thinking.md)
+
+## First an editor asks whether it is worth reading
+
+The editor writes the idea of the paper in one sentence without a country, a firm or a number, follows the argument step by step, and lays it beside [fifty core ideas](skills/econ-paper-review/research-kingdom/references/core-ideas.json) of economics and complex systems. A paper that only reports a phenomenon, or whose steps do not fit, has a Taste score of 0 and gets no review. A rejection takes two editors who read alone, and it quotes the exact place where the argument stops. [The Taste desk](skills/econ-paper-review/research-kingdom/references/taste-desk.md)
 
 ## A bar that stands before anybody scores
 

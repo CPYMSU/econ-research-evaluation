@@ -20,7 +20,9 @@
 ```mermaid
 flowchart TD
     L["鎖定稿件、範圍和主張類型"]
-    L --> B{"有沒有適合這個領域的基準？"}
+    L --> K{"品味院初審<br/>值不值得看下去？"}
+    K -->|兩位編輯都退稿| Z["品味 0 分，不再評審<br/>指出論證斷在哪裡"]
+    K -->|送審| B{"有沒有適合這個領域的基準？"}
     B -->|有| P["鎖進計畫"]
     B -->|沒有| N["兩位建立者各自查找<br/>第三位逐條反駁"]
     N --> P
@@ -36,6 +38,7 @@ flowchart TD
 
 | 設計 | 它防止什麼錯誤 |
 | --- | --- |
+| **評審之前先由編輯初審，退稿須兩位編輯同意。** | 評審一篇沒有想法的論文很費力，最後只剩細節上的意見。只有一位編輯時，又可能錯過新的想法。 |
 | **先問有沒有證明系統，而且單獨設一道門檻。** | 聯立方程、許多變量，再加上題目裡的「機理」，看上去很像深刻的研究。與其他項目加在一起時，就看不出一件事：假如研究對象單獨存在，整篇論證照樣站得住。 |
 | **第一次閱讀之前就鎖定基準。** | 沒有固定基準的評審，會拿論文與平時常見的稿件比較，然後覺得不錯。 |
 | **缺少基準時由 Agent 建立，而且不讓它們知道是哪篇論文。** | 看著論文定出來的標準，往往正好適合這篇論文。 |
@@ -96,6 +99,7 @@ flowchart TD
 | --- | --- |
 | [`SKILL.md`](skills/econ-paper-review/SKILL.md) | 選擇模式，並引到任務需要的規則 |
 | [`institute_review.py`](skills/econ-paper-review/research-kingdom/scripts/institute_review.py) | 寫計畫、封存閱讀、執行系統門檻並核對聯合記錄 |
+| [`taste_desk.py`](skills/econ-paper-review/research-kingdom/scripts/taste_desk.py) | 列出核心觀點，為初審鎖定稿件，並核對退稿引用的每一段原文 |
 | [`benchmark.py`](skills/econ-paper-review/research-kingdom/scripts/benchmark.py) | 列出基準、為建立者寫任務說明並指出缺項 |
 | [`shared_skill.py`](skills/econ-paper-review/scripts/shared_skill.py) | 取副本、寫 Agent 文件並核對兩者 |
 | [`discipline_profile.py`](skills/econ-paper-review/scripts/discipline_profile.py) | 核對學科評分表和核准記錄 |

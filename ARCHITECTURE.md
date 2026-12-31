@@ -20,7 +20,9 @@ The economics layer may ask for more than the general one and never for less. Bo
 ```mermaid
 flowchart TD
     L["Lock the manuscript, the scope and the kind of claim"]
-    L --> B{"Does a benchmark cover the field?"}
+    L --> K{"Taste desk<br/>Is this worth reading?"}
+    K -->|two editors reject| Z["Taste 0, no review<br/>the exact place of the fault"]
+    K -->|send| B{"Does a benchmark cover the field?"}
     B -->|yes| P["Lock it into the plan"]
     B -->|no| N["Two builders search alone<br/>a challenger attacks every entry"]
     N --> P
@@ -36,6 +38,7 @@ flowchart TD
 
 | Decision | The mistake that it prevents |
 | --- | --- |
+| **An editor reads before the reviewers, and a rejection takes two.** | A review of a work without an idea costs much and ends in advice on details. One editor alone may miss a new idea. |
 | **The question about the system comes first and has a gate of its own.** | Coupled equations, many variables and a title with the word mechanism look like deep research. Added up with everything else, they hid that the whole argument of a paper would stand if its object were alone in the world. |
 | **The benchmark is locked before the first reading.** | A reviewer without a fixed bar compares a paper with what usually crosses the desk and finds it good. |
 | **Agents build the missing benchmark without knowing the paper.** | A bar that is chosen beside the paper tends to fit the paper. |
@@ -96,6 +99,7 @@ A proposition belongs to the author. The committee can propose a stronger one an
 | --- | --- |
 | [`SKILL.md`](skills/econ-paper-review/SKILL.md) | Chooses the mode and leads to the rules that the task needs |
 | [`institute_review.py`](skills/econ-paper-review/research-kingdom/scripts/institute_review.py) | Writes the plan, seals the readings, applies the gate on the system and checks the joint record |
+| [`taste_desk.py`](skills/econ-paper-review/research-kingdom/scripts/taste_desk.py) | Prints the core ideas, locks the manuscript for the desk and checks every quotation of a rejection |
 | [`benchmark.py`](skills/econ-paper-review/research-kingdom/scripts/benchmark.py) | Lists the benchmarks, writes the briefs for the builders and names what is missing |
 | [`shared_skill.py`](skills/econ-paper-review/scripts/shared_skill.py) | Takes the copy, writes the agents and checks both |
 | [`discipline_profile.py`](skills/econ-paper-review/scripts/discipline_profile.py) | Checks a rubric and its approval |

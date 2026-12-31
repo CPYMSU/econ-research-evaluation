@@ -2,6 +2,18 @@
 
 A request to evaluate a whole paper, thesis or revision uses the [Three Institutes Charter](../research-kingdom/references/three-institutes.md) of Research Kingdom. Each lead counts one score from 0 to 100 with the [institute scores](../research-kingdom/references/institute-scores.md) and estimates the [expected influence](../research-kingdom/references/expected-influence.md). This page says what economics adds. [中文說明](zh-Hant/system-and-benchmark.zh-Hant.md)
 
+## First the Taste desk
+
+**Is there an economic idea, and does it hold together?** An editor answers this before anybody reviews the work. Run `creative-core` as the first editor. For a rejection run `research-question` as the second one, alone and if possible on another AI model. The [desk page](../research-kingdom/references/taste-desk.md) gives the reading, the two grounds and the record.
+
+| The work | Decision |
+| --- | --- |
+| counts firms, plants or purchases and never says why anybody decides differently | `REJECT`, `PHENOMENON` |
+| finds that demand rose and concludes that investment needs a subsidy | `REJECT`, `BROKEN` |
+| shows why a new road fills up until the old congestion is back ([Duranton and Turner, 2011](https://doi.org/10.1257/aer.101.6.2616)) | `SEND` |
+
+The first two are of a common kind and belong to no particular paper. A rejected work has a Taste score of 0, no review follows, and the report opens with the exact passage where the argument stops. When the two editors disagree, the work goes on.
+
 ## The first line of every report
 
 **Does the work prove how an economy runs, or does it explain its own object?** Let the object stand alone, so that it changes nothing for the others and they change nothing for it, and see whether the argument falls. Then copy its widest claim, take the market, the product, the country and the policy out, and read what is left. [The two decisive tests](../research-kingdom/references/system-thinking.md#two-decisive-tests)
@@ -58,11 +70,13 @@ The records use the names of the roles. The agents carry the same names with hyp
 Work in a private folder. The commands are those of the [charter](../research-kingdom/references/three-institutes.md#record-and-verify-a-run), and the programs lie in this Skill.
 
 ```sh
-python research-kingdom/scripts/institute_review.py plan --work-id PAPER --source manuscript.md --version v3 --scope "Full manuscript" --comparison-basis basis.json --benchmark economics --out joint.json
+python research-kingdom/scripts/taste_desk.py card --source manuscript.md --out desk.json
+python research-kingdom/scripts/taste_desk.py check desk.json
+python research-kingdom/scripts/institute_review.py plan --work-id PAPER --source manuscript.md --version v3 --scope "Full manuscript" --comparison-basis basis.json --benchmark economics --desk desk.json --out joint.json
 python research-kingdom/scripts/institute_review.py first-read-card joint.json academic --out academic.card.json
 ```
 
-1. Start `research-council`, `creative-chair` and `research-quality-lead` in fresh contexts, each with the manuscript, a neutral task and nothing else. Save every reply word for word before you go on.
+1. Go on only after the desk has decided `SEND`. Start `research-council`, `creative-chair` and `research-quality-lead` in fresh contexts, each with the manuscript, a neutral task and nothing else. Save every reply word for word before you go on.
 2. Start the specialists. They work alone and give no scores.
 3. Seal the first reading and go on with the same lead. It now receives its specialists' replies, the evidence, the state of the proposition and the benchmark.
 4. Each lead reads the closest primary work and works of the benchmark, does a piece of the work itself and decides its twenty statements with quoted passages. Give a second reader, if possible on another AI model, the same statements.

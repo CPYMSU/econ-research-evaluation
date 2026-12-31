@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.9.1, 2026-12-31
+
+**Is this worth reading?**
+
+- Let an editor read the title, the abstract, the introduction and the conclusion before any review. The editor writes the idea without its names, follows the argument and compares it with fifty core ideas of economics and complex systems.
+- Let the Institute of Scholarly Taste reject a work that only reports a phenomenon or whose steps do not fit. Its Taste score is 0, no review follows, and it receives no grade. A rejection takes two editors who read alone and quotes the exact place of the fault.
+- Require the record of the desk for every new review plan (`institute_review.py plan --desk`).
+
+**Taste comes first**
+
+- Tell economics from a market survey. A fact earns its place when it decides between two explanations, and an undecided result calls for better reasoning and never for a longer list of cases.
+- Point to sentences crowded with figures in `sentence_check.py scan`.
+
+**Copy**
+
+- Take Research Kingdom 3.9.1 into `skills/econ-paper-review/research-kingdom` and write all agents again. The twenty statements of each institute and their points are those of 3.7.0.
+
 ## 3.8.0, 2026-12-31
 
 **No result is left at its verdict**

@@ -4,7 +4,7 @@
 
 這個 Claude Code 插件評估經濟學論文、學位論文和研究計劃。它把每一篇作品與經濟學最偉大的作品放在一起，過濾掉沒有證明系統的論文，並把每一項主張追查到證據。它也可以召集委員會解讀稿件，幫助作者修改。
 
-它是 [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 3.8.0 的經濟學版，自帶那套 Skill 的完整副本，所以只需要安裝一次。
+它是 [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 3.9.1 的經濟學版，自帶那套 Skill 的完整副本，所以只需要安裝一次。
 
 [安裝](#安裝) · [架構說明](ARCHITECTURE.zh-Hant.md) · [English](README.md) · [更新記錄](CHANGELOG.md)
 
@@ -24,6 +24,10 @@
 第一句是常見的寫法，不屬於任何一篇具體的論文。第二句譯自 Balboni、Bandiera、Burgess、Ghatak 和 Heil 的 [*Why Do People Stay Poor?*](https://doi.org/10.1093/qje/qjab045)，這項研究從送出一頭牛開始。這種證明怎樣做，見[真實的論文](skills/econ-paper-review/research-kingdom/references/system-papers.md)。
 
 判為 `PHENOMENON` 的論文可以做得很仔細，也可以有用，值得發表。它仍然會被過濾掉：學術品味的總和除以二，不給正式等級，報告第一句就說明這一點。作者會知道缺少哪一項證明、論證要怎樣重建，以及哪一篇真實的論文示範了做法。[標準、基準與分數](skills/econ-paper-review/references/zh-Hant/system-and-benchmark.zh-Hant.md)
+
+## 評審之前，先問值不值得看
+
+編輯先把論文的想法寫成一句不帶國名、公司名和數字的話，逐步檢查論證，再與經濟學和複雜系統的[五十個核心觀點](skills/econ-paper-review/research-kingdom/references/core-ideas.json)對照。只說現象，或前後步驟接不上的論文，品味院直接給 0 分，不再評審。退稿須由兩位編輯各自獨立得出同一理由，並引用原文指出論證斷在哪裡。[初審規則](skills/econ-paper-review/references/zh-Hant/system-and-benchmark.zh-Hant.md#評審之前先問值不值得看)
 
 ## 評分之前，基準已經定好
 

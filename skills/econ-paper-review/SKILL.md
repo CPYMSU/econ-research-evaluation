@@ -3,9 +3,9 @@ name: econ-paper-review
 description: Evaluate economics papers, theses and proposals against the greatest works of economics, filter out work that proves no system, and trace every claim to its evidence. Also interpret a manuscript with a committee, reconstruct its core proposition, calibrate a specialty or venue, and draft or revise with the author's authority. Use for 經濟學論文評估、審稿、打分、核心論點、學術品味、學科校準、論文修訂.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "3.8.0"
+  version: "3.9.1"
   author: "Peiyuan Cai (CPYMSU)"
-  based-on: "Research Kingdom 3.8.0"
+  based-on: "Research Kingdom 3.9.1"
 ---
 
 # Economics paper review
@@ -18,13 +18,15 @@ This is the economics edition of [Research Kingdom](https://github.com/CPYMSU/re
 
 A careful estimate with policy advice is the commonest work that stops short of this. Its verdict is `PHENOMENON`, its Taste sum is divided by two, and it receives no formal grade. A table that touches the system on the way changes nothing, and neither does a wise last sentence. A small topic is no fault. Akerlof wrote about used cars.
 
+**Taste comes first.** Economics asks why sensible decisions end in something that nobody expected. A list of companies, plants and percentages is a market survey. A fact earns its place when it decides between two explanations. [How to tell them apart](research-kingdom/references/taste-first.md)
+
 **The bar is the best that economics has done.** The benchmark [economics](research-kingdom/references/benchmarks/economics.json) holds these works and the proof that the strictest economists ask for. A work from another field, or from a field that this list does not cover, first gets a [benchmark that agents build](research-kingdom/references/benchmark.md#build-one-when-none-fits) and that is just as high.
 
 ## Choose the mode
 
 | Request | What to do |
 | --- | --- |
-| Evaluate or score a paper, a thesis or a revised version | [Three institutes](references/three-institutes.md), read-only. This is the default. |
+| Evaluate or score a paper, a thesis or a revised version | First the [Taste desk](references/three-institutes.md#first-the-taste-desk), where two editors can reject a work with 0. Then the [three institutes](references/three-institutes.md), read-only. This is the default. |
 | Look at one section, claim, figure or institute, or give no scores | [Scoped review](#scoped-review), read-only |
 | Say what the core proposition is, or write one | [Seven moves for economics](references/core-proposition.md) |
 | Interpret a manuscript together | [Chair and seven specialists](research-kingdom/references/creative-committee.md), read-only |

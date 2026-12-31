@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.4.0, 2026-12-31
+
+**Every reader gives an opinion and advice**
+
+- End every reading of the Taste desk in a complete report, whether the paper goes on or is rejected. It says what stands, where the thinking stopped, which question comes next, what would answer it, and what the author would learn if the explanation turned out to be wrong.
+- Ask one question about this very paper for every level that is still missing.
+- Let each editor and each institute give an opinion and one to five pieces of advice of its own, before it sees the others. The three opinions stand side by side in one file and are never merged.
+- Write the reports in English or in Traditional Chinese.
+- Make the rules for the questions 05 and 08 and for level VI clearer. The score policy has not changed.
+
+**Copy**
+
+- Take Research Kingdom 4.4.0 into `skills/econ-paper-review/research-kingdom` and write all agents again. Records of the Taste desk from 4.3.0 have to be filled in again. Review plans made before this version are checked as before.
+
 ## 4.3.0, 2026-12-31
 
 **How far does the paper go, and why does it stop there?**

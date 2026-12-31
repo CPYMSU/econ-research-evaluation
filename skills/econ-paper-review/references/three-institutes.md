@@ -15,6 +15,8 @@ A request to evaluate a whole paper, thesis or revision uses the [Three Institut
 
 The first three are of a common kind and belong to no particular paper. A rejected work has a Taste score of 0, no review follows, and the report opens with the exact passage where the argument stops. When the two editors disagree, the work goes on.
 
+**The author always receives the [complete report](../research-kingdom/references/taste-desk.md#every-reading-ends-in-a-complete-report) of the desk,** with the next step and the advice of each editor. In economics the next step usually goes from an observed quantity to what the people expected when they decided. `check` writes the report beside the record. Add `--language zh-Hant` to `card` and to `plan` for an author who reads Chinese.
+
 ## The first line of every report
 
 **Does the work prove how an economy runs, or does it explain its own object?** Let the object stand alone, so that it changes nothing for the others and they change nothing for it, and see whether the argument falls. Then copy its widest claim, take the market, the product, the country and the policy out, and read what is left. [The two decisive tests](../research-kingdom/references/system-thinking.md#two-decisive-tests)
@@ -86,6 +88,10 @@ python research-kingdom/scripts/institute_review.py first-read-card joint.json a
 A complete assessment of an economics paper also records the [capacity score](../research-kingdom/references/comprehensive-research-score.md). `research-council` owns CR03 and CR04, `creative-chair` CR01 and CR06, and `research-quality-lead` CR02 and CR05.
 
 If the host cannot open separate contexts, call the result a set of role perspectives of one model. Never invent a run, a reading or a reference.
+
+## Three opinions for the author
+
+Each lead puts its own `opinion` into its judgment, with a number or without one: its view, what stands, and one to five pieces of [independent advice](../research-kingdom/references/independent-opinions.md). `seal` refuses a judgment without it. `prepare-exchange` writes all three side by side into a file that ends in `.opinions.md`. Hand it over whole.
 
 ## Read the results together
 

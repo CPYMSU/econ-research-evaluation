@@ -4,7 +4,7 @@
 
 這個 Claude Code 插件評估經濟學論文、學位論文和研究計劃。它把每一篇作品與經濟學最偉大的作品放在一起，過濾掉沒有證明系統的論文，並把每一項主張追查到證據。它也可以召集委員會解讀稿件，幫助作者修改。
 
-它是 [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 4.3.0 的經濟學版，自帶那套 Skill 的完整副本，所以只需要安裝一次。
+它是 [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 4.4.0 的經濟學版，自帶那套 Skill 的完整副本，所以只需要安裝一次。
 
 [安裝](#安裝) · [架構說明](ARCHITECTURE.zh-Hant.md) · [English](README.md) · [更新記錄](CHANGELOG.md)
 
@@ -46,6 +46,12 @@
 接著確定論文包含[十二個研究層次](skills/econ-paper-review/references/zh-Hant/system-and-benchmark.zh-Hant.md#十二個研究層次)中的哪幾層，各層是不是一層一層地遞進，最後停在哪一層，原因是什麼，然後才作出決定。還沒有走到人的判斷與選擇就停下來的論文，不再評審。
 
 這些是評判品味的標準，也是寫作的思路，相關名稱不必出現在論文裡。如果系統始終能夠恢復，說清楚是哪種力量保護了這種能力，同樣可以是非常深刻的發現。
+
+## 每位評審都給出意見和建議
+
+只有結論或分數，作者什麼也學不到。因此不論送審還是退稿，編輯都要寫出[完整的報告](skills/econ-paper-review/references/zh-Hant/system-and-benchmark.zh-Hant.md#完整的編輯報告)：哪些部分站得住，思考停在哪裡，下一個問題是什麼，用什麼來回答，以及如果解釋是錯的，作者能從中學到什麼。每一個還沒有到達的層次，都有一個專門問這篇論文的問題。
+
+每位編輯和三個學院還要給出自己的審閱意見和獨立的修改建議，並且在看到別人的意見之前就寫好。每條建議都指明原文位置、理由、怎樣修改，以及做到什麼程度才算完成。各份意見並排交給作者，不合併。被編輯退稿的論文不進入學院，作者收到的是報告和兩位編輯的建議。
 
 ## 評分之前，基準已經定好
 
@@ -113,7 +119,7 @@ gh skill install CPYMSU/econ-research-evaluation econ-paper-review --agent codex
 
 | 要求 | 結果 |
 | --- | --- |
-| 評估一篇論文 | [報告](skills/econ-paper-review/templates/report.md)：有沒有證明系統、各項主張和證據、三個分數和理由、預期影響力，以及最能提升這篇論文的改動 |
+| 評估一篇論文 | 完整的編輯報告、三個學院的意見和建議，以及[評審報告](skills/econ-paper-review/templates/report.md)：有沒有證明系統、各項主張和證據、三個分數和理由、預期影響力，以及最能提升這篇論文的改動 |
 | 檢查一項主張或一節 | 有位置、有理由的意見，並說明它對主張意味著什麼 |
 | 找出或撰寫核心論點 | [七步](skills/econ-paper-review/references/core-proposition.md)連成的一個論證，只有作者可以核准 |
 | 解讀稿件 | 主席的定論和七位專家的解讀 |

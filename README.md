@@ -4,7 +4,7 @@
 
 This plugin for Claude Code evaluates economics papers, theses and proposals. It holds each work against the greatest works of economics, filters out work that proves no system, and traces every claim to its evidence. It can also interpret a manuscript with a committee and help the author to revise it.
 
-It is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 4.3.0 and carries an exact copy of that Skill, so one installation is enough.
+It is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 4.4.0 and carries an exact copy of that Skill, so one installation is enough.
 
 [Install](#install) · [Architecture](ARCHITECTURE.md) · [繁體中文](README.zh-Hant.md) · [Changes](CHANGELOG.md)
 
@@ -40,6 +40,12 @@ The editor reads with [five questions](skills/econ-paper-review/research-kingdom
 Then the editor finds out which of [twelve levels](skills/econ-paper-review/research-kingdom/references/research-levels.md) the paper contains, whether each grows out of the one before, where the chain ends and for which reason. The levels lead from what happened through causes and mechanisms to the people who judged and chose, from there to the order that nobody designed, and at last to the point of no return and the possibilities that were lost. A paper that ends before anybody judges or chooses goes no further.
 
 [System dynamics](skills/econ-paper-review/research-kingdom/references/system-dynamics.md) shows how to find the force that moves an economy, the force that holds it, and the day on which a choice was gone. When a system always returns, the study shows which force protects this ability, and that can be just as deep a discovery. These pages are a standard of taste and a way of writing. Their terms stay out of the paper.
+
+## Every reader gives an opinion and advice
+
+A verdict or a number alone teaches the author nothing. The editor therefore always writes a [complete report](skills/econ-paper-review/research-kingdom/references/taste-desk.md#every-reading-ends-in-a-complete-report), whether the paper goes on or is rejected. It says what stands and where the thinking stopped. It names the next question, what would answer it, and what the author would learn if the explanation turned out to be wrong. Every level that is still missing gets a question of its own.
+
+Each editor and each of the three institutes also gives an [opinion and advice of its own](skills/econ-paper-review/research-kingdom/references/independent-opinions.md), written before it sees the others. Every piece of advice names the passage, the reason, the change and the sign that it has been done. The opinions stand side by side and are never merged. A paper that the editors reject does not reach the institutes, and its author receives the report with the advice of both editors.
 
 ## A bar that stands before anybody scores
 
@@ -107,7 +113,7 @@ An evaluation is read-only. It changes nothing in the manuscript and starts no r
 
 | Request | Result |
 | --- | --- |
-| Evaluate a paper | A [report](skills/econ-paper-review/templates/report.md) with the verdict on the system, the claims with their evidence, three scores with their proof, the expected influence, and what would raise the work most |
+| Evaluate a paper | The complete report of the editors, the opinions and advice of the three institutes, and a [report](skills/econ-paper-review/templates/report.md) with the verdict on the system, the claims with their evidence, three scores with their proof, the expected influence, and what would raise the work most |
 | Check a claim or a section | Located findings, each with a reason and with what follows for the claim |
 | Find or write the core proposition | One argument in [seven moves](skills/econ-paper-review/references/core-proposition.md), which only the author can approve |
 | Interpret the manuscript | The judgment of the Chair with the readings of seven specialists |
@@ -165,6 +171,6 @@ His research goal is to build a **mathematical bridge from micro to macro**. How
 
 ## Citation
 
-Cai, Peiyuan (CPYMSU). (2026). *Economics Research Evaluation Framework*, version 4.3.0.
+Cai, Peiyuan (CPYMSU). (2026). *Economics Research Evaluation Framework*, version 4.4.0.
 
 https://github.com/CPYMSU/econ-research-evaluation

@@ -45,6 +45,10 @@ Execution [status]. Mean [the number with its status `UNAVAILABLE`, `DIAGNOSTIC`
 
 [What people can now understand, decide or do that they could not before, in words that would be false for another paper.]
 
+## The report of the desk and the three opinions
+
+[Attach the complete report of the Taste desk and the file with the three opinions. Keep every reader's advice apart. Name the passages that several readers raised without knowing of each other, and show advice that points in opposite directions with both reasons.]
+
 ## What would raise the work most
 
 1. [The change that matters most, the place, the reason, and what it would change in the judgment. Say whether it needs new wording, new analysis or new evidence.]

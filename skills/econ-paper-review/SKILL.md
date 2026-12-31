@@ -3,9 +3,9 @@ name: econ-paper-review
 description: Evaluate economics papers, theses and proposals against the greatest works of economics, filter out work that proves no system, and trace every claim to its evidence. Also interpret a manuscript with a committee, reconstruct its core proposition, calibrate a specialty or venue, and draft or revise with the author's authority. Use for 經濟學論文評估、審稿、打分、核心論點、學術品味、學科校準、論文修訂.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
   author: "Peiyuan Cai (CPYMSU)"
-  based-on: "Research Kingdom 4.3.0"
+  based-on: "Research Kingdom 4.4.0"
 ---
 
 # Economics paper review
@@ -28,7 +28,7 @@ A careful estimate with policy advice is the commonest work that stops short of 
 
 | Request | What to do |
 | --- | --- |
-| Evaluate or score a paper, a thesis or a revised version | First the [Taste desk](references/three-institutes.md#first-the-taste-desk), where two editors can reject a work with 0. Then the [three institutes](references/three-institutes.md), read-only. This is the default. |
+| Evaluate or score a paper, a thesis or a revised version | First the [Taste desk](references/three-institutes.md#first-the-taste-desk), where two editors can reject a work with 0. Then the [three institutes](references/three-institutes.md), read-only. Every editor and institute gives an [opinion and its own advice](research-kingdom/references/independent-opinions.md). This is the default. |
 | Look at one section, claim, figure or institute, or give no scores | [Scoped review](#scoped-review), read-only |
 | Say what the core proposition is, or write one | [Seven moves for economics](references/core-proposition.md) |
 | Interpret a manuscript together | [Chair and seven specialists](research-kingdom/references/creative-committee.md), read-only |

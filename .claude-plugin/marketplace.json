@@ -9,8 +9,8 @@
     {
       "name": "econ-research-evaluation",
       "source": "./",
-      "description": "Evaluate economics papers, theses and proposals against the greatest works of the field, filter out work that proves no system, and trace every claim to its evidence. Carries Research Kingdom 4.2.0 with all its roles, so one installation is enough.",
-      "version": "4.2.0"
+      "description": "Evaluate economics papers, theses and proposals against the greatest works of the field, filter out work that proves no system, and trace every claim to its evidence. Carries Research Kingdom 4.3.0 with all its roles, so one installation is enough.",
+      "version": "4.3.0"
     }
   ]
 }

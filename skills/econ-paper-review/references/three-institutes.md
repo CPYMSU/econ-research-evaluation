@@ -4,7 +4,7 @@ A request to evaluate a whole paper, thesis or revision uses the [Three Institut
 
 ## First the Taste desk
 
-**Is there an economic idea, does it hold together, and does it reach the people who judged and chose?** An editor answers this before anybody reviews the work. Run `creative-core` as the first editor. For a rejection run `research-question` as the second one, alone and if possible on another AI model. The [desk page](../research-kingdom/references/taste-desk.md) gives the reading, the eight questions, the three grounds and the record.
+**Is there an economic idea, does it hold together, and does it reach the people who judged and chose?** An editor answers this before anybody reviews the work. Run `creative-core` as the first editor. For a rejection run `research-question` as the second one, alone and if possible on another AI model. The [desk page](../research-kingdom/references/taste-desk.md) gives the reading, the eight questions, the four grounds and the record.
 
 | The work | Decision |
 | --- | --- |

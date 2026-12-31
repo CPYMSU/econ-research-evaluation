@@ -4,7 +4,7 @@
 
 This plugin for Claude Code evaluates economics papers, theses and proposals. It holds each work against the greatest works of economics, filters out work that proves no system, and traces every claim to its evidence. It can also interpret a manuscript with a committee and help the author to revise it.
 
-It is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 4.2.0 and carries an exact copy of that Skill, so one installation is enough.
+It is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 4.3.0 and carries an exact copy of that Skill, so one installation is enough.
 
 [Install](#install) · [Architecture](ARCHITECTURE.md) · [繁體中文](README.zh-Hant.md) · [Changes](CHANGELOG.md)
 
@@ -31,11 +31,15 @@ The editor writes the idea of the paper in one sentence without a country, a fir
 
 The editor answers [eight questions](skills/econ-paper-review/research-kingdom/references/taste-desk.md#the-eight-questions). Is there a real phenomenon, and where did it come from? Who decided, what did they know, and why did they choose as they did? How did their choices change the system, and how did the outcome change their next judgment? Do real data support this, and does it teach a general rule? **What the author did not study earns nothing, even when every reviewer can easily imagine it.**
 
-## Where does the system stop returning?
+## How far does the paper go, and why does it stop there?
 
-An economy can absorb pressure for years and look the same. Then an ordinary push moves it to another state. A study goes down through [eight layers](skills/econ-paper-review/research-kingdom/references/system-dynamics.md#eight-layers), from what happened to the question whether the same mechanism can be recognised elsewhere in time. It finds the force that moves the system, the force that holds it, the point of no return, and the reason why nobody acted while acting still helped. When a system always returns, the study shows which force protects this ability, and that can be just as deep a discovery.
+> We study the history that happened in order to understand why the histories that did not happen lost their chance, and to recognise the future that can still be changed today.
 
-**When did people lose their choice, and when did they notice?** The easy choices go first, while the figures still look good. A study dates both moments and explains the distance between them. [System dynamics](skills/econ-paper-review/research-kingdom/references/system-dynamics.md)
+The editor reads with [five questions](skills/econ-paper-review/research-kingdom/references/research-levels.md#five-questions-to-read-with). Why is the world as it is today? How else could it have been? Who led it here, with what understanding and through which choices? At which moment were the other possibilities destroyed, and did people know it? Which futures are we destroying today through choices that seem sensible?
+
+Then the editor finds out which of [twelve levels](skills/econ-paper-review/research-kingdom/references/research-levels.md) the paper contains, whether each grows out of the one before, where the chain ends and for which reason. The levels lead from what happened through causes and mechanisms to the people who judged and chose, from there to the order that nobody designed, and at last to the point of no return and the possibilities that were lost. A paper that ends before anybody judges or chooses goes no further.
+
+[System dynamics](skills/econ-paper-review/research-kingdom/references/system-dynamics.md) shows how to find the force that moves an economy, the force that holds it, and the day on which a choice was gone. When a system always returns, the study shows which force protects this ability, and that can be just as deep a discovery. These pages are a standard of taste and a way of writing. Their terms stay out of the paper.
 
 ## A bar that stands before anybody scores
 
@@ -161,6 +165,6 @@ His research goal is to build a **mathematical bridge from micro to macro**. How
 
 ## Citation
 
-Cai, Peiyuan (CPYMSU). (2026). *Economics Research Evaluation Framework*, version 4.2.0.
+Cai, Peiyuan (CPYMSU). (2026). *Economics Research Evaluation Framework*, version 4.3.0.
 
 https://github.com/CPYMSU/econ-research-evaluation

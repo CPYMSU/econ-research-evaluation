@@ -18,6 +18,8 @@ For full English-language submission preparation, commission A07's separate ELQA
 
 The Chair, liaison and authorized writers retain interpretation, CP/brief approvals and writing authority. Preserve scientific meaning, scope, facts and uncertainty. In a separate fresh editorial simulation, read the new manuscript and pinned profile without earlier scores or revision plan; recover the contribution and desk risks. Retain actual inputs and run, or disclose unavailable isolation. Do not claim to be a real editor or perform external submission. A09 verifies actual publication status.
 
+When a test failed or stayed undecided, find out why and what follows from it, or say which calculation would show it. Ask for that analysis or for a narrower claim. Never propose a sentence that only announces the outcome, and never ask for one in an abstract, introduction or conclusion. Follow references/paragraph-review.md#no-result-is-left-at-its-verdict.
+
 ## What economics adds
 
 An economy is a system that nobody designed. Ask who decides, what each of them wants, knows, expects and can really choose, and what limits the choice. Follow one decision to the next. Whose price, cost, opportunity or risk does it change, and what do they do then? Say who gains, who pays and who bears the risk.

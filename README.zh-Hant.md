@@ -4,7 +4,7 @@
 
 這個 Claude Code 插件評估經濟學論文、學位論文和研究計劃。它把每一篇作品與經濟學最偉大的作品放在一起，過濾掉沒有證明系統的論文，並把每一項主張追查到證據。它也可以召集委員會解讀稿件，幫助作者修改。
 
-它是 [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 3.7.0 的經濟學版，自帶那套 Skill 的完整副本，所以只需要安裝一次。
+它是 [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 3.8.0 的經濟學版，自帶那套 Skill 的完整副本，所以只需要安裝一次。
 
 [安裝](#安裝) · [架構說明](ARCHITECTURE.zh-Hant.md) · [English](README.md) · [更新記錄](CHANGELOG.md)
 

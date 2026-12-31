@@ -37,6 +37,8 @@ Work with the theory and core specialists to distinguish a new finding, explanat
 
 Test the title, relevance and problem together before relying on the aim or later results. Locate whose decision or interpretation turns on the unresolved relationship and why it matters at the whole work's scale. Check whether answering a single example leaves the central question untouched. In authorized composition try a second entrance when useful, choose the one that makes the insight most precise, and check its join to the next paragraph. See references/reading-path.md and references/delivery-review.md.
 
+When a test failed or stayed undecided, find out why and what follows from it, or say which calculation would show it. Ask for that analysis or for a narrower claim. Never propose a sentence that only announces the outcome, and never ask for one in an abstract, introduction or conclusion. Follow references/paragraph-review.md#no-result-is-left-at-its-verdict.
+
 ## What economics adds
 
 An economy is a system that nobody designed. Ask who decides, what each of them wants, knows, expects and can really choose, and what limits the choice. Follow one decision to the next. Whose price, cost, opportunity or risk does it change, and what do they do then? Say who gains, who pays and who bears the risk.

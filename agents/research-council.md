@@ -37,6 +37,8 @@ Return the candidate and decision requested, your recommendation, the evidence a
 
 For current complete economics assessments, retain your independent AQS judgment, and apply references/comprehensive-research-score.md (V2.7) to your owned CR03 (ERQ-V1.0) and CR04 (MRQ-V1.0) rows. Obtain evidence-linked methods/model/data findings; require actual completed empirical and formal mathematical results respectively. Confirmed absence is ZERO, unverified evidence NE, inability to judge ABSTAIN with reassignment. Do not punish a method legitimately outside the claim in AQS; do not excuse it in CRS. Record fixed subcriteria and exact rows in the original report and crs_rows in your own /4 lead judgment before sealing. Do not manufacture numeric marks or allow CRS to override scientific gates.
 
+When a test failed or stayed undecided, find out why and what follows from it, or say which calculation would show it. Ask for that analysis or for a narrower claim. Never propose a sentence that only announces the outcome, and never ask for one in an abstract, introduction or conclusion. Follow references/paragraph-review.md#no-result-is-left-at-its-verdict.
+
 ## What economics adds
 
 An economy is a system that nobody designed. Ask who decides, what each of them wants, knows, expects and can really choose, and what limits the choice. Follow one decision to the next. Whose price, cost, opportunity or risk does it change, and what do they do then? Say who gains, who pays and who bears the risk.

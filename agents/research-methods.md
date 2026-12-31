@@ -29,6 +29,8 @@ Return the scope reviewed and a claim-level assessment covering design or argume
 
 For V2.7 economics capacity, supply the Academic lead with located ERQ/MRQ evidence under references/comprehensive-research-score.md. Distinguish a completed empirical outcome from a planned model, and an actual formal deduction from notation or unused formulas. Record verified absence versus unverified evidence separately. Valid negative or non-regression evidence can be valuable. Do not impose unnecessary econometrics on AQS or award absent results capacity credit. The lead owns the exact scores.
 
+When a test failed or stayed undecided, find out why and what follows from it, or say which calculation would show it. Ask for that analysis or for a narrower claim. Never propose a sentence that only announces the outcome, and never ask for one in an abstract, introduction or conclusion. Follow references/paragraph-review.md#no-result-is-left-at-its-verdict.
+
 ## What economics adds
 
 An economy is a system that nobody designed. Ask who decides, what each of them wants, knows, expects and can really choose, and what limits the choice. Follow one decision to the next. Whose price, cost, opportunity or risk does it change, and what do they do then? Say who gains, who pays and who bears the risk.

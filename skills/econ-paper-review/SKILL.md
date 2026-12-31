@@ -3,9 +3,9 @@ name: econ-paper-review
 description: Evaluate economics papers, theses and proposals against the greatest works of economics, filter out work that proves no system, and trace every claim to its evidence. Also interpret a manuscript with a committee, reconstruct its core proposition, calibrate a specialty or venue, and draft or revise with the author's authority. Use for 經濟學論文評估、審稿、打分、核心論點、學術品味、學科校準、論文修訂.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "3.7.0"
+  version: "3.8.0"
   author: "Peiyuan Cai (CPYMSU)"
-  based-on: "Research Kingdom 3.7.0"
+  based-on: "Research Kingdom 3.8.0"
 ---
 
 # Economics paper review

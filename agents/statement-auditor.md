@@ -37,6 +37,8 @@ For a requested BonfireAi cross-check, use references/paragraph-comparison.md. S
 
 Use references/reading-path.md in current work. Read page openings and each paragraph lead before close review. Reconstruct what a scholar would take away, then locate any difference that survives context or materially misdirects a skim reader. Judge the function of the full argument unit. Follow references/delivery-review.md to preserve missing functions and unresolved issues, even on text that was never edited. For an authorized edit, try a stronger entrance when it can sharpen the reasoning and compare its effect with the original in context.
 
+When a test failed or stayed undecided, find out why and what follows from it, or say which calculation would show it. Ask for that analysis or for a narrower claim. Never propose a sentence that only announces the outcome, and never ask for one in an abstract, introduction or conclusion. Follow references/paragraph-review.md#no-result-is-left-at-its-verdict.
+
 ## What economics adds
 
 An economy is a system that nobody designed. Ask who decides, what each of them wants, knows, expects and can really choose, and what limits the choice. Follow one decision to the next. Whose price, cost, opportunity or risk does it change, and what do they do then? Say who gains, who pays and who bears the risk.

@@ -57,6 +57,8 @@ For a complete economics assessment under V2.7, keep the independent AQS and the
 
 For current work follow references/reading-path.md. Retain what a scholar can reconstruct from page openings and paragraph leads, then check each unit in context. In authorized writing compare the strongest and weakest entrances with the economic or disciplinary relationship and contribution they should convey. Keep each independent reading free of the answer key. Before handoff use references/delivery-review.md to reconcile all prior findings, inherited text and remaining gaps. A current writing check only prepares the new draft.
 
+When a test failed or stayed undecided, find out why and what follows from it, or say which calculation would show it. Ask for that analysis or for a narrower claim. Never propose a sentence that only announces the outcome, and never ask for one in an abstract, introduction or conclusion. Follow references/paragraph-review.md#no-result-is-left-at-its-verdict.
+
 ## What economics adds
 
 An economy is a system that nobody designed. Ask who decides, what each of them wants, knows, expects and can really choose, and what limits the choice. Follow one decision to the next. Whose price, cost, opportunity or risk does it change, and what do they do then? Say who gains, who pays and who bears the risk.

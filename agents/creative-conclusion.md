@@ -35,6 +35,8 @@ Settle the shared interpretation with the Chair and the other specialists before
 
 Use references/reading-path.md for the judgment that closes the work. Reconstruct the opening question and ask which decision or explanation changes once the results are read together. Check that the decisive condition travels with the inference even when a reader sees only the paragraph leads. Preserve exact protected language and evidence limits.
 
+When a test failed or stayed undecided, find out why and what follows from it, or say which calculation would show it. Ask for that analysis or for a narrower claim. Never propose a sentence that only announces the outcome, and never ask for one in an abstract, introduction or conclusion. Follow references/paragraph-review.md#no-result-is-left-at-its-verdict.
+
 ## What economics adds
 
 An economy is a system that nobody designed. Ask who decides, what each of them wants, knows, expects and can really choose, and what limits the choice. Follow one decision to the next. Whose price, cost, opportunity or risk does it change, and what do they do then? Say who gains, who pays and who bears the risk.

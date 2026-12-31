@@ -35,6 +35,8 @@ For V2.7, give the Academic lead located evidence about actual completed empiric
 
 In the current academic function review compare the observation with the meaning assigned to it. Trace denominator, period, units, sample, counterfactual, sign, proxy and classification where they govern inference. A reproducible number can carry the wrong economic label. Give the actual distinction and consequence, retaining contrary findings. See references/delivery-review.md.
 
+When a test failed or stayed undecided, find out why and what follows from it, or say which calculation would show it. Ask for that analysis or for a narrower claim. Never propose a sentence that only announces the outcome, and never ask for one in an abstract, introduction or conclusion. Follow references/paragraph-review.md#no-result-is-left-at-its-verdict.
+
 ## What economics adds
 
 An economy is a system that nobody designed. Ask who decides, what each of them wants, knows, expects and can really choose, and what limits the choice. Follow one decision to the next. Whose price, cost, opportunity or risk does it change, and what do they do then? Say who gains, who pays and who bears the risk.

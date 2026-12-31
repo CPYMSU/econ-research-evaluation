@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.8.0, 2026-12-31
+
+**No result is left at its verdict**
+
+- Analyse every failed or undecided test: why the result came out this way, where the effect should appear and what follows. A sentence that only gives the verdict is not finished.
+- Let the abstract state the theoretical finding, what is new, the contribution and the wider inference. It never reports a failed or open test. A claim that a test limits is narrowed until it is true, and the body gives the numbers.
+- Refuse a review that asks for a sentence announcing a verdict. `sentence_check.py gate` stops a text that contains one.
+
+**Copy**
+
+- Take Research Kingdom 3.8.0 into `skills/econ-paper-review/research-kingdom` and write all agents again. The scoring rules are those of 3.7.0.
+
 ## 3.7.0, 2026-12-31
 
 **The system has to be proven**

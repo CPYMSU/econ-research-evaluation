@@ -3,9 +3,9 @@ name: econ-paper-review
 description: Evaluate economics papers, theses and proposals against the greatest works of economics, filter out work that proves no system, and trace every claim to its evidence. Also interpret a manuscript with a committee, reconstruct its core proposition, calibrate a specialty or venue, and draft or revise with the author's authority. Use for 經濟學論文評估、審稿、打分、核心論點、學術品味、學科校準、論文修訂.
 license: MIT for scripts and templates; CC BY 4.0 for the rule text
 metadata:
-  version: "3.9.1"
+  version: "4.2.0"
   author: "Peiyuan Cai (CPYMSU)"
-  based-on: "Research Kingdom 3.9.1"
+  based-on: "Research Kingdom 4.2.0"
 ---
 
 # Economics paper review
@@ -19,6 +19,8 @@ This is the economics edition of [Research Kingdom](https://github.com/CPYMSU/re
 A careful estimate with policy advice is the commonest work that stops short of this. Its verdict is `PHENOMENON`, its Taste sum is divided by two, and it receives no formal grade. A table that touches the system on the way changes nothing, and neither does a wise last sentence. A small topic is no fault. Akerlof wrote about used cars.
 
 **Taste comes first.** Economics asks why sensible decisions end in something that nobody expected. A list of companies, plants and percentages is a market survey. A fact earns its place when it decides between two explanations. [How to tell them apart](research-kingdom/references/taste-first.md)
+
+**Facts and judgments drive each other.** Prices, quantities and rules are facts. What buyers, firms and governments took to be true is a judgment, and it needs evidence of its own. [Phenomena and judgment](research-kingdom/references/phenomena-and-judgment.md) leads from one to the other. [System dynamics](research-kingdom/references/system-dynamics.md) finds the force that moves an economy and the point from which it no longer returns. What the author did not study is never supplied by the reviewer.
 
 **The bar is the best that economics has done.** The benchmark [economics](research-kingdom/references/benchmarks/economics.json) holds these works and the proof that the strictest economists ask for. A work from another field, or from a field that this list does not cover, first gets a [benchmark that agents build](research-kingdom/references/benchmark.md#build-one-when-none-fits) and that is just as high.
 

@@ -4,15 +4,16 @@ A request to evaluate a whole paper, thesis or revision uses the [Three Institut
 
 ## First the Taste desk
 
-**Is there an economic idea, and does it hold together?** An editor answers this before anybody reviews the work. Run `creative-core` as the first editor. For a rejection run `research-question` as the second one, alone and if possible on another AI model. The [desk page](../research-kingdom/references/taste-desk.md) gives the reading, the two grounds and the record.
+**Is there an economic idea, does it hold together, and does it reach the people who judged and chose?** An editor answers this before anybody reviews the work. Run `creative-core` as the first editor. For a rejection run `research-question` as the second one, alone and if possible on another AI model. The [desk page](../research-kingdom/references/taste-desk.md) gives the reading, the eight questions, the three grounds and the record.
 
 | The work | Decision |
 | --- | --- |
 | counts firms, plants or purchases and never says why anybody decides differently | `REJECT`, `PHENOMENON` |
+| derives an outcome from equations alone and shows neither a real event nor anybody who judged | `REJECT`, `ORIGIN` |
 | finds that demand rose and concludes that investment needs a subsidy | `REJECT`, `BROKEN` |
 | shows why a new road fills up until the old congestion is back ([Duranton and Turner, 2011](https://doi.org/10.1257/aer.101.6.2616)) | `SEND` |
 
-The first two are of a common kind and belong to no particular paper. A rejected work has a Taste score of 0, no review follows, and the report opens with the exact passage where the argument stops. When the two editors disagree, the work goes on.
+The first three are of a common kind and belong to no particular paper. A rejected work has a Taste score of 0, no review follows, and the report opens with the exact passage where the argument stops. When the two editors disagree, the work goes on.
 
 ## The first line of every report
 

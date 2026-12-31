@@ -1,5 +1,26 @@
 # Changelog
 
+## 4.2.0, 2026-12-31
+
+**Where does the system stop returning?**
+
+- Lead every study through eight layers, from what happened to the question whether the same mechanism can be recognised elsewhere in time.
+- Find the force that moves a system, the force that holds it and the point of no return. A page on system dynamics follows the collapse of the northern cod through its records, and `tipping.py` shows a well-known model in which the yield still rises after the limit has been passed.
+- Separate five forces that often lie in different hands, let the force end at different dates in the analysis, and ask whether those who wanted to prevent the outcome pushed it.
+- Date the day on which a choice was gone and the day on which people noticed, and explain the distance.
+- Treat a system that always returns as a discovery of equal rank when the work shows which force protects it.
+- Ask for this proof in the third statement on the system, under the new score policy `earned-score/4`. Scores under earlier policies keep their scale and cannot be compared with new ones.
+
+**Phenomena and judgment**
+
+- Let the Taste desk ask eight questions in four links: fact, judgment, system and evidence. A work in which one link has no answer is rejected with the ground `ORIGIN`. A derivation from formulas alone is such a work.
+- Never answer for the author. Every yes needs a passage, and what the author did not study earns nothing.
+- Reject only after reading the whole manuscript.
+
+**Copy**
+
+- Take Research Kingdom 4.2.0 into `skills/econ-paper-review/research-kingdom` and write all agents again. Records of the Taste desk from 3.9.1 have to be filled in again.
+
 ## 3.9.1, 2026-12-31
 
 **Is this worth reading?**

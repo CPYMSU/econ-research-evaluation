@@ -4,7 +4,7 @@
 
 This plugin for Claude Code evaluates economics papers, theses and proposals. It holds each work against the greatest works of economics, filters out work that proves no system, and traces every claim to its evidence. It can also interpret a manuscript with a committee and help the author to revise it.
 
-It is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 3.9.1 and carries an exact copy of that Skill, so one installation is enough.
+It is the economics edition of [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 4.2.0 and carries an exact copy of that Skill, so one installation is enough.
 
 [Install](#install) · [Architecture](ARCHITECTURE.md) · [繁體中文](README.zh-Hant.md) · [Changes](CHANGELOG.md)
 
@@ -27,7 +27,15 @@ A `PHENOMENON` can be careful, useful and worth publishing. It is filtered out a
 
 ## First an editor asks whether it is worth reading
 
-The editor writes the idea of the paper in one sentence without a country, a firm or a number, follows the argument step by step, and lays it beside [fifty core ideas](skills/econ-paper-review/research-kingdom/references/core-ideas.json) of economics and complex systems. A paper that only reports a phenomenon, or whose steps do not fit, has a Taste score of 0 and gets no review. A rejection takes two editors who read alone, and it quotes the exact place where the argument stops. [The Taste desk](skills/econ-paper-review/research-kingdom/references/taste-desk.md)
+The editor writes the idea of the paper in one sentence without a country, a firm or a number, follows the argument step by step, and lays it beside [more than fifty core ideas](skills/econ-paper-review/research-kingdom/references/core-ideas.json) of economics and complex systems. A paper that only reports a phenomenon, whose steps do not fit, or that never asks who judged and chose, has a Taste score of 0 and gets no review. A rejection takes two editors who read alone, and it quotes the exact place where the argument stops. [The Taste desk](skills/econ-paper-review/research-kingdom/references/taste-desk.md)
+
+The editor answers [eight questions](skills/econ-paper-review/research-kingdom/references/taste-desk.md#the-eight-questions). Is there a real phenomenon, and where did it come from? Who decided, what did they know, and why did they choose as they did? How did their choices change the system, and how did the outcome change their next judgment? Do real data support this, and does it teach a general rule? **What the author did not study earns nothing, even when every reviewer can easily imagine it.**
+
+## Where does the system stop returning?
+
+An economy can absorb pressure for years and look the same. Then an ordinary push moves it to another state. A study goes down through [eight layers](skills/econ-paper-review/research-kingdom/references/system-dynamics.md#eight-layers), from what happened to the question whether the same mechanism can be recognised elsewhere in time. It finds the force that moves the system, the force that holds it, the point of no return, and the reason why nobody acted while acting still helped. When a system always returns, the study shows which force protects this ability, and that can be just as deep a discovery.
+
+**When did people lose their choice, and when did they notice?** The easy choices go first, while the figures still look good. A study dates both moments and explains the distance between them. [System dynamics](skills/econ-paper-review/research-kingdom/references/system-dynamics.md)
 
 ## A bar that stands before anybody scores
 
@@ -153,6 +161,6 @@ His research goal is to build a **mathematical bridge from micro to macro**. How
 
 ## Citation
 
-Cai, Peiyuan (CPYMSU). (2026). *Economics Research Evaluation Framework*, version 3.6.0.
+Cai, Peiyuan (CPYMSU). (2026). *Economics Research Evaluation Framework*, version 4.2.0.
 
 https://github.com/CPYMSU/econ-research-evaluation

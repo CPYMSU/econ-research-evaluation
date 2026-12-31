@@ -1,6 +1,6 @@
 # Institute scores
 
-Use this page for every new score of the three institutes. New plans carry `score_policy` set to `earned-score/3`. Reviews under `earned-score/2`, `earned-score/1` or an older table keep the scale they were given on, and scores from different scales cannot be compared.
+Use this page for every new score of the three institutes. New plans carry `score_policy` set to `earned-score/4`. Reviews under `earned-score/3`, `earned-score/2`, `earned-score/1` or an older table keep the scale they were given on, and scores from different scales cannot be compared.
 
 **A work has to prove a system.** It may begin with something very small. If it explains or repairs only this small thing, or touches a system on the way, its Taste score is divided by two and the work receives no formal grade, however well it was done. Read [from the phenomenon to the system](system-thinking.md) before you score anything.
 
@@ -16,7 +16,7 @@ The three numbers often differ. A careful measurement can be certain and useful 
 
 ## A score is counted, from 0 to 100
 
-Each institute decides twenty statements about the work with yes or no and adds up the points. **A yes needs a passage of the work that proves it.** In doubt the answer is no. Nobody chooses a number. The [statement guide](statement-guide.md) settles the doubtful cases, so that different readers give the same answers.
+Each institute decides twenty statements about the work with yes or no and adds up the points. **A yes needs a passage of the work that proves it.** In doubt the answer is no. **What the author did not study earns nothing, even when a reviewer can easily imagine it.** Nobody chooses a number. The [statement guide](statement-guide.md) settles the doubtful cases, so that different readers give the same answers.
 
 The four statements in each row run from common to rare, and they earn 2, 4, 6 and 8 points. What nearly every text can show earns little. What few works achieve earns most. A row can bring 20 points and a work 100.
 
@@ -41,7 +41,7 @@ In a proof, the measure is the definition, the simplest rival is an obvious coun
 | Question | The work asks a question that a reader can repeat. | Informed people could have defended two different answers. | The question is no template. With another cause, outcome or algorithm in it, the reasons for asking would be gone. | The leading view held the question to be settled or beyond any answer, and the work shows that it was not. |
 | Idea | The answer fits in one sentence that names neither the method nor the data nor the place. | The sentence says more than that one thing affects another or that an effect differs between groups. | An informed reader who knew only the question expected something else. | The textbooks and the closest earlier work do not say it. |
 | Explanation | The work gives a reason for its finding. | The reason leads to a further prediction, and the work looks whether it comes true. | The reason tells when the finding would vanish or turn round, and the work shows such a case. | The strongest rival reason is ruled out. |
-| System | Several phenomena take part in one mechanism. The work names the parts behind them, how they act on each other and what limits them. | The analysis proves what this does to a whole on which many people depend or in which they live. It assesses this whole with the interaction and without it and gives the rule behind the difference. | The analysis proves how the changed whole alters what the parts do or can do, through a feedback, an adaptation, a limit or a tipping point. | The whole argument rests on this proof. The question, the main result, the explanation and the conclusion would all fall if the object stood alone, and the conclusion says what the case reveals about how such systems run. |
+| System | Several phenomena take part in one mechanism. The work names the parts behind them, how they act on each other and what limits them. | The analysis proves what this does to a whole on which many people depend or in which they live. It assesses this whole with the interaction and without it and gives the rule behind the difference. | The analysis proves how the changed whole alters what the parts do or can do, through a feedback, an adaptation, a limit or a tipping point. It shows which force moves the whole and when it [no longer returns](system-dynamics.md), or what always brings it back. | The whole argument rests on this proof. The question, the main result, the explanation and the conclusion would all fall if the object stood alone, and the conclusion says what the case reveals about how such systems run. |
 | Consequence | The work says what a reader should now judge differently. | The finding itself brings the change. The opposite finding would have led to the opposite judgment. | Somebody really held the earlier judgment, and the work shows who. | The thought also explains cases that the work does not treat. |
 
 **The row on the system decides how far the score can go.** The fourth statement needs a yes on the second or the third.

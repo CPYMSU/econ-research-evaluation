@@ -4,7 +4,7 @@
 
 這個 Claude Code 插件評估經濟學論文、學位論文和研究計劃。它把每一篇作品與經濟學最偉大的作品放在一起，過濾掉沒有證明系統的論文，並把每一項主張追查到證據。它也可以召集委員會解讀稿件，幫助作者修改。
 
-它是 [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 3.9.1 的經濟學版，自帶那套 Skill 的完整副本，所以只需要安裝一次。
+它是 [Research Kingdom](https://github.com/CPYMSU/research-kingdom) 4.2.0 的經濟學版，自帶那套 Skill 的完整副本，所以只需要安裝一次。
 
 [安裝](#安裝) · [架構說明](ARCHITECTURE.zh-Hant.md) · [English](README.md) · [更新記錄](CHANGELOG.md)
 
@@ -27,7 +27,15 @@
 
 ## 評審之前，先問值不值得看
 
-編輯先把論文的想法寫成一句不帶國名、公司名和數字的話，逐步檢查論證，再與經濟學和複雜系統的[五十個核心觀點](skills/econ-paper-review/research-kingdom/references/core-ideas.json)對照。只說現象，或前後步驟接不上的論文，品味院直接給 0 分，不再評審。退稿須由兩位編輯各自獨立得出同一理由，並引用原文指出論證斷在哪裡。[初審規則](skills/econ-paper-review/references/zh-Hant/system-and-benchmark.zh-Hant.md#評審之前先問值不值得看)
+編輯先把論文的想法寫成一句不帶國名、公司名和數字的話，逐步檢查論證，再與經濟學和複雜系統的[五十多個核心觀點](skills/econ-paper-review/research-kingdom/references/core-ideas.json)對照。只說現象、前後步驟接不上，或從不追問誰作了判斷和選擇的論文，品味院直接給 0 分，不再評審。退稿須由兩位編輯各自獨立得出同一理由，並引用原文指出論證斷在哪裡。[初審規則](skills/econ-paper-review/references/zh-Hant/system-and-benchmark.zh-Hant.md#評審之前先問值不值得看)
+
+編輯要回答八個問題：有沒有真實的現象，它從哪裡來；是誰作的決定，他們當時知道什麼，為什麼這樣選擇；這些選擇怎樣改變系統，結果又怎樣影響後來的判斷；有沒有真實數據支持，能不能得出一般規律。**作者沒有研究的內容，即使評審能夠輕易想像出來，也不給分。**
+
+## 系統從哪一點起再也回不去
+
+經濟可以多年承受壓力，看上去毫無變化，然後一次普通的衝擊就把它推到另一種狀態。一項研究要[逐層深入，共八層](skills/econ-paper-review/references/zh-Hant/system-and-benchmark.zh-Hant.md#八層與不可逆的臨界點)，從「發生了什麼」一直問到「能不能在其他系統裡及早識別」。它要找出推動系統的力量、維持系統的力量和不可逆的臨界點，還要說明為什麼在仍然來得及的時候沒有人行動。如果系統始終能夠恢復，說清楚是哪種力量保護了這種能力，同樣可以是非常深刻的發現。
+
+**人何時失去了選擇權，又是何時才意識到的？** 最容易的選擇最先消失，而那時各項數字往往還很好看。一項研究要確定這兩個時刻，並解釋兩者之間的距離。
 
 ## 評分之前，基準已經定好
 

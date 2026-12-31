@@ -1,10 +1,10 @@
 {
  "about": "The folder research-kingdom is an exact copy. Its entry page SKILL.md is called ENTRY.md here. scripts/shared_skill.py writes and checks the copy. Never edit it by hand.",
  "repository": "https://github.com/CPYMSU/research-kingdom",
- "version": "4.8.0",
- "commit": "362c415b005bf70f0f7f5a4caa408c657e6aeb9d",
+ "version": "4.8.1",
+ "commit": "2570868819ad2496835bf8dae4f5a1e47b556e7a",
  "files": {
-  "ENTRY.md": "87410f7701bce60635470e88cab5872f33ad1fb901fbacc0e47df90e54536cef",
+  "ENTRY.md": "f48c24740d61b01c7a25e9f33d170273e4f9a0fa1c45e15857e7e45a13f91c9a",
   "LICENSE": "2c96cd8cb7688df4e32b9fbeea6d58ad3e24b865ebc1d2db641c556b4db56cb4",
   "agents/openai.yaml": "a0175c882922b5e8719f6af410ef6d919175f657fd6b98e1b98f782bb93ff69d",
   "agents/research_author_liaison.toml": "ac32d4e966131900dc1d22cbd732c35d49c70c0acc5acf57c5319a9bd8512c7a",
@@ -138,7 +138,7 @@
   "references/argument-review.md": "f4f019b8295e9bf79a2d8fd53c4348184f15d7ba6078ecc2560d2e447e9c318e",
   "references/assessment-work.md": "3fdbf9b2dd93052b0eee02d4d902f0c8d6f0db146c50ca8d41c841d0e852ec5d",
   "references/author-brief.md": "f98e67d9c65ea71c63f2256b85e3b596c3856b0f4c214c96f9efb45a9893fb36",
-  "references/author-joins.md": "34336c628500eeed503617f75405ad4f6e8e1b23ed5fd421c65803f568d2d892",
+  "references/author-joins.md": "df2d8252ae212d910cbf99a24f1be9d05b088f4ad1c6b22afa5e10645e32a628",
   "references/author-review.md": "eef16b251507246045a274019d6f1817c2beb5927553095e26ff48da3b049904",
   "references/benchmark.md": "3a5f06921ef1d31c9dae8442e2613af1b982bad47f78f9eb1c4257d50cd66d68",
   "references/benchmarks/economics.json": "f24f7bfa2c19caa4cae0981648f569bcaa1dbff453fb60741eae77d708ef6f34",

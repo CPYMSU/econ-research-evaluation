@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.8.1, 2026-12-31
+
+- Correct the page on joins between chapters. It said that great works rarely derive them. Koopmans, Mirrlees, Ostrom and Arrow derive most of the joins that were read, while North and Nash derive few.
+- Quote three more joins, two by Mirrlees and one by Kuznets.
+- Take Research Kingdom 4.8.1 into `skills/econ-paper-review/research-kingdom`. Rules, programs and the score policy have not changed.
+
 ## 4.8.0, 2026-12-31
 
 **Readers forget the cases and keep the understanding**
